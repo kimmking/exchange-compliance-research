@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04A · 稳定币专题 | 全球 Web3 交易所监管合规政策调研</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.srcnum{font-family:var(--mono);font-size:10px;color:#8FA3BC;background:#F0F4FA;border-radius:4px;padding:0 4px;margin-left:2px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Module 04A · 稳定币：监管、发行人与跨境支付 · v0.1</div>
+    <h1>稳定币：持牌发行人时代的开局</h1>
+    <p class="sub">8 辖区监管对比、发行人登记册快照、非美元稳定币与跨境支付、交易所参与稳定币的四种模式。市场数据与监管状态均带口径与日期。</p>
+    <div class="chips">
+      <span class="chip">数据截至 <b>2026-12-19</b></span>
+      <span class="chip">总市值 <b>$2,785.9 亿</b><span class="small muted">（DefiLlama 2026-12-18）</span></span>
+      <span class="chip">持牌发行人 <b>香港 2 · 欧盟 EMT 口径裁决中</b></span>
+      <span class="chip chip--gold">美国 GENIUS 生效 <b>2027-01-18</b></span>
+    </div>
+    <div class="pagemeta">
+      <span class="chip">图例：</span>
+      <span class="tag t-ok">已生效</span><span class="tag t-warn">已通过·待生效</span><span class="tag t-draft">草案/咨询中</span><span class="tag t-ban">禁止/限制</span>
+      <span class="chip">核验：<span class="tag t-ok">A 已核</span><span class="tag t-warn">B 转述</span><span class="tag t-draft">未核验</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <div class="wrap">
+    <a class="toc-home" href="index.html">⌂ 总览</a>
+    <a href="#s1">01 结论摘要</a>
+    <a href="#s2">02 市场格局</a>
+    <a href="#s3">03 八辖区监管对比</a>
+    <a href="#s4">04 发行人登记册快照</a>
+    <a href="#s5">05 非美元稳定币与跨境支付</a>
+    <a href="#s6">06 交易所参与模式</a>
+    <a href="#s7">07 来源与口径</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 1 结论摘要 ============ -->
+<section class="block" id="s1">
+  <h2><span class="no">01</span>结论摘要</h2>
+  <div class="cards three">
+    <div class="card"><span class="tag t-ok">市场</span><h4>总量高位微缩、双寡头集中</h4><p class="big">$2,785.9 亿（12-18）</p><p>USDT $1,714.8 亿（61.5%）+ USDC $692.5 亿（24.8%）合计约 85.5%（发行方官方口径 12-16）；30 日 -1.6%；HHI≈4,340（高集中）<span class="srcnum">[S52][S53]</span></p></div>
+    <div class="card"><span class="tag t-warn">制度</span><h4>全球竞赛进入「落地赛」</h4><p>美 GENIUS 2027-01-18 生效（OCC/FDIC 规则已定）、英 2027-10-25 启动、香港 2 家已发牌、新加坡立法咨询已截止、欧盟清退不合规者。共同结构：持牌发行+全额储备+平价赎回+禁付息<span class="srcnum">[S10–S13][S15][S20][S22]</span></p></div>
+    <div class="card"><span class="tag t-fix">口径</span><h4>「合规发行人」没有全球总数</h4><p>v0.1 的「27 家」口径不全已废弃。按登记册逐辖区统计：香港 2（A 已核）；欧盟 EMT 记录 67 条、独立发行人 22–26 家（口径裁决中）；美国 0（生效前）；其余辖区个案<span class="srcnum">[S1][S4][S20]</span></p></div>
+  </div>
+</section>
+
+<!-- ============ 2 市场格局 ============ -->
+<section class="block" id="s2">
+  <h2><span class="no">02</span>市场格局<small>全部数字带「口径 + 日期 + 来源」</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:190px">指标</th><th style="width:110px">数值</th><th style="width:120px">口径/日期</th><th>说明</th><th style="width:70px">核验</th></tr></thead>
+    <tbody>
+      <tr><td class="k">稳定币总市值</td><td class="num">$278.59B</td><td>DefiLlama 2026-12-18</td><td>链上流通口径；30 日 -1.64%；7 日转账量 $411.3B</td><td><span class="tag t-warn">B</span></td></tr>
+      <tr><td class="k">USDT / USDC</td><td class="num">$171.48B / $69.25B</td><td>DefiLlama 2026-12-18</td><td>份额 61.55% / 24.85%；发行方官方口径（12-16）：$171.93B / $69.08B，合计约 $241B（85.5%）</td><td><span class="tag t-warn">B</span></td></tr>
+      <tr><td class="k">Tether 资产负债</td><td class="num">资产 $177.36B / 权益 $5.47B</td><td>透明度文件 2026-12-16</td><td>负债 $171.89B；全链代币 $183.91B 含发行方自持 ~$11.98B（汇总须扣除）</td><td><span class="tag t-warn">B：读官方文件</span></td></tr>
+      <tr><td class="k">其他主要币种</td><td class="num">USDe $4.69B · USDS ~$7.5B · DAI $3.57B · RLUSD $2.98B</td><td>2026-12-16/18</td><td>加密支持设计（USDe 等）与法币支持分列：法币支持 91.2%、加密支持 6.7%</td><td><span class="tag t-warn">B</span></td></tr>
+      <tr><td class="k">链分布</td><td class="num">以太坊 $129.3B · Tron $91.3B</td><td>2026-12-18</td><td>含桥接重复计数（各源口径不一）</td><td><span class="tag t-warn">B</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><p><b>口径纪律：</b>市场集中度（USDT+USDC≈85.5%）与总量（$278.6B）必须同源同时点；rwa.xyz 自有的稳定币口径（$273.09B）与 DefiLlama 差 ~2%，因覆盖与桥接处理不同，本册主口径取 DefiLlama 2026-12-18，其余仅作趋势参照。</p></div>
+</section>
+
+<!-- ============ 3 八辖区对比 ============ -->
+<section class="block" id="s3">
+  <h2><span class="no">03</span>八辖区监管对比<small>每格带状态标签与来源编号</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:76px">辖区</th><th style="width:150px">制度与状态</th><th>核心要求（资本/储备/赎回/利息）</th><th style="width:24%">许可与发行情况</th><th style="width:70px">核验</th></tr></thead>
+    <tbody>
+      <tr><td class="k">欧盟</td><td>MiCA EMT/ART 制 <span class="tag t-ok">已生效</span></td><td>EMT 仅电子货币机构或信贷机构发行；全额储备、平价赎回、禁付息；大额持有人资格；第三国发行人限制（合规过渡 2026-07-01 结束）</td><td>EMT 发行人记录 67 条 / 独立 22–26 家（口径裁决中）；ART 0；USDT 等离岸发行人须逐步合规退出</td><td><span class="tag t-warn">B：登记册镜像</span></td></tr>
+      <tr><td class="k">美国</td><td>GENIUS Act <span class="tag t-warn">2027-01-18 生效</span></td><td>联邦（OCC 12 CFR 15）或州级许可发行人；≥1:1 高质量储备；平价赎回；禁付息；DASP 自 2028-07-18 起不得提供非持牌发行人稳定币；外国发行人须满足命令遵守+对等安排（生效日起）</td><td>生效前 0 家持牌；OCC/FDIC 规则 2026-10/12 定稿；Fed/Treasury 规则仍为提案</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">香港</td><td>《稳定币条例》Cap. 656（2025-08 生效）<span class="tag t-ok">已生效</span></td><td>实缴资本、全额储备隔离托管、平价赎回、非付息；法币参照范围含港元等；未持牌者不得在港发行港元参照稳定币（域外效力）</td><td><b>持牌发行人 2 家</b>：Anchorpoint（渣打×HKT×Animoca）、汇丰（2026-04-10 生效）；首批申请 36 份；后续「非常有限」；预期年中至下半年发行港元稳定币</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">新加坡</td><td>MAS-SCS 框架（标签制）+ PS Act 修正咨询 <span class="tag t-draft">咨询截止 2026-10-16</span></td><td>SCS：全额高流动性储备、平价赎回、资本要求、禁付息；拟新增 stablecoin issuance 牌照；Part 2A 指定系统性稳定币（境内外一体适用）；非监管稳定币零售披露+营销用语限制</td><td>尚无 MAS-regulated stablecoin 发行人（标签制未落地）</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">日本</td><td>资金决算法：三类发行主体（银行/资金移动业/信托业）<span class="tag t-ok">已生效</span></td><td>储备构成、赎回与中介制度（交换业者作为中介须经登记）；电子决済手段定义修订后稳定币与电子货币区分（待核细则）</td><td>日元稳定币发行个案待核（JPYC 等，未核验）</td><td><span class="tag t-warn">B：条文 A，个案未核</span></td></tr>
+      <tr><td class="k">韩国</td><td>《数字资产基本法》政府案 <span class="tag t-draft">立法中</span></td><td>拟允许韩元稳定币：银行 Consortium 持股 50%+1 股模型；发行人储备/赎回/禁付息细节待法案通过</td><td>尚未开放持牌发行；议员版（资本 ₩50–100 亿）与政府案冲突中</td><td><span class="tag t-warn">B：媒体</span></td></tr>
+      <tr><td class="k">阿联酋</td><td>联邦支付代币服务条例 + VARA FRVA 规则 <span class="tag t-ok">已生效</span></td><td>资本、储备资产、迪拉姆代币优先；VARA FRVA 发行规则手册（发行类活动须持牌）；联邦与自由区双轨</td><td>迪拉姆支付代币已有个案获批（名单待核）；持牌 VASP 63–64 家含经纪/发行服务</td><td><span class="tag t-ok">A：VARA 手册</span></td></tr>
+      <tr><td class="k">英国</td><td>PS26/10 稳定币发行 <span class="tag t-warn">2027-10-25 启动</span></td><td>CRYPTO 2 储备规则（法定信托、5% 超额上限）、CASS 16 备付托管、赎回时限；HMT 认定的系统性稳定币由 FCA+BoE 联合监管</td><td>尚无发行人；申请窗口 2026-09-30 → 2027-02-28</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">中国内地</td><td>银发〔2026〕42 号 <span class="tag t-ban">禁止</span></td><td>稳定币纳入虚拟货币：境内相关业务属非法金融活动；<b>未经同意，境内外任何单位和个人不得在境外发行挂钩人民币的稳定币</b>；金融机构不得提供相关服务</td><td>无；离岸人民币稳定币预留「经同意」通道（未来试点观察点）</td><td><span class="tag t-ok">A 已核</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 4 登记册快照 ============ -->
+<section class="block" id="s4">
+  <h2><span class="no">04</span>发行人登记册快照<small>按登记册逐辖区统计 · 快照日 2026-12-19</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:100px">辖区</th><th style="width:150px">统计对象与口径</th><th>登记册结果</th><th style="width:70px">核验</th></tr></thead>
+    <tbody>
+      <tr><td class="k">香港</td><td>HKMA《稳定币条例》持牌人纪录册</td><td><b>2 家</b>：碇点金融科技有限公司（Anchorpoint，FRS01）、香港上海汇丰银行有限公司（FRS02），均 2026-04-10 生效；首批申请 36 份</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">欧盟</td><td>ESMA interim MiCA register — Issuers of EMT 文件</td><td>EMT 记录 67 条（RegTower 2026-12-17）；镜像站口径 22–26 家独立发行人；<b>两种口径并列，待官方 CSV 按 legal_name 重数裁决</b>；ART 0 条</td><td><span class="tag t-warn">B：待裁决</span></td></tr>
+      <tr><td class="k">美国</td><td>GENIUS 许可发行人（联邦 OCC/FDIC + 州级）</td><td><b>0 家</b>（生效日 2027-01-18；OCC 呼吁尽早递交申请）；州级既有虚拟货币牌照与 GENIUS 州认证衔接规则在途（SCRC 临时程序 2026-09-30）</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">新加坡</td><td>MAS-regulated stablecoin 发行人（标签制）</td><td><b>0 家</b>（stablecoin issuance 牌照未设立）</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">英国</td><td>FCA UK authorised stablecoin issuers</td><td><b>0 家</b>（2027-10-25 起授权生效）</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">阿联酋</td><td>CBUAE 支付代币获批名单 / VARA FRVA 发牌</td><td>迪拉姆代币个案获批（名单待核）；VARA 下发行类活动须牌照（登记册经纪类为主，FRVA 发牌明细待核）</td><td><span class="tag t-warn">B：待核</span></td></tr>
+      <tr><td class="k">日本</td><td>资金决算法下三类发行主体运营情况</td><td>日元稳定币发行个案待核（未核验）</td><td><span class="tag t-draft">未核验</span></td></tr>
+      <tr><td class="k">加拿大</td><td>Bank of Canada 注册发行人</td><td><b>0 家</b>（Stablecoin Act 未生效；配套条例草案 2026-10-24 公报）</td><td><span class="tag t-ok">A 已核</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout gold"><p><b>纠偏日志同步：</b>「全球合规发行人 27 家（欧盟 25 + 香港 2）」的旧口径已废弃——它漏掉阿联酋、日本个案且把「已通报白皮书」与「已获授权」混为一谈。本册改为按登记册逐辖区统计并保留口径说明；EMT 计数进入待核清单 P1。</p></div>
+</section>
+
+<!-- ============ 5 非美元 ============ -->
+<section class="block" id="s5">
+  <h2><span class="no">05</span>非美元稳定币与跨境支付<small>v0.2 新增</small></h2>
+  <div class="two">
+    <div class="box">
+      <h4>本币稳定币</h4>
+      <ul>
+        <li><b>港元：</b>香港首批 2 家均拟发行港元稳定币，场景为跨境支付、本地支付、代币化资产结算与可编程创新（HKMA 官方口径）<span class="srcnum">[S20]</span>。</li>
+        <li><b>日元：</b>三类发行主体制度在位，具体发行待核。</li>
+        <li><b>迪拉姆：</b>联邦条例优先本币代币，个案获批中。</li>
+        <li><b>新加坡元：</b>SCS 框架非强制标签制落地后可见（在途）。</li>
+        <li><b>欧元（EURC 等）：</b>MiCA EMT 制度内运营；规模仍小（Circle EURC 约 $4.85 亿，12-16 口径）<span class="srcnum">[S53]</span>。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>跨境支付与银行体系</h4>
+      <ul>
+        <li><b>跨境支付是香港持牌发行人的第一场景</b>，且明确「同时遵守相关辖区法规」<span class="srcnum">[S20]</span>。</li>
+        <li><b>与传统结算网络融合：</b>Kraken 收购 Reap（稳定币跨境支付）；Ripple Prime 把 RLUSD 纳入主经纪商抵押品<span class="srcnum">[S65][S66]</span>。</li>
+        <li><b>代币化存款与央行路线：</b>FDIC 最终规则已含代币化存款条款（2026-12-10）；银行系发行人（汇丰、渣打合资）成为香港首批持牌者——「银行 vs 非银」准入分歧是各辖区最大变量。</li>
+        <li><b>货币主权红线：</b>内地 42 号文对人民币参照稳定币设域外禁令；香港条例对港元参照稳定币同样设域外发牌要求——两地形成「锚定本币即域外管辖」的镜像结构。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 交易所参与模式 ============ -->
+<section class="block" id="s6">
+  <h2><span class="no">06</span>交易所参与稳定币的四种模式<small>v0.2 新增 · 每种模式配已核实例</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:120px">模式</th><th>要具备什么</th><th style="width:32%">监管与商业风险</th><th style="width:26%">已核实例</th></tr></thead>
+    <tbody>
+      <tr><td class="k">自行或合资发行</td><td>发行人牌照或与持牌机构合资；储备托管与审计；香港模式=银行系合资最易获批</td><td>牌照门槛高且数量有限（香港 36 选 2）；美国 2027-01 起须 GENIUS 许可</td><td>Anchorpoint = 渣打+HKT+Animoca 合资；汇丰自营<span class="srcnum">[S20]</span></td></tr>
+      <tr><td class="k">上架与分销</td><td>只上架持牌/合规稳定币；零售分销适当性与披露；欧盟不得上架不合规 EMT（2026-07 后）</td><td>不合规稳定币清退时间表（欧盟已开始执行）；流动性迁移成本</td><td>加拿大仅 USDC/QCAD 可售（CSA 21-333）；OKX 统一订单簿同时上架 USDC/RLUSD/USDG<span class="srcnum">[S39][S68]</span></td></tr>
+      <tr><td class="k">储备托管</td><td>托管资质；与发行人的隔离与审计安排</td><td>托管牌照要求逐辖区不同；破产隔离与审计责任</td><td>渣打为 BUIDL 托管并与 OKX/BlackRock 做抵押安排（B 级）<span class="srcnum">[S68]</span></td></tr>
+      <tr><td class="k">出入金与结算</td><td>支付/EMI 资质；银行通道；美联储主账户为顶配</td><td>银行去风险化；跨境资金合规；内地 42 号文封堵人民币通道</td><td>Kraken Financial Fed 主账户+Reap 收购<span class="srcnum">[S63][S65]</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 7 来源 ============ -->
+<section class="block" id="s7">
+  <h2><span class="no">07</span>来源与口径</h2>
+  <div class="sources">
+    <p>本册事实性陈述标注 <span class="mono">[S#]</span>（对应 appendix/sources.csv）。市场数据为行业数据站口径（B 级），均已注明日期；监管状态以官方文本/登记册为准（A 级）。EMT 发行人计数口径进入待核清单 P1。稳定币市值与 RWA 规模严格分列（RWA 见 04b 册）。检索日 2026-12-19。</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><div><b style="color:var(--navy)">全球 Web3 交易所监管合规政策调研 · 模块四A v0.1</b><br>编制：Alpha · 数据截至 2026-12-19 · 不构成法律或投资意见</div><div style="text-align:right"><a href="04b-rwa-mainland-hk.html">下一篇：模块四B →</a><br>来源清单：appendix/sources.csv</div></div></footer>
+</main>
+<script>
+(function(){var links=Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});function onScroll(){var y=window.scrollY+120,idx=0;for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)idx=i}links.forEach(function(a,i){a.classList.toggle('on',i===idx)})}window.addEventListener('scroll',onScroll,{passive:true});onScroll()})();
+</script>
+</body>
+</html>
