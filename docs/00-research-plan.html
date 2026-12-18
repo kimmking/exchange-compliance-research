@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全球 Web3 交易所监管合规政策调研方案（待确认版 v0.1）</title>
+<title>全球 Web3 交易所监管合规政策调研方案（执行版 v0.2 · review 修订）</title>
 <style>
 :root{
   --navy:#0A1F3D; --navy-2:#12325B; --blue:#1E5AA8; --blue-soft:#E8EFF8;
@@ -11,6 +11,7 @@
   --bg:#F4F6FA; --card:#FFFFFF; --ink:#1B2430; --muted:#5C6B80; --line:#DDE4EE;
   --ok:#1B6E4F; --ok-bg:#E4F3EC; --warn:#9A5B06; --warn-bg:#FCF0DA;
   --draft:#44536B; --draft-bg:#E9EDF3; --ban:#A6241C; --ban-bg:#FBE7E5;
+  --new:#5B3A86; --new-bg:#EFE7F6;
   --radius:10px;
   --mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
 }
@@ -42,7 +43,7 @@ a:hover{text-decoration:underline}
 .wrap{width:min(1180px, 92vw); margin:0 auto}
 .kicker{font-size:12.5px; letter-spacing:.14em; color:#9FC1EE; text-transform:uppercase; margin-bottom:12px}
 .hero h1{font-size:34px; line-height:1.28; margin:0 0 10px; font-weight:700; letter-spacing:.01em}
-.hero .sub{color:#B9CDE8; font-size:15px; margin:0 0 20px; max-width:860px}
+.hero .sub{color:#B9CDE8; font-size:15px; margin:0 0 20px; max-width:880px}
 .chips{display:flex; flex-wrap:wrap; gap:8px; position:relative; z-index:1}
 .chip{
   display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
@@ -63,7 +64,7 @@ a:hover{text-decoration:underline}
 /* ---------- Layout ---------- */
 main{padding:34px 0 60px}
 section.block{margin:0 auto 26px; width:min(1180px,92vw); background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 32px 26px; box-shadow:0 1px 2px rgba(16,32,56,.04)}
-h2{display:flex; align-items:center; gap:12px; font-size:21px; margin:0 0 6px; color:var(--navy); line-height:1.35}
+h2{display:flex; align-items:center; gap:12px; font-size:21px; margin:0 0 6px; color:var(--navy); line-height:1.35; flex-wrap:wrap}
 h2 .no{display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:26px; padding:0 8px; border-radius:6px; background:var(--navy); color:#fff; font-size:13px; font-weight:600; letter-spacing:.04em}
 h2 small{font-size:12.5px; color:var(--muted); font-weight:400; margin-left:4px}
 .lead{color:var(--muted); margin:4px 0 18px; font-size:14px}
@@ -92,6 +93,8 @@ hr.soft{border:0; border-top:1px dashed var(--line); margin:22px 0}
 .t-draft{background:var(--draft-bg); color:var(--draft)}
 .t-ban{background:var(--ban-bg); color:var(--ban)}
 .t-gold{background:var(--gold-soft); color:#7A5C05}
+.t-new{background:var(--new-bg); color:var(--new)}
+.t-fix{background:var(--blue-soft); color:var(--blue)}
 
 /* ---------- Tables ---------- */
 .tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:8px; margin:10px 0 16px}
@@ -104,6 +107,8 @@ td.k{font-weight:600; color:var(--navy-2); white-space:nowrap}
 td.c,th.c{text-align:center}
 table.compact td, table.compact th{padding:7px 9px; font-size:12.7px}
 .num{font-variant-numeric:tabular-nums}
+.dots{color:var(--blue); letter-spacing:2px; white-space:nowrap}
+.dots i{font-style:normal; color:#C9D3E0}
 
 /* ---------- Callouts ---------- */
 .callout{border-left:4px solid var(--blue); background:var(--blue-soft); border-radius:0 8px 8px 0; padding:12px 16px; margin:12px 0 16px; font-size:13.8px}
@@ -143,12 +148,13 @@ pre.tree .d{color:#7FB2F0}
 pre.tree .c{color:#8FA3BC}
 pre.tree .g{color:#E8C766}
 
-/* ---------- Checklist ---------- */
-.check{display:grid; grid-template-columns:58px 1fr 1.05fr 1fr; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:13.2px}
+/* ---------- Checklist grid ---------- */
+.check{display:grid; grid-template-columns:58px 1.25fr 1.35fr 1fr; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:13.2px}
 .check > div{padding:9px 11px; border-bottom:1px solid #EAF0F6}
 .check .h{background:#EEF3FA; font-weight:600; color:var(--navy)}
 .check .id{font-weight:700; color:var(--navy); font-family:var(--mono)}
 .check .last{border-bottom:0}
+.check .rowdone{background:#FBFDFB}
 
 /* ---------- Timeline ---------- */
 .tl{position:relative; margin:14px 0 6px; padding-left:22px}
@@ -172,7 +178,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
   .steps{grid-template-columns:repeat(3,1fr)}
   .hero h1{font-size:26px}
   section.block{padding:22px 18px}
-  .check{grid-template-columns:44px 1fr 1fr 1fr; font-size:11.5px}
+  .check{grid-template-columns:44px 1fr 1fr; font-size:11.5px}
   .check > div{padding:8px 8px}
 }
 @media print{
@@ -187,112 +193,132 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">Exchange Compliance Research · 调研方案设计 · 待确认版 v0.1</div>
+    <div class="kicker">Exchange Compliance Research · 调研方案 · 执行版 v0.2（review 修订）</div>
     <h1>全球 Web3 交易所监管合规政策调研方案</h1>
-    <p class="sub">从「谁在管、管什么、怎么拿牌」到「持牌后怎么运营、行业在怎么转、稳定币与 RWA 往哪走」——四模块、一条证据链、一套可交付的 HTML 研究套件。</p>
+    <p class="sub">从「谁在管、管什么、怎么拿牌」到「持牌后怎么运营、行业在怎么转、稳定币与 RWA 往哪走」——四模块、一条证据链、一套可交付的 HTML 研究套件。本版为对 v0.1 的 review 修订稿。</p>
     <div class="chips">
-      <span class="chip">基准日 <b>2026-12-31</b></span>
-      <span class="chip">回溯 <b>2023-01</b> · 前瞻 <b>2028</b></span>
-      <span class="chip">一级深挖辖区 <b>12</b> · 二级覆盖 <b>20+</b></span>
-      <span class="chip">交易所样本 <b>20+ 家</b></span>
-      <span class="chip">交付物 <b>HTML 套件 + xlsx 附录</b></span>
-      <span class="chip chip--gold">状态：<b>方案待确认，尚未进入正式调研</b></span>
+      <span class="chip">数据截至 <b>实际检索日</b>（本轮 2026-12-19）</span>
+      <span class="chip">制度溯源 <b>2019</b> · 重点窗口 <b>2023–2030</b></span>
+      <span class="chip">一级辖区 <b>12</b> · 重点二级 <b>5</b> · 二级覆盖 <b>20+</b></span>
+      <span class="chip">交易所样本 <b>深度 15 + 轻量 30+</b></span>
+      <span class="chip">交付物 <b>1 导航 + 5 分册 HTML + xlsx 附录</b></span>
+      <span class="chip chip--gold">状态：<b>口径已确认 · B0 待启动</b></span>
     </div>
   </div>
 </header>
 
 <nav class="toc" aria-label="目录">
   <div class="wrap">
-    <a href="#s0">结论先行</a>
-    <a href="#s1">一、范围与口径</a>
-    <a href="#s2">二、调研框架</a>
-    <a href="#s3">三、模块一 · 全球监管地图</a>
-    <a href="#s4">四、模块二 · 牌照与合规业务</a>
-    <a href="#s5">五、模块三 · 交易所转型对标</a>
-    <a href="#s6">六、模块四 · 稳定币与 RWA</a>
-    <a href="#s7">七、方法论与质控</a>
-    <a href="#s8">八、交付物规格</a>
-    <a href="#s9">九、执行批次</a>
-    <a href="#s10">十、预研锚点与纠偏</a>
-    <a href="#s11">十一、待确认清单</a>
+    <a href="#s0">00 修订摘要</a>
+    <a href="#s1">01 范围与口径</a>
+    <a href="#s2">02 调研框架</a>
+    <a href="#s3">03 模块一 · 全球监管地图</a>
+    <a href="#s4">04 模块二 · 牌照与合规业务</a>
+    <a href="#s5">05 模块三 · 交易所转型对标</a>
+    <a href="#s6">06 模块四 · 稳定币与 RWA</a>
+    <a href="#s7">07 方法论与质控</a>
+    <a href="#s8">08 交付物规格</a>
+    <a href="#s9">09 执行批次</a>
+    <a href="#s10">10 预研锚点与纠偏</a>
+    <a href="#s11">11 口径确认与遗留项</a>
   </div>
 </nav>
 
 <main>
 
-<!-- ============ 0 结论先行 ============ -->
+<!-- ============ 0 修订摘要 ============ -->
 <section class="block" id="s0">
-  <h2><span class="no">00</span>结论先行：怎么干、干成什么样、先确认什么</h2>
+  <h2><span class="no">00</span>结论先行：这版 review 改了什么</h2>
   <div class="cards">
     <div class="card">
-      <span class="tag t-gold">框架</span>
-      <h4>四模块 + 一条证据链</h4>
-      <p>①全球监管地图 → ②牌照与合规运营体系 → ③交易所转型对标 → ④稳定币 / RWA 专题（含内地—香港双轨）。每条结论强制挂一级来源与状态标签。</p>
+      <span class="tag t-fix">修订</span>
+      <h4>10 处修订</h4>
+      <p>4 处结构缺口补齐、2 处口径矛盾修正、2 处事实风险更正、2 处状态与交付对齐。逐条见下表，正文对应位置带 v0.2 标记。</p>
     </div>
     <div class="card">
-      <span class="tag t-ok">口径</span>
-      <h4>基准日 2026-12-31</h4>
-      <p>覆盖 12 个一级辖区深挖、20+ 二级辖区覆盖、中国内地单列。法规状态区分「已生效 / 已通过未生效 / 草案 / 咨询」，避免把新闻当制度。</p>
+      <span class="tag t-ok">已确认</span>
+      <h4>C1–C6 按默认执行</h4>
+      <p>12-19 的「开始执行」未附调整项，视为 6 项口径按默认确认，不再等待。若理解有误，按 §11 编号纠正即可。</p>
     </div>
     <div class="card">
-      <span class="tag t-gold">交付</span>
-      <h4>1 个导航页 + 4 份分册</h4>
-      <p>独立 HTML（深蓝咨询风，浏览器直接打开）+ 2 份 xlsx 附录（牌照矩阵、Travel Rule 阈值库）+ 来源清单 CSV；每页含结论摘要、可视化、明细表、来源与口径。</p>
+      <span class="tag t-gold">范围收敛</span>
+      <h4>深度 15 家 + 轻量 30+ 家</h4>
+      <p>交易所样本由「60+ 家 × 10 维」改为分层，避免摊薄；新增「原生持牌所生存现状」与「并购与牌照交易」两节。</p>
     </div>
     <div class="card">
-      <span class="tag t-warn">待确认</span>
-      <h4>6 项口径需拍板</h4>
-      <p>覆盖范围、一级辖区增删、是否做「准入打分 / 落地路线图」、交付形态是否加 PPT/PDF、用途（研究 / 咨询 / 培训）、内地—香港专题立场口径。</p>
+      <span class="tag t-warn">遗留 3 项</span>
+      <h4>D1–D3 不阻塞执行</h4>
+      <p>深度档案名单、评分卡简版、是否追加 PPT / PDF；均有默认值，见 §11。</p>
     </div>
   </div>
 
   <div class="callout">
-    <p><b>本方案的三条设计判断（也是与常见「资料汇编」的区别）：</b></p>
-    <p>1）<b>把「牌照」和「业务」拆开做矩阵</b>，而不是按国家罗列——交易所真正要回答的是「我要做现货 / 永续 / 托管 / 稳定币 / RWA 分销中的哪几项，分别要哪张牌」。<br>
-       2）<b>合规运营落到流程、工具与证据</b>——KYC、交易监控、Travel Rule、制裁、资产隔离与 PoR 逐项写清「做什么、依据什么、用什么工具、留什么证据」。<br>
-       3）<b>预研已发现二手信息严重滞后</b>（见 §10）：例如聚合站仍称香港未发稳定币牌照，而 HKMA 已于 2026-04-10 向汇丰与碇点发牌；因此全套交付以官方登记册为准，并保留「纠偏日志」。</p>
+    <p><b>review 的总判断：</b>原方案的四模块骨架成立，来源分级与纠偏机制可靠，因此不推翻框架。问题集中在三处——</p>
+    <p>1）<b>对原问题的回答不够直接</b>：问题 1 的「监管机构一般是什么」只有逐辖区罗列、没有横向归纳；问题 3 的「一开始就持牌的合规所现在发展如何」没有独立成节。<br>
+       2）<b>预研锚点里混入了未核验的硬数字，且相互打架</b>：例如欧盟持牌机构同时出现 412、426、324 三个数；「合规稳定币发行人 27 家」与同一张表里的阿联酋、日本已获批发行人矛盾。<br>
+       3）<b>样本与文件清单承诺过度</b>：60 多家交易所都做 10 维档案、模块四正文写两册而文件树只有一个文件，按原样执行会摊薄质量。</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:42px">编号</th><th style="width:96px">类型</th><th>发现的问题</th><th style="width:38%">修订处理</th><th style="width:74px">位置</th></tr></thead>
+      <tbody>
+        <tr><td class="k">R1</td><td><span class="tag t-warn">状态过期</span></td><td>版本仍写「待确认版、尚未进入正式调研」，但 12-19 已下达「开始执行」</td><td>改为执行版 v0.2；C1–C6 视为按默认确认；遗留项收敛为不阻塞的 D1–D3</td><td>页眉 / §11</td></tr>
+        <tr><td class="k">R2</td><td><span class="tag t-warn">口径</span></td><td>基准日写 2026-12-31，晚于当前日期；回溯起点把 MiCA 与 FATF 标准都记为 2023-01</td><td>改为「数据截至实际检索日」；时间线起点修正为 FATF 2019 年纳入标准、MiCA 2023 年通过 / 2024 年起适用</td><td>§1.2</td></tr>
+        <tr><td class="k">R3</td><td><span class="tag t-new">结构缺口</span></td><td>模块一缺少「监管机构一般是什么、侧重什么」的横向归纳；趋势判断只是附属小节</td><td>新增「监管机构类型学」「监管侧重画像」；趋势升为独立章节，每条配反证与待验证点</td><td>§3.1 / §3.2 / §3.6</td></tr>
+        <tr><td class="k">R4</td><td><span class="tag t-new">结构缺口</span></td><td>模块二的「组织」只有一个能力域；永续 / 衍生品这一核心品类没有专题；「如何加入 / 接入」混在申请路径里</td><td>新增「永续与衍生品监管定性」「合规组织与人员要求」「集团与实体架构模式」三节；接入拆为监管、行业、商业三类；AML/CFT 对齐到 FATF 具体条款</td><td>§4.2 / §4.4 / §4.6 / §4.7 / §4.9</td></tr>
+        <tr><td class="k">R5</td><td><span class="tag t-new">结构缺口</span></td><td>问题 3 后半句未独立成节；样本列了 60 多家却承诺 10 维档案；Circle、Paxos、Ripple 不是交易所却列为交易所样本</td><td>样本分为深度 15 家、轻量 30+ 家、对照组三类；新增「原生持牌所生存现状」「转型路径与并购」两节</td><td>§5.1 / §5.3 / §5.4</td></tr>
+        <tr><td class="k">R6</td><td><span class="tag t-new">结构缺口</span></td><td>模块四的 RWA 部分没有辖区对比表（稳定币有）；缺非美元稳定币与交易所参与模式</td><td>新增「RWA 辖区监管对比」「非美元稳定币与跨境支付」「交易所参与模式」</td><td>§6.4 / §6.6 / §6.8</td></tr>
+        <tr><td class="k">R7</td><td><span class="tag t-fix">交付矛盾</span></td><td>正文写模块四拆 4A / 4B 两册，文件树只有 1 个文件</td><td>拆为 04a（稳定币）与 04b（RWA 与内地—香港）两个分册；附录增加发行人登记册与 RWA 对比两张表</td><td>§8</td></tr>
+        <tr><td class="k">R8</td><td><span class="tag t-ban">事实风险</span></td><td>FATF 第 16 项建议只写了门槛，漏掉 2025-06 修订与 2030 年底前实施的节点；「83% 辖区已立法」与二手转录的 55/69（约 80%）不一致</td><td>已按 FATF 官网更正；比例列为待核项，以 FATF 原表为准</td><td>§4.5 / §10</td></tr>
+        <tr><td class="k">R9</td><td><span class="tag t-ban">事实风险</span></td><td>欧盟持牌机构 412 / 426 / 324、EMT 发行人 25 / 26 / 22 多口径并存；稳定币「合规发行人 27 家」只含欧盟与香港</td><td>新增「计数口径」规则：任何数量必须写明对象、口径、来源、日期；两例写入纠偏日志</td><td>§1.4 / §10.2</td></tr>
+        <tr><td class="k">R10</td><td><span class="tag t-fix">方法</span></td><td>「待核」标记时有时无；未说明官方站点访问不到时怎么办</td><td>所有预研锚点统一标注核验状态（A 已核 / B 转述 / 未核验）；新增「检索受限」处理规则</td><td>§7.4 / §7.5</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
 <!-- ============ 1 范围与口径 ============ -->
 <section class="block" id="s1">
   <h2><span class="no">01</span>研究范围与口径<small>先定边界，再谈覆盖</small></h2>
-  <p class="lead">范围决定工作量与结论可用性。以下口径如无修改，将作为全套报告的统一约定。</p>
+  <p class="lead">以下口径作为全套报告的统一约定。</p>
 
   <h3>1.1 研究对象</h3>
   <ul>
-    <li><b>核心对象：</b>中心化加密资产交易所（CEX）及其合规业务链条——现货、衍生品、经纪/机构业务、托管、稳定币发行、法币出入金、RWA / 代币化证券的分销与交易。</li>
-    <li><b>两类主体对照：</b>①原生持牌所（Coinbase、Kraken、OSL、HashKey、Upbit、bitFlyer 等）；②离岸起步、近年补牌的交易所（Binance、OKX、Bybit、KuCoin、Gate、Bitget 等）。</li>
+    <li><b>核心对象：</b>中心化加密资产交易所（CEX）及其合规业务链条——现货、衍生品（含永续合约）、经纪 / 机构业务、托管、稳定币、法币出入金、RWA / 代币化证券的分销与交易。</li>
+    <li><b>三类主体对照：</b>①原生持牌所（起步即持牌，如 Coinbase、Kraken、Upbit、bitFlyer、OSL、HashKey）；②离岸起步、近年补牌的交易所（Binance、OKX、Bybit 等）；③传统金融机构与上市平台入局（如 Robinhood、Bullish，以及入股或收购加密基础设施的传统机构）。</li>
+    <li><b>对照组（不计入交易所样本）：</b>稳定币发行方与基础设施公司（Circle、Paxos、Ripple、托管与链上分析服务商），以及失败案例（FTX、JPEX 等）。<span class="tag t-fix">v0.2 修正</span> 原 v0.1 把前者列为交易所样本，口径不纯。</li>
     <li><b>弱相关 / 不展开：</b>纯 DeFi 协议与 DAO（仅在「监管边界与合规接口」中讨论）、挖矿、NFT 市场、纯钱包（仅讨论 Travel Rule 对自托管钱包的影响）。</li>
   </ul>
 
   <h3>1.2 时间窗口</h3>
   <ul>
-    <li><b>基准日：</b>2026-12-31（所有「截至」口径以此为准，正式执行时按实际检索日刷新）。</li>
-    <li><b>回溯：</b>2023-01（MiCA 通过、香港 VATP 强制发牌制度、FATF 加密资产标准全面落地为起点）。</li>
-    <li><b>前瞻：</b>至 2028 年已确定的关键生效 / 截止节点——如美国 GENIUS Act 2027-01-18 生效、2028-07-18 对数字资产服务商限制生效；英国新制度 2027-10-25 启动；OECD CARF 2027 首次信息交换；欧盟 2027-01-08 不合规稳定币清退节点（以正式文本为准）。</li>
+    <li><b>数据截至：</b>实际检索日（本轮为 2026-12-19），每页页眉固定显示。v0.1 写的基准日 2026-12-31 晚于当前日期，已更正。</li>
+    <li><b>制度溯源：</b>自 2019 年 FATF 将虚拟资产与服务商纳入其标准起；重点分析窗口为 2023 年至今——MiCA 2023 年通过、2024 年起分阶段适用，香港 2023 年 6 月起实施虚拟资产交易平台强制发牌。</li>
+    <li><b>前瞻节点（均需以正式文本复核）：</b>美国 GENIUS Act 2027-01-18 生效；英国新制度据报道 2027-10-25 启动；OECD CARF 据报道 2027 年起首次交换、香港 2028 年起交换；欧盟不合规稳定币清退节点 2027-01-08；FATF 修订后的第 16 项建议各国须在 2030 年底前落实。</li>
   </ul>
 
   <h3>1.3 地域分层</h3>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th style="width:120px">层级</th><th>辖区</th><th style="width:31%">处理方式</th></tr></thead>
+      <thead><tr><th style="width:132px">层级</th><th>辖区</th><th style="width:31%">处理方式</th></tr></thead>
       <tbody>
-        <tr><td class="k">一级深挖（12）</td><td>欧盟、美国、英国、瑞士（含列支敦士登对照）、香港、新加坡、日本、韩国、阿联酋（联邦 + 迪拜 VARA + ADGM + DIFC）、澳大利亚、加拿大、离岸枢纽（开曼 / BVI / 巴哈马 / 百慕大）</td><td>每辖区一张标准卡片（11 维）+ 参与总矩阵 + 入趋势分析</td></tr>
-        <tr><td class="k">二级覆盖（20+）</td><td>中国台湾、印度、印度尼西亚、泰国、马来西亚、菲律宾、越南、土耳其、以色列、沙特、巴林、卡塔尔、巴西、墨西哥、阿根廷、智利、南非、尼日利亚、直布罗陀、马耳他、泽西、毛里求斯、哈萨克斯坦、新西兰</td><td>总矩阵一行 / 紧凑卡片，只记牌照类型、主管机构、核心门槛与状态</td></tr>
-        <tr><td class="k">特殊口径</td><td><b>中国内地</b></td><td>单列「禁止性框架 + 2026 年 42 号文 + RWA 境外发行监管」专章，不纳入「牌照可得性」比较</td></tr>
+        <tr><td class="k">一级深挖（12）</td><td>欧盟、美国、英国、瑞士（含列支敦士登对照）、香港、新加坡、日本、韩国、阿联酋（联邦 + 迪拜 VARA + ADGM + DIFC）、澳大利亚、加拿大、离岸枢纽（开曼 / BVI / 巴哈马 / 百慕大）</td><td>每辖区一张标准卡片（11 维）+ 参与总矩阵 + 监管侧重画像 + 入趋势分析</td></tr>
+        <tr><td class="k">重点二级（5）<span class="tag t-new">新增层级</span></td><td>中国台湾、印度、巴西、土耳其、沙特</td><td>半页卡：主管机构、牌照类型、零售限制、稳定币立场、对中国背景交易所的态度</td></tr>
+        <tr><td class="k">二级覆盖（20+）</td><td>印度尼西亚、泰国、马来西亚、菲律宾、越南、以色列、巴林、卡塔尔、墨西哥、阿根廷、智利、南非、尼日利亚、直布罗陀、马耳他、泽西、毛里求斯、哈萨克斯坦、新西兰，以及塞舌尔等离岸辖区</td><td>总矩阵一行 / 紧凑卡片，只记牌照类型、主管机构、核心门槛与状态</td></tr>
+        <tr><td class="k">特殊口径</td><td><b>中国内地</b></td><td>单列「禁止性框架 + 境外发行监管」专章，不纳入「牌照可得性」比较</td></tr>
         <tr><td class="k">国际组织与标准</td><td>FATF、BCBS、IOSCO、FSB、OECD（CARF）、CPMI、IMF；区域评估机构 APG / MONEYVAL / GAFILAT 等</td><td>作为「标准源」贯穿四个模块，不单列辖区卡片</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>1.4 证据分级、状态标签与数字口径</h3>
+  <h3>1.4 证据分级、状态标签、数字与计数口径</h3>
   <div class="two">
     <div class="box">
       <h4>来源分级</h4>
       <ul>
-        <li><b>A 级（定论依据）：</b>法规与官方文本、监管公告 / 通函、官方注册册、执法与和解文书。例：ESMA MiCA 登记册、香港证监会持牌名单、HKMA 新闻稿、CSRC 42 号文、FATF 报告、SEC/CFTC 文件。</li>
-        <li><b>B 级（专业解读与数据）：</b>律所 / 四大 / 咨询报告、行业协会、链上分析年报、上市公司年报与财报、交易所自述合规页。</li>
+        <li><b>A 级（定论依据）：</b>法规与官方文本、监管公告 / 通函、官方注册册、执法与和解文书。例：ESMA MiCA 登记册、香港证监会持牌名单、HKMA 纪录册、FATF 报告、SEC / CFTC 文件。</li>
+        <li><b>B 级（专业解读与数据）：</b>律所 / 四大 / 咨询报告、行业协会、登记册镜像站、链上分析年报、上市公司年报与财报、交易所自述合规页。</li>
         <li><b>C 级（仅作线索）：</b>媒体、聚合站、自媒体。不得单独支撑结论；与 A 级冲突时以 A 级为准并记入纠偏日志。</li>
       </ul>
     </div>
@@ -306,6 +332,9 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
       </ul>
       <p class="small muted" style="margin-top:6px">数字统一千分位；市值 / 规模必须标注来源与日期；「稳定币市值」与「代币化 RWA」严格分列，后者再区分 Distributed 与 Represented 口径。</p>
     </div>
+  </div>
+  <div class="callout">
+    <p><b>计数口径规则（v0.2 新增）：</b>报告中的任何「数量」都必须写明<b>统计对象、去重口径、来源、日期</b>四项，禁止只写一个裸数字。起因是预研中同一指标出现多个值：欧盟持牌机构按登记册镜像站的不同去重方法，分别为 426 家（按法人口径，2026-12-17）与 324 家（2026-12-18）；稳定币发行人按「已获授权」与「已通报白皮书」统计也不相同。正式报告以官方登记册原始文件为准，并保留不同口径的说明。</p>
   </div>
 </section>
 
@@ -328,76 +357,71 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
         </linearGradient>
       </defs>
       <rect x="0" y="0" width="1080" height="430" fill="#FFFFFF"/>
-      <!-- 顶部 输入 -->
       <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
         <rect x="20" y="18" width="1040" height="46" rx="8" fill="#EEF3FA" stroke="#DDE4EE"/>
         <text x="36" y="40" font-size="13" font-weight="700" fill="#0A1F3D">输入层</text>
-        <text x="36" y="56" font-size="11.5" fill="#5C6B80">一级法规原文 · 监管公告与注册册 · 执法文书 · FATF/BCBS/IOSCO/OECD 标准 · 上市交易所财报 · 行业与链上数据</text>
+        <text x="36" y="56" font-size="11.5" fill="#5C6B80">一级法规原文 · 监管公告与登记册 · 执法文书 · FATF/BCBS/IOSCO/OECD 标准 · 上市交易所财报 · 行业与链上数据</text>
 
-        <!-- 四个模块 -->
         <g>
           <rect x="20" y="96" width="238" height="176" rx="10" fill="#FFFFFF" stroke="#1E5AA8" stroke-width="1.5"/>
           <rect x="20" y="96" width="238" height="36" rx="10" fill="#1E5AA8"/>
           <rect x="20" y="118" width="238" height="14" fill="#1E5AA8"/>
           <text x="34" y="119" font-size="13.5" font-weight="700" fill="#FFFFFF">模块一 · 全球监管地图</text>
-          <text x="34" y="152" font-size="11.5" fill="#1B2430">谁在管 · 依据什么 · 管什么</text>
-          <text x="34" y="171" font-size="11.5" fill="#1B2430">准入 · 零售限制 · 执法力度</text>
-          <text x="34" y="190" font-size="11.5" fill="#1B2430">牌照成本与周期 · 外资准入</text>
-          <text x="34" y="209" font-size="11.5" fill="#1B2430">2027–2028 路线图</text>
-          <text x="34" y="242" font-size="11" fill="#5C6B80">产出：辖区卡片 + 总矩阵 + 趋势</text>
-          <text x="34" y="259" font-size="11" fill="#5C6B80">+ 2023–2028 时间线</text>
+          <text x="34" y="152" font-size="11.5" fill="#1B2430">监管机构类型 · 监管侧重画像</text>
+          <text x="34" y="171" font-size="11.5" fill="#1B2430">谁在管 · 依据什么 · 管什么</text>
+          <text x="34" y="190" font-size="11.5" fill="#1B2430">准入 · 零售限制 · 执法力度</text>
+          <text x="34" y="209" font-size="11.5" fill="#1B2430">牌照成本与周期 · 外资准入</text>
+          <text x="34" y="242" font-size="11" fill="#5C6B80">产出：辖区卡片 + 总矩阵 + 侧重画像</text>
+          <text x="34" y="259" font-size="11" fill="#5C6B80">+ 趋势与反证 + 时间线</text>
         </g>
         <g>
           <rect x="278" y="96" width="238" height="176" rx="10" fill="#FFFFFF" stroke="#2E7D6B" stroke-width="1.5"/>
           <rect x="278" y="96" width="238" height="36" rx="10" fill="#2E7D6B"/>
           <rect x="278" y="118" width="238" height="14" fill="#2E7D6B"/>
           <text x="292" y="119" font-size="13.5" font-weight="700" fill="#FFFFFF">模块二 · 牌照与合规业务</text>
-          <text x="292" y="152" font-size="11.5" fill="#1B2430">业务线 × 牌照矩阵</text>
+          <text x="292" y="152" font-size="11.5" fill="#1B2430">业务线 × 牌照矩阵 · 永续定性</text>
           <text x="292" y="171" font-size="11.5" fill="#1B2430">KYC/AML/制裁/交易监控</text>
-          <text x="292" y="190" font-size="11.5" fill="#1B2430">Travel Rule 端到端流程</text>
-          <text x="292" y="209" font-size="11.5" fill="#1B2430">资产隔离 · PoR · 申请与接入</text>
+          <text x="292" y="190" font-size="11.5" fill="#1B2430">Travel Rule · 客户资产 · 组织</text>
+          <text x="292" y="209" font-size="11.5" fill="#1B2430">实体架构 · 申请与三类接入</text>
           <text x="292" y="242" font-size="11" fill="#5C6B80">产出：能力地图 + 工具栈</text>
-          <text x="292" y="259" font-size="11" fill="#5C6B80">+ 申请甘特图 + 阈值库</text>
+          <text x="292" y="259" font-size="11" fill="#5C6B80">+ 申请路径 + 阈值库</text>
         </g>
         <g>
           <rect x="536" y="96" width="238" height="176" rx="10" fill="#FFFFFF" stroke="#C9A227" stroke-width="1.5"/>
           <rect x="536" y="96" width="238" height="36" rx="10" fill="#C9A227"/>
           <rect x="536" y="118" width="238" height="14" fill="#C9A227"/>
           <text x="550" y="119" font-size="13.5" font-weight="700" fill="#FFFFFF">模块三 · 交易所转型对标</text>
-          <text x="550" y="152" font-size="11.5" fill="#1B2430">20+ 家样本：持牌派 / 转型派</text>
-          <text x="550" y="171" font-size="11.5" fill="#1B2430">牌照拼图与实体架构</text>
-          <text x="550" y="190" font-size="11.5" fill="#1B2430">收入结构 · 合规投入 · 处罚史</text>
-          <text x="550" y="209" font-size="11.5" fill="#1B2430">合规所经济性与估值 / M&amp;A</text>
+          <text x="550" y="152" font-size="11.5" fill="#1B2430">深度 15 家 + 轻量 30+ 家</text>
+          <text x="550" y="171" font-size="11.5" fill="#1B2430">原生持牌所生存现状</text>
+          <text x="550" y="190" font-size="11.5" fill="#1B2430">牌照拼图 · 转型路径 · 并购</text>
+          <text x="550" y="209" font-size="11.5" fill="#1B2430">收入结构 · 合规投入 · 处罚史</text>
           <text x="550" y="242" font-size="11" fill="#5C6B80">产出：档案表 + 牌照热力图</text>
-          <text x="550" y="259" font-size="11" fill="#5C6B80">+ 评分卡 + 4–6 篇案例</text>
+          <text x="550" y="259" font-size="11" fill="#5C6B80">+ 评分卡 + 案例</text>
         </g>
         <g>
           <rect x="794" y="96" width="266" height="176" rx="10" fill="#FFFFFF" stroke="#7A4FA0" stroke-width="1.5"/>
           <rect x="794" y="96" width="266" height="36" rx="10" fill="#7A4FA0"/>
           <rect x="794" y="118" width="266" height="14" fill="#7A4FA0"/>
           <text x="808" y="119" font-size="13.5" font-weight="700" fill="#FFFFFF">模块四 · 稳定币与 RWA</text>
-          <text x="808" y="152" font-size="11.5" fill="#1B2430">稳定币监管对比（EMT/ART、GENIUS、</text>
-          <text x="808" y="168" font-size="11.5" fill="#1B2430">香港条例、日韩新阿）</text>
-          <text x="808" y="190" font-size="11.5" fill="#1B2430">RWA 定性 · 规模 · 生态 · 发行结构</text>
+          <text x="808" y="152" font-size="11.5" fill="#1B2430">稳定币：8 辖区对比 · 发行人登记册</text>
+          <text x="808" y="168" font-size="11.5" fill="#1B2430">非美元稳定币 · 跨境支付</text>
+          <text x="808" y="190" font-size="11.5" fill="#1B2430">RWA：辖区对比 · 口径 · 生态</text>
           <text x="808" y="209" font-size="11.5" fill="#1B2430">内地「境内严禁、境外严管」专章</text>
           <text x="808" y="242" font-size="11" fill="#5C6B80">产出：对比表 + 生态图 + 专题</text>
           <text x="808" y="259" font-size="11" fill="#5C6B80">+ 内地/香港双轨拆解</text>
         </g>
 
-        <!-- 箭头 -->
         <line x1="258" y1="184" x2="276" y2="184" stroke="#1E5AA8" stroke-width="1.8" marker-end="url(#ar)"/>
         <line x1="516" y1="184" x2="534" y2="184" stroke="#1E5AA8" stroke-width="1.8" marker-end="url(#ar)"/>
         <line x1="774" y1="184" x2="792" y2="184" stroke="#1E5AA8" stroke-width="1.8" marker-end="url(#ar)"/>
 
-        <!-- 反馈线 -->
         <path d="M 927 272 L 927 300 L 139 300 L 139 272" fill="none" stroke="#C9A227" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arg)"/>
         <text x="470" y="316" font-size="11.5" fill="#7A5C05">模块三 / 四 的监管实践与案例反向校验模块一 / 二 的结论</text>
 
-        <!-- 横向底座：证据链 -->
         <rect x="20" y="340" width="1040" height="70" rx="10" fill="url(#g1)"/>
         <text x="40" y="367" font-size="13" font-weight="700" fill="#FFFFFF">贯穿底座 · 证据链与质控</text>
-        <text x="40" y="387" font-size="11.5" fill="#B9CDE8">来源分级 A/B/C → 每条事实挂来源 URL + 核验日期 + 状态标签 → 双源交叉 → 冲突裁决（官方登记册优先）→ 纠偏日志 → 数字千分位与口径表 → 渲染截图抽检</text>
-        <text x="40" y="402" font-size="11" fill="#7FA3CF">所有模块共用：术语表 · 来源清单 sources.csv · 牌照矩阵 licenses-matrix.xlsx · 每周复核（若周期执行）</text>
+        <text x="40" y="387" font-size="11.5" fill="#B9CDE8">来源分级 A/B/C → 每条事实挂来源 URL + 核验日期 + 状态标签 + 核验状态 → 双源交叉 → 冲突裁决（官方登记册优先）→ 纠偏日志</text>
+        <text x="40" y="402" font-size="11" fill="#7FA3CF">所有模块共用：术语表 · 来源清单 sources.csv · 计数口径规则 · 牌照与发行人登记册快照 · 渲染截图抽检</text>
       </g>
     </svg>
     <div class="cap">图 1 · 调研框架：规则层 → 执行层 → 玩家层 → 增量层，证据链贯穿始终</div>
@@ -407,22 +431,22 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
     <div class="mod">
       <div class="mno">MODULE 01</div>
       <h4>全球监管地图与趋势</h4>
-      <ul><li>12 个一级辖区标准卡</li><li>20+ 二级辖区紧凑卡</li><li>辖区 × 11 维总矩阵</li><li>2023–2028 立法 / 生效时间线</li><li>7 条趋势与证据锚点</li></ul>
+      <ul><li>监管机构类型学与侧重画像</li><li>12 张一级辖区标准卡</li><li>5 张重点二级半页卡 + 20+ 紧凑卡</li><li>辖区 × 11 维总矩阵</li><li>8 条趋势，逐条配反证</li></ul>
     </div>
     <div class="mod">
       <div class="mno">MODULE 02</div>
       <h4>牌照体系与合规运营</h4>
-      <ul><li>业务线 × 牌照矩阵（10 条业务线）</li><li>合规中台 9 大能力域</li><li>Travel Rule 端到端流程 + 阈值库</li><li>工具栈选型表</li><li>申请 / 接入路径与失败点</li></ul>
+      <ul><li>业务线 × 牌照矩阵（10 条业务线）</li><li>永续与衍生品监管定性专题</li><li>合规中台 9 大能力域 + FATF 条款对齐</li><li>Travel Rule 端到端流程 + 阈值库</li><li>组织与人员 · 实体架构 · 三类接入</li></ul>
     </div>
     <div class="mod">
       <div class="mno">MODULE 03</div>
       <h4>交易所合规转型对标</h4>
-      <ul><li>20+ 家交易所档案</li><li>牌照拼图热力图</li><li>合规所经济性与估值 / M&amp;A</li><li>4–6 篇深度案例</li><li>转型路径评分卡（可选）</li></ul>
+      <ul><li>深度档案 15 家 × 10 维</li><li>轻量档案 30+ 家</li><li>原生持牌所生存现状</li><li>牌照拼图热力图</li><li>转型路径、并购与牌照交易</li></ul>
     </div>
     <div class="mod">
       <div class="mno">MODULE 04</div>
       <h4>稳定币与 RWA 专题</h4>
-      <ul><li>稳定币监管 8 辖区对比</li><li>持牌发行人登记册快照</li><li>RWA 口径 / 规模 / 生态图</li><li>股票代币化、国债基金等 4 专题</li><li>内地—香港双轨专章</li></ul>
+      <ul><li>稳定币监管 8 辖区对比</li><li>持牌发行人登记册快照</li><li>非美元稳定币与跨境支付</li><li>RWA 辖区对比 · 口径 · 生态图</li><li>内地—香港双轨专章</li></ul>
     </div>
   </div>
 </section>
@@ -432,123 +456,204 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
   <h2><span class="no">03</span>模块一 · 全球监管地图：机构、法规、侧重点与趋势</h2>
   <p class="lead">回答「谁在管、依据什么管、管什么、管到多严、接下来往哪走」——为后续所有牌照与业务判断提供规则底图。</p>
 
-  <h3>3.1 调研维度（每个一级辖区一张标准卡）</h3>
+  <h3>3.1 监管机构类型学<span class="tag t-new">v0.2 新增</span></h3>
+  <p>原问题是「监管机构<b>一般</b>是什么」，只按国家罗列回答不了。先把机构按职能归类，再看各辖区如何组合。</p>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:150px">机构类型</th><th style="width:27%">管什么</th><th>典型机构（示例）</th><th style="width:27%">交易所要对接的事项</th></tr></thead>
+      <tbody>
+        <tr><td class="k">证券 / 投资者保护型</td><td>产品定性（是否证券）、交易平台与经纪 / 资管牌照、信息披露、市场行为</td><td>美国 SEC、中国香港 SFC、新加坡 MAS、英国 FCA、加拿大 CSA</td><td>平台发牌、代币上市审查、适当性、营销限制、代币化证券分销</td></tr>
+        <tr><td class="k">衍生品监管型</td><td>期货 / 期权 / 永续合约、交易场所与清算机构、保证金与仓位</td><td>美国 CFTC、欧盟各国 MiFID 主管机构、日本与韩国的衍生品主管部门</td><td>永续与杠杆产品是否可做、零售准入、场所与清算安排</td></tr>
+        <tr><td class="k">央行 / 支付与货币稳定型</td><td>稳定币发行、支付服务、储备资产、系统性风险</td><td>美联储、英格兰银行、香港 HKMA、阿联酋 CBUAE、新加坡 MAS（支付职能）</td><td>稳定币牌照、法币出入金、储备托管与赎回</td></tr>
+        <tr><td class="k">反洗钱情报与金融情报型</td><td>VASP 注册 / 许可、可疑交易报告、Travel Rule、现场检查</td><td>美国 FinCEN、澳大利亚 AUSTRAC、香港 JFIU、韩国 KoFIU 及各辖区金融情报中心</td><td>注册、AML 方案、可疑交易报告、记录保存</td></tr>
+        <tr><td class="k">制裁与执法型</td><td>制裁名单、资产冻结、刑事与民事执法</td><td>美国 OFAC 与司法部、英国 OFSI、欧盟及各成员国执行机构</td><td>名单筛查、冻结与上报、地域封禁</td></tr>
+        <tr><td class="k">综合 / 一体化监管型</td><td>一家机构覆盖银行、证券、支付、AML 多个领域</td><td>瑞士 FINMA、新加坡 MAS、阿联酋部分酋长国级机构</td><td>单一对口、统一申请材料</td></tr>
+        <tr><td class="k">专属新设型</td><td>专为虚拟资产设立的监管机构，常配独立规则手册</td><td>迪拜 VARA</td><td>按规则手册分品类发牌</td></tr>
+        <tr><td class="k">税务型</td><td>税务报告、跨境信息交换（CARF / CRS）</td><td>美国 IRS、英国 HMRC 及各辖区税务机关</td><td>客户税务身份采集、年度报送</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.2 监管侧重画像<span class="tag t-new">v0.2 新增</span></h3>
+  <p>每个辖区按四个方向各打 1–5 分，绘成一张热力图，直接回答「侧重点是什么」。评分依据写入附录。</p>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:170px">侧重方向</th><th>判断依据（调研时取证）</th><th style="width:29%">典型表现</th></tr></thead>
+      <tbody>
+        <tr><td class="k">投资者保护与行为监管</td><td>零售可交易品类、杠杆上限、适当性、营销限制、投诉与赔偿安排</td><td>限制零售衍生品、禁止诱导性推广</td></tr>
+        <tr><td class="k">金融稳定与货币主权</td><td>稳定币储备与赎回规则、是否禁付息、对本币稳定币的偏好</td><td>全额储备、平价赎回、优先本币</td></tr>
+        <tr><td class="k">反洗钱与制裁</td><td>是否 AML 注册先行、Travel Rule 执法记录、处罚金额</td><td>无 AML 注册即刑事违法、高频执法</td></tr>
+        <tr><td class="k">创新与牌照竞争</td><td>发牌速度、沙盒、税收与资本门槛、是否争取成为区域枢纽</td><td>设专属机构、主动招揽持牌机构</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3.3 调研维度（每个一级辖区一张标准卡）</h3>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th style="width:34px">#</th><th style="width:150px">维度</th><th>具体调研内容</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td class="k">监管机构与分工</td><td>银行 / 证券 / 衍生品 / 支付 / AML / 央行 / 税务各自主管什么；中央与地方（如美国联邦 vs 州）如何分工；是否存在多牌照主体（迪拜 VARA 与联邦 CBUAE、香港 SFC 与 HKMA）</td></tr>
-        <tr><td>2</td><td class="k">法律基础与牌照类型</td><td>专项法（MiCA、稳定币条例、VATP 发牌制度）vs 证券法 / 支付法延伸 vs 禁令；牌照名称、发放对象、可否护照</td></tr>
+        <tr><td>1</td><td class="k">监管机构与分工</td><td>按 §3.1 的类型标注本辖区由谁负责哪一块；中央与地方如何分工；是否多牌照主体并存（迪拜 VARA 与联邦 CBUAE、香港 SFC 与 HKMA）</td></tr>
+        <tr><td>2</td><td class="k">法律基础与牌照类型</td><td>专项法（MiCA、稳定币条例、VATP 发牌制度）还是证券法 / 支付法延伸；牌照名称、发放对象、可否护照</td></tr>
         <tr><td>3</td><td class="k">受监管业务范围</td><td>现货、衍生品 / 永续 / 期权、杠杆、质押、借贷、托管、稳定币、RWA、法币出入金——逐项标注「允许 / 限制 / 禁止」</td></tr>
         <tr><td>4</td><td class="k">准入门槛</td><td>本地实体、最低资本金、本地高管 / 常驻合规官、股东与高管适格性、系统与网络安全审计、外包要求</td></tr>
-        <tr><td>5</td><td class="k">核心持续义务</td><td>AML/CFT、Travel Rule、制裁、客户资产隔离与托管、储备 / 资本、信息披露、营销合规、适当性、税务报告（CARF/DAC8/1099-DA）</td></tr>
+        <tr><td>5</td><td class="k">核心持续义务</td><td>AML/CFT、Travel Rule、制裁、客户资产隔离与托管、储备 / 资本、信息披露、营销合规、适当性、税务报告（CARF / DAC8 / 1099-DA）</td></tr>
         <tr><td>6</td><td class="k">零售 vs 专业投资者</td><td>零售能否交易衍生品 / 杠杆上限、产品准入（往绩要求、稳定币 / 代币化证券可否零售）、营销与适当性限制</td></tr>
         <tr><td>7</td><td class="k">执法力度与典型案例</td><td>2024–2026 重大处罚 / 刑事 / 清退案例；执法重点（无牌经营、AML、市场操纵、制裁规避）</td></tr>
         <tr><td>8</td><td class="k">牌照成本与周期</td><td>官方费用、最低资本、外部审计 / 法律费用区间、实际获批周期（区分官方口径与市场观察，标注为估算）</td></tr>
-        <tr><td>9</td><td class="k">外资准入与跨境</td><td>可否直接用第三国牌照、护照 / 等效 / 通知机制、反向招揽（reverse solicitation）边界、地域封禁义务</td></tr>
-        <tr><td>10</td><td class="k">2027–2028 路线图</td><td>已排期的生效 / 复审 / 过渡期截止；待定立法及概率判断（标明为判断）</td></tr>
-        <tr><td>11</td><td class="k">风险与优先级（可选）</td><td>监管确定性、门槛、税负、银行通道可得性、市场容量 → 低 / 中 / 高定性打分，形成「准入优先级」</td></tr>
+        <tr><td>9</td><td class="k">外资准入与跨境</td><td>可否直接用第三国牌照、护照 / 等效 / 通知机制、反向招揽边界、地域封禁义务</td></tr>
+        <tr><td>10</td><td class="k">路线图</td><td>已排期的生效 / 复审 / 过渡期截止；待定立法及概率判断（标明为判断）</td></tr>
+        <tr><td>11</td><td class="k">风险与优先级</td><td>监管确定性、门槛、税负、银行通道可得性、市场容量 → 低 / 中 / 高定性打分，形成「准入优先级」</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>3.2 一级辖区预研快照（正式执行时逐条核验并刷新）</h3>
+  <h3>3.4 一级辖区预研快照</h3>
+  <p class="small muted">核验状态：<span class="tag t-ok">A 已核</span> 已对照官方登记册或官方文件；<span class="tag t-warn">B 转述</span> 来自登记册镜像站或专业机构，待回官方原始文件核对；<span class="tag t-draft">未核验</span> 仅为线索，正式执行前不得引用。所有条目在正式执行时逐条刷新。</p>
   <div class="tbl-wrap">
     <table class="compact">
-      <thead><tr><th style="width:104px">辖区</th><th style="width:190px">主要监管机构</th><th>核心制度 / 依据</th><th style="width:30%">2026 年状态锚点</th></tr></thead>
+      <thead><tr><th style="width:96px">辖区</th><th style="width:170px">主要监管机构</th><th>核心制度 / 依据</th><th style="width:31%">状态锚点</th><th style="width:70px">核验</th></tr></thead>
       <tbody>
-        <tr><td class="k">欧盟</td><td>ESMA / EBA / EIOPA + 成员国 NCA（MFSA、FMA、CBI、CSSF、BaFin 等）</td><td>MiCA（EU）2023/1114；资金转移条例 TFR 2023/1113；DORA</td><td><span class="tag t-ok">已生效</span> MiCA 过渡期 2026-07-01 结束；ESMA 登记册 2026-12-01 检索约 412 条有效记录（多实体 / 多服务口径）；MiCA 复审咨询 2026-09-30 截止；头部交易所未全部持牌（如 Binance 不在登记册，报道称 2026-06 撤回希腊申请，待核）</td></tr>
-        <tr><td class="k">美国</td><td>SEC、CFTC、FinCEN、OFAC、OCC、Fed；州级 NYDFS、DFPI、各州 MTL</td><td>联邦证券法 / 商品交易法、BSA；GENIUS Act（2025-07-18 签署）；州 BitLicense / DFAL / SPDI</td><td><span class="tag t-draft">立法未成</span> CLARITY Act 参议院 2026-09-15 终止辩论动议 49:50 未通过；SEC 2026-08-18 提出 Regulation Crypto Assets；SEC/CFTC 2026-03-17 联合把 BTC/ETH/SOL/XRP 定性为数字商品；GENIUS <span class="tag t-warn">2027-01-18 生效</span></td></tr>
-        <tr><td class="k">英国</td><td>HMT、FCA、PRA、BoE</td><td>FSMA 2000；MLR 2017；FCA 加密资产制度（据报道 PS26/10，2026-06-30 定稿）</td><td><span class="tag t-warn">已定稿·待生效</span> 制度 2027-10-25 启动，申请窗口据报道至 2027-02-28</td></tr>
-        <tr><td class="k">瑞士 / 列支敦士登</td><td>FINMA；列支敦士登 FMA</td><td>DLT Act（2021）；TVTG（列支敦士登）</td><td><span class="tag t-ok">已生效</span> DLT 交易设施牌照；银行 / 证券交易商可做托管与代币化证券</td></tr>
-        <tr><td class="k">香港</td><td>SFC、HKMA、JFIU、税务局</td><td>SFO 与 SFC VATP 发牌制度；《稳定币条例》（Cap. 656）；2025-11 SFC 通函</td><td><span class="tag t-ok">已生效</span> 持牌 VATP 13 家（SFC 名单，2026-05-29）；稳定币发行人牌照 2 张（2026-04-10，汇丰、碇点）；SFC 正就 4 类服务提供者发牌制定条例草案，目标 2026 年内提交立法会；CARF/CRS 条例草案 2026-06-03 提交，2028 起交换</td></tr>
-        <tr><td class="k">新加坡</td><td>MAS</td><td>Payment Services Act（DPT 服务）；单一货币稳定币（SCS）框架；数字代币服务商制度</td><td><span class="tag t-ok">已生效</span> 持牌 MPI / 小型支付机构可提供 DPT 服务；SCS 框架 2023-08 定稿、实施立法推进中（据报道 2026-09-01 草案、10 月咨询结束，待核）</td></tr>
-        <tr><td class="k">日本</td><td>FSA + 地方财务局</td><td>资金决済法（暗号资产交换业登记）；金融商品取引法；稳定币三类发行主体</td><td><span class="tag t-ok">已生效</span> 登记制成熟；2025 年修正案 2026-06 生效（信托型稳定币储备可含 50% 国债等）；首个合规日元稳定币 JPYC（2025-10，待核）</td></tr>
-        <tr><td class="k">韩国</td><td>FSC / FSS、KoFIU</td><td>虚拟资产使用者保护法（2024-07 生效）；第二阶段立法（稳定币、准入、发行）</td><td><span class="tag t-warn">第一阶段生效</span> 交易所实名银行合作制；第二阶段立法推进中（稳定币权限之争，待核）</td></tr>
-        <tr><td class="k">阿联酋</td><td>CBUAE；VARA（迪拜）；ADGM FSRA；DIFC DFSA</td><td>联邦支付代币服务条例（2024-06，AED 15,000,000 初始资本）；VARA 虚拟资产规则手册；各自由区制度</td><td><span class="tag t-ok">已生效</span> AE Coin 等迪拉姆支付代币获批；VARA 全面牌照（Bybit 等）；过渡期 2026 结束</td></tr>
-        <tr><td class="k">澳大利亚</td><td>ASIC、AUSTRAC、Treasury</td><td>AML/CTF Act；Corporations Act；数字资产平台（DAP）制度立法</td><td><span class="tag t-draft">过渡中</span> AUSTRAC 注册 + ASIC 个案执法；DAP 制度与过渡安排待核</td></tr>
-        <tr><td class="k">加拿大</td><td>CSA（各省）、OSFI、FinTRAC</td><td>省级证券法（CSA 承诺条款）；FinTRAC MSB 注册；稳定币立法（待核）</td><td><span class="tag t-ok">已生效</span> 13 家平台签署承诺条款；稳定币联邦立法进展待核</td></tr>
-        <tr><td class="k">离岸枢纽</td><td>CIMA（开曼）、SCB（巴哈马）、BVI FSC、BMA（百慕大）、FSC（毛里求斯）、FSA（塞舌尔）</td><td>开曼 VASPA（2020）；巴哈马 DARE Act；BVI VASP Act（2022）；百慕大 DABA</td><td><span class="tag t-ok">已生效</span> 多数头部离岸主体的注册地 / 离岸美元清算与稳定币发行地；同时是 FATF「离岸 VASP」风险关注点</td></tr>
+        <tr><td class="k">欧盟</td><td>ESMA / EBA / EIOPA + 成员国主管机构（BaFin、ACPR、FMA、CBI、CSSF 等）</td><td>MiCA（EU）2023/1114；资金转移条例 2023/1113；DORA</td><td>MiCA 过渡期 2026-07-01 结束，此后无授权者不得在欧盟展业；登记册镜像站显示持牌机构 426 家（按法人口径，2026-12-17）与 324 家（2026-12-18）两种统计；EMT 发行人 26 家 / 22 家两种口径；ART 0 家；头部交易所是否在册需逐家核对</td><td><span class="tag t-warn">B 转述</span></td></tr>
+        <tr><td class="k">美国</td><td>SEC、CFTC、FinCEN、OFAC、OCC、美联储；州级 NYDFS 等及各州汇牌</td><td>联邦证券法 / 商品交易法、银行保密法；GENIUS Act（2025-07-18 签署）；州级牌照</td><td>市场结构立法（CLARITY Act）进展待核；SEC / CFTC 的规则与联合声明待核；GENIUS Act <span class="tag t-warn">2027-01-18 生效</span></td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">英国</td><td>HMT、FCA、PRA、英格兰银行</td><td>FSMA 2000；MLR 2017；FCA 加密资产制度</td><td>据报道新制度 2027-10-25 启动，定稿文件编号与申请窗口待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">瑞士 / 列支敦士登</td><td>FINMA；列支敦士登 FMA</td><td>DLT Act；TVTG（列支敦士登）</td><td>DLT 交易设施牌照；银行 / 证券交易商可做托管与代币化证券</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">香港</td><td>SFC、HKMA、JFIU、税务局</td><td>SFO 与 VATP 发牌制度；《稳定币条例》（Cap. 656）</td><td>SFC 持牌虚拟资产交易平台名单 13 家（含 VDX 2026-02-13、NewBX 2026-05-18 发牌）；SFC 2025-26 年报：截至 2026-03-31 为 12 家，另有 7 份申请在审；持牌平台可向专业投资者销售无 12 个月往绩的资产，可分销代币化证券与持牌稳定币；2 家平台可提供质押；允许与海外关联方共享订单簿；交易与托管服务提供者发牌条例草案拟于 2026 年提交立法会；HKMA 稳定币发行人 2 家（碇点 FRS01、汇丰 FRS02，2026-04-10 生效）</td><td><span class="tag t-ok">A 已核</span></td></tr>
+        <tr><td class="k">新加坡</td><td>MAS</td><td>Payment Services Act（数字支付代币服务）；单一货币稳定币框架；数字代币服务商制度</td><td>持牌支付机构可提供数字支付代币服务；稳定币框架的实施立法进展待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">日本</td><td>FSA + 地方财务局</td><td>资金结算法（加密资产交换业登记）；金融商品交易法；稳定币三类发行主体</td><td>登记制成熟；稳定币相关修正案与日元稳定币发行情况待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">韩国</td><td>FSC / FSS、KoFIU</td><td>虚拟资产使用者保护法；第二阶段立法</td><td>第一阶段已生效；稳定币与发行人准入的立法进展待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">阿联酋</td><td>CBUAE；VARA（迪拜）；ADGM FSRA；DIFC DFSA</td><td>联邦支付代币服务条例；VARA 规则手册；各自由区制度</td><td>迪拉姆支付代币已有个案获批（具体名单待核）；VARA 发牌情况与过渡期安排待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">澳大利亚</td><td>ASIC、AUSTRAC、Treasury</td><td>AML/CTF Act；Corporations Act；数字资产平台制度立法</td><td>AUSTRAC 注册加 ASIC 个案执法；数字资产平台制度进展待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">加拿大</td><td>CSA（各省）、OSFI、FinTRAC</td><td>省级证券法（CSA 承诺条款）；FinTRAC MSB 注册</td><td>平台承诺条款签署数量与稳定币立法进展待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">离岸枢纽</td><td>CIMA（开曼）、SCB（巴哈马）、BVI FSC、BMA（百慕大）、FSC（毛里求斯）、FSA（塞舌尔）</td><td>开曼 VASPA；巴哈马 DARE Act；BVI VASP Act；百慕大 DABA</td><td>头部交易所集团注册地的集中地；各辖区是否仍在 FATF 强化监控名单需逐个核对</td><td><span class="tag t-draft">未核验</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted">注：上表为预研锚点，仅用于说明调研范围与结构；正式执行时逐条核验官方原文、补齐访问日期与来源链接，并统一到「辖区卡片」标准格式。</p>
 
-  <h3>3.3 预期输出的趋势判断（待证据验证，非定论）</h3>
-  <div class="two">
-    <div class="box">
-      <h4>监管范式</h4>
-      <ol>
-        <li><b>从 AML 注册走向全牌照审慎 + 行为监管</b>，过渡期结束后集中清退（欧盟 3,000+ 预登记 vs 约 230–320 家持牌，口径待统一）。</li>
-        <li><b>美国「机构规则补位」时期</b>：市场结构法未成，SEC / CFTC 用规则与豁免推进；州与联邦双轨不变，政策可逆性高。</li>
-        <li><b>稳定币成文法竞赛</b>：美、欧、港、阿、日已落地，新、英在途；银行 / 持牌机构主导、本币优先、禁付息、全储备。</li>
-        <li><b>Travel Rule 从立法转向执法</b>：FATF 2026-07 第 7 次更新显示 83% 辖区已立法，但已立法辖区中约 60% 尚未有针对 Travel Rule 的检查发现或执法行动。</li>
-      </ol>
-    </div>
-    <div class="box">
-      <h4>竞争与边界</h4>
-      <ol start="5">
-        <li><b>税务透明全球化</b>：OECD CARF 2027 首次交换、欧盟 DAC8、香港 2028、美国 1099-DA。</li>
-        <li><b>牌照护照 vs 碎片化</b>：欧盟护照、美国 50 州、英国 2027 新制度、香港 / 新加坡 / 迪拜枢纽竞争，互认仍缺位。</li>
-        <li><b>产品边界松动但衍生品仍受限</b>：香港允许持牌平台向 PI 销售无 12 个月往绩资产、向零售销售持牌稳定币与代币化证券；欧盟零售衍生品限制延续；DeFi 与自托管仍是监管空白（FATF：仅 2 个辖区实际许可 DeFi 安排）。</li>
-        <li><b>中国内地反向强化</b>：2026-02-06 八部门 42 号文首次定义 RWA 代币化并提出「境内严禁、境外严管」，与香港制度形成双轨对照。</li>
-      </ol>
-    </div>
+  <h3>3.5 重点二级辖区（半页卡）<span class="tag t-new">v0.2 新增</span></h3>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:110px">辖区</th><th style="width:36%">为什么单列</th><th>半页卡要回答的问题</th></tr></thead>
+      <tbody>
+        <tr><td class="k">中国台湾</td><td>中文市场、监管细则更新活跃</td><td>VASP 登记制与洗钱防制细则；Travel Rule 本地门槛（据报道 2026-10-20 修正，待核）；稳定币与衍生品立场；对境外平台的管辖主张</td></tr>
+        <tr><td class="k">印度</td><td>用户规模大、税负与执法力度突出</td><td>是否已有 VASP 制度化立法；交易税与 TDS 的影响；离岸平台被封锁的情况</td></tr>
+        <tr><td class="k">巴西</td><td>拉美最大市场</td><td>虚拟资产服务提供者监管框架的生效时间；牌照类型；稳定币（尤其美元稳定币）在支付中的角色</td></tr>
+        <tr><td class="k">土耳其</td><td>高通胀下的稳定币需求、区域枢纽定位</td><td>资本市场委员会的牌照与多起本地平台发牌情况；支付机构参与；零售杠杆限制</td></tr>
+        <tr><td class="k">沙特</td><td>中东最大市场、资本管理局框架</td><td>虚拟资产监管框架的落地进度；与阿联酋的路线差异；境外平台准入</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <h3>3.4 可视化交付</h3>
+  <h3>3.6 趋势判断（待证据验证，非定论）</h3>
+  <p class="small muted">v0.1 的 8 条趋势只有结论没有反证。v0.2 起每条趋势必须配「支持证据、反证或例外、待验证点」三栏，趋势才允许进入总览页。</p>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:34px">#</th><th style="width:210px">趋势</th><th>支持证据（预研）</th><th style="width:29%">反证 / 待验证点</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="k">从 AML 注册走向全牌照审慎与行为监管</td><td>欧盟过渡期 2026-07-01 结束，此前登记的机构多数退出或被并购（律所解读）</td><td>各国预登记数量与最终持牌数量的口径需统一；退出者去向缺少系统数据</td></tr>
+        <tr><td>2</td><td class="k">美国以机构规则补位市场结构立法</td><td>立法进展反复，监管机构以规则、豁免和联合声明推进</td><td>立法是否在本届国会推进；州与联邦双轨的稳定性</td></tr>
+        <tr><td>3</td><td class="k">稳定币成文法竞赛</td><td>美、欧、港、阿、日已有制度；英、新在途</td><td>英国、新加坡的生效时间；香港首批仅 2 张，金管局称后续数量「非常有限」</td></tr>
+        <tr><td>4</td><td class="k">Travel Rule 从立法转向执法</td><td>FATF 2026-07 更新：69 个受调查辖区中 55 个报告已有 Travel Rule 立法（二手转录，约 80%）</td><td>另有「83%」说法，须以 FATF 原表核对；执法案例数量缺少统计</td></tr>
+        <tr><td>5</td><td class="k">税务透明全球化</td><td>OECD CARF、欧盟 DAC8、香港与美国的报送规则</td><td>各国首次交换年份；对交易所系统改造的实际成本</td></tr>
+        <tr><td>6</td><td class="k">牌照护照与碎片化并存</td><td>欧盟护照；美国州级牌照；香港、新加坡、迪拜枢纽竞争</td><td>互认安排是否出现；集团多实体架构的实际运营成本</td></tr>
+        <tr><td>7</td><td class="k">产品边界松动，衍生品仍受限</td><td>香港放开专业投资者门槛、质押与共享订单簿；阿联酋等地允许衍生品</td><td>零售永续在主要持牌辖区仍受限；离岸主体提供永续、持牌主体只做现货的结构是否被监管容忍</td></tr>
+        <tr><td>8</td><td class="k">传统金融机构入局</td><td>交易所被传统机构投资或收购、交易所收购银行与券商牌照的报道增多（待核）</td><td>哪些交易已完成交割；是否改变了交易所的估值逻辑</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">v0.1 中的「中国内地反向强化」一条移到模块四的内地—香港专章，避免与「禁止性框架」的口径重复。</p>
+
+  <h3>3.7 可视化交付</h3>
   <ul>
-    <li>辖区 × 11 维总矩阵（HTML 交互表，可筛选「一级 / 二级」「已生效 / 待生效 / 禁止」）。</li>
-    <li>12 张标准辖区卡片（含时间线、机构关系图、牌照清单入口）。</li>
-    <li>一张 2023–2028 立法与生效时间线（SVG，可打印）。</li>
-    <li>趋势雷达：每条趋势配 2–3 个一级证据锚点与反证。</li>
+    <li>监管机构类型 × 辖区对照表，以及 12 个辖区的侧重画像热力图。</li>
+    <li>辖区 × 11 维总矩阵（HTML 交互表，可筛选层级与状态）。</li>
+    <li>12 张一级辖区标准卡 + 5 张重点二级半页卡 + 20+ 张紧凑卡。</li>
+    <li>一张制度时间线（2019–2030，SVG，可打印）。</li>
+    <li>趋势雷达：8 条趋势，每条配支持证据、反证与待验证点。</li>
   </ul>
 </section>
 
 <!-- ============ 4 模块二 ============ -->
 <section class="block" id="s4">
   <h2><span class="no">04</span>模块二 · 交易所合规业务与牌照体系：业务、牌照、流程、工具</h2>
-  <p class="lead">回答「做哪条业务要哪张牌、拿牌前怎么申请、拿牌后合规中台怎么跑、每一步用什么工具、接入哪些网络」。</p>
+  <p class="lead">回答「做哪条业务要哪张牌、拿牌前怎么申请、拿牌后合规体系怎么跑、组织怎么设、每一步用什么工具、接入哪些网络」。</p>
 
   <h3>4.1 业务线 × 牌照映射（核心矩阵）</h3>
   <div class="tbl-wrap">
     <table class="compact">
       <thead><tr><th style="width:120px">业务线</th><th>典型牌照 / 授权（示例辖区）</th><th style="width:31%">关键要求与边界</th></tr></thead>
       <tbody>
-        <tr><td class="k">现货交易平台</td><td>欧盟 MiCA CASP（交易平台服务）；香港 SFC VATP（1、7 号牌）；新加坡 MAS DPT（MPI）；日本 暗号资产交换业；美国 州 MTL + BitLicense / DFAL；迪拜 VARA</td><td>客户资产隔离、冷热钱包比例、上市 / 下架治理、市场监控、适合性评估、营销合规</td></tr>
-        <tr><td class="k">衍生品（永续 / 期货 / 期权）</td><td>美国 CFTC DCM/DCO/FCM；欧盟 MiFID II 投资公司 / 交易场所；英国 FCA 投资公司；香港 SFC 1/2/7 号牌（零售虚拟资产期货受限）；新加坡 MAS 衍生品；日本 金商法</td><td>零售准入多受限（杠杆上限、专业投资者）；中央对手方与客户资产；市场滥用（MAR）/ 仓位与保证金规则</td></tr>
-        <tr><td class="k">经纪 / 机构业务</td><td>美国 SEC broker-dealer；欧盟 MiFID II；香港 SFC 1 号牌；新加坡 CMS；英国 FCA</td><td>订单路由、最佳执行、利益冲突、机构 KYC / KYB</td></tr>
-        <tr><td class="k">资管 / 投资顾问</td><td>美国 SEC RIA；欧盟 MiFID II；香港 SFC 9、4 号牌；新加坡 CMS</td><td>适当性、托管安排、投资者分类（PI / 零售）</td></tr>
-        <tr><td class="k">托管</td><td>美国 OCC 国民信托 / NYDFS 信托 / 州信托；欧盟 CASP 托管服务；香港 SFC 关联实体托管（2025-11 通函）、拟议发牌制度；新加坡 MAS；日本 信托 / 银行</td><td>破产隔离、私钥管理（多签 / MPC / HSM）、合格托管人、审计、保险</td></tr>
-        <tr><td class="k">稳定币发行</td><td>欧盟 MiCA EMT / ART（EMI 或信贷机构 + 白皮书通报）；美国 GENIUS Act 许可支付稳定币发行人；香港《稳定币条例》牌照；日本 资金移动业 / 信托 / 银行；新加坡 SCS；阿联酋 CBUAE 支付代币</td><td>全额储备与合格资产、平价赎回、禁付息、资本金、储备托管与审计、境外发行人限制</td></tr>
-        <tr><td class="k">支付 / 电子货币</td><td>美国 FinCEN MSB + 州 MTL；欧盟 EMI / PI；香港 MSO / 储值支付工具；新加坡 MPI；英国 EMI / API</td><td>法币出入金、代理行与清算、备付金、外汇管理</td></tr>
-        <tr><td class="k">RWA / 代币化证券</td><td>证券法发行 / 注册或豁免（美国 Reg A+ / Reg D / Reg S；香港 SFC 1、4、6、7、9 号牌 + 代币化证券通函；新加坡 CMS；欧盟 DLT Pilot Regime、MiFID II）</td><td>证券属性认定、SPV 与破产隔离、过户代理、投资者适当性、二级流动性、许可链 / 公链选择</td></tr>
-        <tr><td class="k">质押 / 生息 / 借贷</td><td>视辖区定性：证券 / 集体投资 / 借贷牌照；欧盟 MiCA 质押服务；美国 SEC / 州</td><td>是否构成证券、底层资产风险、杠杆与再抵押限制、披露</td></tr>
-        <tr><td class="k">法币出入金与银行通道</td><td>本地银行合作、EMI 账户、MSB / MTL、跨境支付</td><td>银行去风险化、专户与信托安排、备付与对账、制裁与资金来源核查</td></tr>
+        <tr><td class="k">现货交易平台</td><td>欧盟 MiCA CASP（交易平台服务）；香港 SFC VATP（1、7 号牌）；新加坡 MAS 数字支付代币服务；日本加密资产交换业；美国州级汇牌与州级虚拟货币牌照；迪拜 VARA</td><td>客户资产隔离、冷热钱包比例、上市 / 下架治理、市场监控、适当性评估、营销合规</td></tr>
+        <tr><td class="k">衍生品（永续 / 期货 / 期权）</td><td>美国 CFTC（交易场所 / 清算机构 / 期货经纪商）；欧盟 MiFID II 投资公司与交易场所；英国 FCA 投资公司；香港 SFC（零售虚拟资产衍生品受限）；新加坡、日本各自的衍生品制度</td><td>零售准入多受限（杠杆上限、专业投资者）；中央对手方与客户资产；市场滥用规则；仓位与保证金规则</td></tr>
+        <tr><td class="k">经纪 / 机构业务</td><td>美国 SEC 券商注册；欧盟 MiFID II；香港 SFC 1 号牌；新加坡 CMS；英国 FCA</td><td>订单路由、最佳执行、利益冲突、机构尽职调查</td></tr>
+        <tr><td class="k">资管 / 投资顾问</td><td>美国 SEC 投资顾问注册；欧盟 MiFID II；香港 SFC 9、4 号牌；新加坡 CMS</td><td>适当性、托管安排、投资者分类（专业投资者 / 零售）</td></tr>
+        <tr><td class="k">托管</td><td>美国 OCC 信托 / NYDFS 信托；欧盟 CASP 托管服务；香港托管服务提供者（发牌制度制定中）；新加坡、日本相应制度</td><td>破产隔离、私钥管理（多签 / MPC / 硬件安全模块）、合格托管人、审计、保险</td></tr>
+        <tr><td class="k">稳定币发行</td><td>欧盟 MiCA EMT / ART；美国 GENIUS Act 许可发行人；香港《稳定币条例》牌照；日本三类发行主体；新加坡稳定币框架；阿联酋 CBUAE 支付代币</td><td>全额储备与合格资产、平价赎回、禁付息、资本金、储备托管与审计、境外发行人限制</td></tr>
+        <tr><td class="k">支付 / 电子货币</td><td>美国 FinCEN MSB + 州级汇牌；欧盟 EMI / PI；香港 MSO / 储值支付工具；新加坡支付机构；英国 EMI / API</td><td>法币出入金、代理行与清算、备付金、外汇管理</td></tr>
+        <tr><td class="k">RWA / 代币化证券</td><td>证券法发行注册或豁免（美国 Reg A+ / Reg D / Reg S）；香港 SFC 1、4、6、7、9 号牌与代币化证券通函；新加坡 CMS；欧盟 DLT Pilot Regime、MiFID II</td><td>证券属性认定、SPV 与破产隔离、过户代理、投资者适当性、二级流动性、许可链 / 公链选择</td></tr>
+        <tr><td class="k">质押 / 生息 / 借贷</td><td>视辖区定性：证券 / 集体投资 / 借贷牌照；欧盟 CASP 质押服务；美国联邦与州级</td><td>是否构成证券、底层资产风险、杠杆与再质押限制、披露</td></tr>
+        <tr><td class="k">法币出入金与银行通道</td><td>本地银行合作、电子货币机构账户、MSB、跨境支付</td><td>银行去风险化、专户与信托安排、备付与对账、制裁与资金来源核查</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted">矩阵将扩展为「业务线 × 12 个一级辖区 + 20+ 二级辖区」的完整表格（附录 xlsx 可视化版本），单元格填写牌照 / 主管机构 / 状态 / 关键限制。</p>
+  <p class="small muted">矩阵将扩展为「业务线 × 12 个一级辖区 + 25 个二级辖区」的完整表格（附录 xlsx），单元格填写牌照、主管机构、状态、关键限制。</p>
 
-  <h3>4.2 合规中台 9 大能力域：做什么、依据、工具、证据</h3>
+  <h3>4.2 专题：永续合约与衍生品的监管定性<span class="tag t-new">v0.2 新增</span></h3>
+  <div class="callout">
+    <p><b>为什么单列：</b>永续合约是多数交易所的主要收入来源，也是合规落差最大的品类。行业里常见的结构是「离岸主体做永续、持牌实体只做现货」。这个结构在各辖区是否被容忍、容忍的边界在哪，直接决定交易所能不能既合规又不失去主营业务，值得作为独立专题查清。</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:150px">辖区组</th><th style="width:23%">法律定性</th><th style="width:21%">零售能否交易</th><th>要查清的问题</th></tr></thead>
+      <tbody>
+        <tr><td class="k">欧盟</td><td>加密资产衍生品不属于 MiCA 的加密资产范围（待核原文）</td><td>受 MiFID II 规则约束，零售限制待核</td><td>哪些机构持有可提供加密衍生品的 MiFID 授权；永久掉期是否被认定为衍生品</td></tr>
+        <tr><td class="k">美国</td><td>待核（CFTC 对「数字商品」与衍生品的管辖划分）</td><td>待核</td><td>可提供零售永续的持牌场所；预测市场类平台被认定为事件合约的边界</td></tr>
+        <tr><td class="k">英国 / 瑞士</td><td>待核</td><td>待核</td><td>零售限制的具体形式；瑞士 DLT 交易设施能否提供衍生品</td></tr>
+        <tr><td class="k">香港</td><td>待核</td><td>零售受限（具体规则待核）</td><td>专业投资者可交易的品类；2025–2026 年杠杆产品框架的进展；共享订单簿指引是否适用于衍生品</td></tr>
+        <tr><td class="k">新加坡 / 日本 / 韩国</td><td>待核</td><td>待核（日本有杠杆上限的报道，待核）</td><td>持牌交易所可做的衍生品范围；境外平台向本地居民提供永续的处理案例</td></tr>
+        <tr><td class="k">阿联酋 / 澳大利亚 / 加拿大</td><td>待核</td><td>待核</td><td>VARA 衍生品牌照的要求；澳大利亚与加拿大的零售限制</td></tr>
+        <tr><td class="k">离岸枢纽</td><td>待核</td><td>通常无零售限制（待核）</td><td>对本地居民的营销限制；FATF 评估对离岸平台的结论</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.3 合规中台 9 大能力域：做什么、依据、工具、证据</h3>
   <div class="tbl-wrap">
     <table class="compact">
       <thead><tr><th style="width:34px">#</th><th style="width:118px">能力域</th><th>具体要做什么</th><th style="width:26%">主要工具 / 代表供应商</th></tr></thead>
       <tbody>
         <tr><td>1</td><td class="k">准入 KYC / KYB</td><td>CDD / EDD、PEP、制裁与负面舆情筛查、风险评级、自托管钱包地址归属验证、Travel Rule 交易对手尽调、持续监控与定期重审</td><td>Sumsub、Onfido、Veriff、Jumio、Persona；Refinitiv World-Check、Dow Jones、ComplyAdvantage</td></tr>
         <tr><td>2</td><td class="k">交易监控与市场诚信</td><td>链上 + 链下监测；操纵识别（对倒、幌骗、分层挂单、拉高出货）；市场滥用与内幕；异常告警、案件管理；上市币种持续监控；做市商协议；脱锚 / 分叉等突发事件</td><td>Solidus Labs、Eventus、Nasdaq Trade Surveillance、Kaiko（市场数据）</td></tr>
-        <tr><td>3</td><td class="k">AML / CFT 监测与报送</td><td>规则 + 情景（结构化拆分、剥离链、混币器、受制裁地址、杀猪盘、暗网）；风险本方法；STR / SAR 报送（FinCEN、NCA、JFIU、STRO、AUSTRAC 等）；监管报表</td><td>Chainalysis、Elliptic、TRM Labs、Crystal Intelligence；案件管理平台</td></tr>
-        <tr><td>4</td><td class="k">Travel Rule（专项）</td><td>发送方 / 接收方义务、IVMS101 数据字段、门槛与阈值、自托管钱包增强措施、协议互操作、失败处理（无法传送时拒绝 / 冻结）、记录保存与审计</td><td>Notabene、21 Analytics、VerifyVASP、Sygna、Shyft、Sumsub Travel Rule、TRM / Chainalysis Travel Rule；TRP、TRISA 等协议</td></tr>
-        <tr><td>5</td><td class="k">客户资产保护与储备</td><td>客户资产隔离与信托安排、合格托管人、破产隔离与客户优先权、1:1 储备、储备证明（Merkle / 链上）、定期鉴证（四大）、冷热钱包比例、多签 / MPC、保险、提现与赎回 SLA</td><td>Proof of Reserves 工具、Chainlink PoR、托管行 / 信托、审计与鉴证机构、MPC 托管（Fireblocks、Copper 等）</td></tr>
-        <tr><td>6</td><td class="k">制裁与资产冻结</td><td>OFAC SDN / 50% 规则、欧盟、英国 OFSI、联合国、香港；实时 / 日终筛查、误报处置、冻结与上报、地理高风险管控、二级制裁风险</td><td>OFAC / 欧盟 / 英国官方名单 + 筛查引擎（ComplyAdvantage、Sanction Scanner、Refinitiv）</td></tr>
+        <tr><td>3</td><td class="k">AML / CFT 监测与报送</td><td>规则 + 情景（结构化拆分、剥离链、混币器、受制裁地址、杀猪盘、暗网）；风险为本方法；可疑交易报告报送；监管报表</td><td>Chainalysis、Elliptic、TRM Labs、Crystal Intelligence；案件管理平台</td></tr>
+        <tr><td>4</td><td class="k">Travel Rule（专项）</td><td>发送方 / 接收方义务、IVMS101 数据字段、门槛与阈值、自托管钱包增强措施、协议互操作、失败处理（无法传送时拒绝 / 冻结）、记录保存与审计</td><td>Notabene、21 Analytics、VerifyVASP、Sygna、Shyft、Sumsub Travel Rule；TRP、TRISA 等协议</td></tr>
+        <tr><td>5</td><td class="k">客户资产保护与储备</td><td>客户资产隔离与信托安排、合格托管人、破产隔离与客户优先权、1:1 储备、储备证明（Merkle / 链上）、定期鉴证、冷热钱包比例、多签 / MPC、保险、提现与赎回时限</td><td>储备证明工具、Chainlink PoR、托管行 / 信托、审计与鉴证机构、MPC 托管（Fireblocks、Copper 等）</td></tr>
+        <tr><td>6</td><td class="k">制裁与资产冻结</td><td>OFAC 名单与 50% 规则、欧盟、英国 OFSI、联合国、香港；实时 / 日终筛查、误报处置、冻结与上报、地理高风险管控、二级制裁风险</td><td>官方名单 + 筛查引擎（ComplyAdvantage、Sanction Scanner、Refinitiv）</td></tr>
         <tr><td>7</td><td class="k">产品与营销合规</td><td>代币上市 / 下架治理与尽调、零售产品限制（衍生品 / 杠杆 / 借贷）、适当性、营销素材事前审批、风险披露、投诉处理、赔偿或保险安排</td><td>GRC 平台、内容审批流程、上市尽调清单</td></tr>
-        <tr><td>8</td><td class="k">治理与合规组织</td><td>MLRO / CCO 与高管适格性、三线模型、董事会与独立董事、风险偏好、年度独立审计、培训、外包与 ICT 韧性（DORA 等）、数据保护（GDPR / PIPL / PDPL）</td><td>GRC（ServiceNow、Archer、Vanta、Drata）、培训与审计工具</td></tr>
-        <tr><td>9</td><td class="k">税务与跨境报送</td><td>CARF、欧盟 DAC8、美国 1099-DA、客户税务身份（TIN / CRS）采集与报送、跨境数据流、监管变更报送</td><td>税务报告 SaaS、KYC 税务模块、监管报送接口</td></tr>
+        <tr><td>8</td><td class="k">治理与合规组织</td><td>合规负责人与高管适格性、三线防御、董事会、风险偏好、年度独立审计、培训、外包与 ICT 韧性（DORA 等）、数据保护（GDPR / PIPL / PDPL）</td><td>GRC（ServiceNow、Archer、Vanta、Drata）、培训与审计工具</td></tr>
+        <tr><td>9</td><td class="k">税务与跨境报送</td><td>CARF、欧盟 DAC8、美国 1099-DA、客户税务身份采集与报送、跨境数据流、监管变更报送</td><td>税务报告 SaaS、KYC 税务模块、监管报送接口</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>4.3 Travel Rule 专项设计</h3>
+  <h3>4.4 AML/CFT 框架对齐 FATF 条款<span class="tag t-new">v0.2 新增</span></h3>
+  <p>原方案的 AML/CFT 只是一串工作项，没有对齐国际标准。正式报告以 FATF 建议为骨架，逐条写清「标准要求什么、交易所落实什么、留下什么证据」，再映射到各辖区的本地条文。</p>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:56px">FATF 条款</th><th style="width:30%">主题</th><th>交易所要落实什么</th><th style="width:23%">留什么证据</th></tr></thead>
+      <tbody>
+        <tr><td class="k">建议 15</td><td>新技术、虚拟资产与服务商</td><td>在 FATF 成员辖区是否必须注册 / 持牌；是否被认定为 VASP</td><td>注册 / 牌照文件、业务定性备忘</td></tr>
+        <tr><td class="k">建议 10</td><td>客户尽职调查</td><td>开户身份核验、受益所有人穿透、持续监控、高风险客户的强化尽职调查</td><td>KYC 记录、风险评级、复核记录</td></tr>
+        <tr><td class="k">建议 11</td><td>记录保存</td><td>交易与身份记录的保存年限（各辖区不同，通常至少 5 年，待逐辖区核对）</td><td>数据留存政策、抽样审计</td></tr>
+        <tr><td class="k">建议 12</td><td>政治公众人物</td><td>PEP 识别与高管审批</td><td>名单命中与审批记录</td></tr>
+        <tr><td class="k">建议 16</td><td>支付透明（Travel Rule）</td><td>见 §4.5 专项</td><td>信息传递回执、失败处理记录</td></tr>
+        <tr><td class="k">建议 20</td><td>可疑交易报告</td><td>监测规则、立案调查、向金融情报中心报送、不泄露规则</td><td>报告副本、案件台账</td></tr>
+        <tr><td class="k">建议 21</td><td>泄露与保密</td><td>客户沟通与账户限制流程中避免「通风报信」</td><td>培训记录、话术审批</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">另需纳入：FATF 风险为本方法指引，以及其发布的虚拟资产非法活动红旗指标（混币器、剥离链、高风险辖区集中转账等）。</p>
+
+  <h3>4.5 Travel Rule 专项设计</h3>
   <div class="two">
     <div class="box">
       <h4>端到端流程（将绘为时序图）</h4>
@@ -558,37 +663,82 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
         <li>接收方核对接收人信息与自身客户记录一致后入账。</li>
         <li>自托管钱包：地址所有权证明或基于风险的替代措施（限额、后续验证、拒绝）。</li>
         <li>无法完成信息传递时：阻断 / 退回 / 冻结并留痕；可疑交易报送。</li>
-        <li>记录保存（通常不少于 5 年，按辖区），供监管检查与审计。</li>
+        <li>记录保存，供监管检查与审计。</li>
       </ol>
     </div>
     <div class="box">
-      <h4>阈值与字段库（附录 xlsx 的一张表）</h4>
+      <h4>国际标准现状（已核 FATF 官网）</h4>
       <ul>
-        <li>字段：辖区 | 法源 | 门槛（金额） | 发送方义务 | 接收方义务 | 自托管钱包处理 | 罚则 | 生效状态 | 来源 URL | 核验日期。</li>
-        <li>已知锚点：FATF 第 16 项建议基准门槛为 USD / EUR 1,000（2026 年第 7 次更新）；中国台湾金管会 2026-10-20 修正办法，NT$30,000 以上强化收集与接收方核对；欧盟 TFR 2023/1113 覆盖加密资产转移（具体门槛与范围以正式文本为准）。</li>
-        <li>其余辖区门槛在正式调研中按官方文本逐项填列，不采用二手转述。</li>
+        <li>FATF 于 2025 年 6 月修订第 16 项建议，2025-10 发布配套评估方法附件；各国须在 <b>2030 年底前</b>落实。</li>
+        <li>门槛仍为 USD / EUR 1,000：各国可对低于该金额的转账采用简化要求。</li>
+        <li>2026-06 FATF 就配套指引公开征求意见，已于 2026-08-21 截止。</li>
+        <li>2026-07 第 7 次更新：二手转录称 69 个受调查辖区中 55 个已有 Travel Rule 立法，须以原表核对。</li>
       </ul>
     </div>
   </div>
-
-  <h3>4.4 工具栈与选型要点</h3>
   <div class="tbl-wrap">
     <table class="compact">
-      <thead><tr><th style="width:130px">类别</th><th>代表工具 / 厂商</th><th style="width:36%">选型要点</th></tr></thead>
+      <thead><tr><th style="width:150px">字段</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td class="k">身份与 KYC / KYB</td><td>Sumsub、Onfido、Veriff、Jumio、Persona、Trulioo</td><td>法域证件覆盖、活体与深度伪造检测、KYB 股权穿透、审核工作台、API 与失败率</td></tr>
-        <tr><td class="k">链上分析</td><td>Chainalysis、Elliptic、TRM Labs、Crystal Intelligence</td><td>地址归属与制裁名单时效、跨链覆盖、风险评分可解释性、Travel Rule 模块联动</td></tr>
-        <tr><td class="k">Travel Rule</td><td>Notabene、21 Analytics、VerifyVASP、Sygna、Shyft、Sumsub TR、TRM / Chainalysis TR</td><td>对端 VASP 网络覆盖（尤其亚洲）、协议兼容（IVMS101 / TRP / TRISA）、自托管钱包方案、成本结构</td></tr>
-        <tr><td class="k">交易监控 / 市场监察</td><td>Solidus Labs、Eventus、Nasdaq Trade Surveillance、ComplyAdvantage</td><td>加密原生场景（永续、资金费率、跨所操纵）、规则可配置、告警闭环、监管报告</td></tr>
-        <tr><td class="k">制裁与名单</td><td>官方名单（OFAC / EU / UK OFSI / UN / HKMA）+ Refinitiv World-Check、Dow Jones、ComplyAdvantage、Sanction Scanner</td><td>名单更新频率、50% 规则、二级制裁、地理高风险、误报率</td></tr>
-        <tr><td class="k">托管与储备证明</td><td>Fireblocks、Copper、BitGo、Chainlink PoR、Merkle 储备证明、四大鉴证</td><td>破产隔离安排、MPC / 多签 / HSM、保险、冷热比例、鉴证频率与公开披露</td></tr>
-        <tr><td class="k">GRC 与审计</td><td>ServiceNow、Archer、Vanta、Drata、OneTrust</td><td>控制项映射（多地牌照条件）、证据留痕、审计可复用、数据驻留</td></tr>
-        <tr><td class="k">税务报告</td><td>CARF / DAC8 / 1099-DA 报送 SaaS</td><td>字段完整、与 KYC 打通、报送日历、跨境数据合规</td></tr>
+        <tr><td class="k">辖区 | 法源</td><td>本地条文编号与生效日期</td></tr>
+        <tr><td class="k">门槛（金额）</td><td>是否设起征金额；是否对所有转账适用</td></tr>
+        <tr><td class="k">发送方 / 接收方义务</td><td>采集、验证、传递、核对、拒收处理</td></tr>
+        <tr><td class="k">自托管钱包处理</td><td>是否要求验证地址所有权，或按风险采取措施</td></tr>
+        <tr><td class="k">罚则与生效状态</td><td>处罚依据、状态标签</td></tr>
+        <tr><td class="k">来源 URL | 核验日期</td><td>官方文本链接与检索日</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>4.5 申请与接入路径</h3>
+  <h3>4.6 合规组织与人员要求<span class="tag t-new">v0.2 新增</span></h3>
+  <p>原问题里的「组织」在 v0.1 只占一个能力域，不足以指导落地。本节做一张「角色 × 辖区硬性要求」对照表。</p>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:160px">角色 / 机制</th><th>职责</th><th style="width:33%">要逐辖区核对的硬性要求</th></tr></thead>
+      <tbody>
+        <tr><td class="k">负责人员 / 持牌高管</td><td>对监管负责、获批的业务活动签字担责</td><td>人数下限（如香港持牌法团至少 2 名负责人员）、是否须常驻本地、是否须逐名获监管批准</td></tr>
+        <tr><td class="k">洗钱报告主任 / 合规负责人</td><td>AML 方案、可疑交易报告、监管对接</td><td>任职是否须事先获批；资历与经验要求；能否兼任</td></tr>
+        <tr><td class="k">董事会与独立董事</td><td>治理、风险偏好、合规文化</td><td>行业经验要求；独立非执行董事比例；常驻要求</td></tr>
+        <tr><td class="k">三线防御</td><td>业务一线、合规与风险二线、内部审计三线</td><td>是否要求设立独立审计职能；向董事会直接汇报的通道</td></tr>
+        <tr><td class="k">外包与关键功能</td><td>云服务、链上分析、KYC 外包</td><td>外包是否须报备或获批；数据出境与驻留要求</td></tr>
+        <tr><td class="k">股东与实际控制人</td><td>适格性与变更控制</td><td>持股达到一定比例须事先报批（如欧盟 MiCA 对合格持股的事先审批门槛，待核原文）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.7 集团与实体架构模式<span class="tag t-new">v0.2 新增</span></h3>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:150px">模式</th><th>做法</th><th style="width:29%">监管认可度与风险</th><th style="width:19%">要核实的案例</th></tr></thead>
+      <tbody>
+        <tr><td class="k">单一主体多牌照</td><td>在一个辖区取得多品类授权，靠护照扩展（典型为欧盟）</td><td>认可度高；依赖护照范围，其他市场仍受限</td><td>以欧盟为总部的持牌所</td></tr>
+        <tr><td class="k">多辖区多实体</td><td>每个重点市场设本地实体分别持牌</td><td>成本高、集团层面的隔离与关联交易要求复杂</td><td>Coinbase、Kraken 等多牌机构</td></tr>
+        <tr><td class="k">持牌 + 离岸并行</td><td>持牌实体做本地合规业务，离岸实体服务其他市场</td><td>风险最高：反向招揽、地域封禁执行是否到位决定合法性</td><td>离岸转型类交易所</td></tr>
+        <tr><td class="k">收购持牌主体</td><td>买下已持牌公司，再走控制权变更审批</td><td>省时间但尽调风险大；须事先获批，否则交易可能无效</td><td>见 §5.4 候选案例</td></tr>
+        <tr><td class="k">银行化</td><td>取得银行或信托牌照，获得储备托管与清算能力</td><td>门槛最高；对稳定币与托管业务的战略价值大</td><td>美国州级银行牌照、收购欧盟持牌银行的案例（待核）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4.8 工具栈与选型要点</h3>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:130px">类别</th><th>代表工具 / 厂商</th><th style="width:36%">选型要点</th></tr></thead>
+      <tbody>
+        <tr><td class="k">身份与 KYC / KYB</td><td>Sumsub、Onfido、Veriff、Jumio、Persona、Trulioo</td><td>法域证件覆盖、活体与深度伪造检测、股权穿透、审核工作台、API 与失败率</td></tr>
+        <tr><td class="k">链上分析</td><td>Chainalysis、Elliptic、TRM Labs、Crystal Intelligence</td><td>地址归属与制裁名单时效、跨链覆盖、风险评分可解释性、Travel Rule 模块联动</td></tr>
+        <tr><td class="k">Travel Rule</td><td>Notabene、21 Analytics、VerifyVASP、Sygna、Shyft、Sumsub、TRM / Chainalysis 相关模块</td><td>对端 VASP 网络覆盖（尤其亚洲）、协议兼容（IVMS101 / TRP / TRISA）、自托管钱包方案、成本结构</td></tr>
+        <tr><td class="k">交易监控 / 市场监察</td><td>Solidus Labs、Eventus、Nasdaq Trade Surveillance</td><td>加密原生场景（永续、资金费率、跨所操纵）、规则可配置、告警闭环、监管报告</td></tr>
+        <tr><td class="k">制裁与名单</td><td>官方名单 + Refinitiv World-Check、Dow Jones、ComplyAdvantage、Sanction Scanner</td><td>名单更新频率、50% 规则、二级制裁、地理高风险、误报率</td></tr>
+        <tr><td class="k">托管与储备证明</td><td>Fireblocks、Copper、BitGo、Chainlink PoR、Merkle 储备证明、会计师事务所鉴证</td><td>破产隔离安排、MPC / 多签 / 硬件安全模块、保险、冷热比例、鉴证频率与公开披露</td></tr>
+        <tr><td class="k">GRC 与审计</td><td>ServiceNow、Archer、Vanta、Drata、OneTrust</td><td>控制项映射（多地牌照条件）、证据留痕、审计可复用、数据驻留</td></tr>
+        <tr><td class="k">税务报告</td><td>CARF / DAC8 / 1099-DA 报送服务</td><td>字段完整、与 KYC 打通、报送日历、跨境数据合规</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">工具部分只做「能力类别 + 代表厂商 + 选型维度」，不做采购推荐；厂商名单为公开信息整理，需在正式报告中逐个确认产品线仍然存在。</p>
+
+  <h3>4.9 申请路径与三类接入</h3>
   <div class="steps">
     <div class="step"><span class="s">0</span><b>战略与可行性</b><span>业务范围、辖区打分、实体架构、预算</span></div>
     <div class="step"><span class="s">1</span><b>预沟通</b><span>监管预申请会议、清单确认、关键障碍</span></div>
@@ -597,40 +747,55 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
     <div class="step"><span class="s">4</span><b>递交与补正</b><span>多轮问询、现场检查、条件批准</span></div>
     <div class="step"><span class="s">5</span><b>领牌与持续合规</b><span>定期报告、审计、变更报备、检查、续期</span></div>
   </div>
-  <ul>
-    <li><b>典型周期（估算，需在正式调研中逐辖区核实）：</b>香港 VATP 约 6–18 个月；欧盟 CASP 约 3–9 个月（取决于 NCA 与申请质量）；迪拜 VARA / ADGM 约 2–6 个月；美国 BitLicense 约 12–24 个月；新加坡 MPI 约 6–12 个月。</li>
-    <li><b>接入 / 加入生态：</b>行业协会（如 Global Digital Finance、IDAXA、香港虚拟资产行业协会、中国台湾 VASP 公会）、Travel Rule 网络、监管沙盒（香港 SFC 沙盒、MAS、HKMA Ensemble、欧盟 DLT Pilot）、银行与支付通道、托管行与保险、储备鉴证机构、公链与合规分析机构。</li>
-    <li><b>常见失败点（案例驱动）：</b>本地实质不足、合规官不适格、系统审计不过、资金来源与股东穿透不清、商业计划不可行、跨境展业触发他国禁令。</li>
-  </ul>
+  <div class="two">
+    <div class="box">
+      <h4>三类接入<span class="tag t-new">v0.2 拆分</span></h4>
+      <ol>
+        <li><b>监管接入：</b>发牌 / 注册、监管报送接口、检查与审计安排、行业咨询委员会或小组（如香港证监会的数字资产咨询小组）。</li>
+        <li><b>行业网络接入：</b>Travel Rule 协议与 VASP 网络、行业自律组织、情报共享。</li>
+        <li><b>商业接入：</b>银行与支付通道、托管行、保险、储备鉴证机构、公链与合规数据服务商。</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h4>周期、失败点与并购路径</h4>
+      <ul>
+        <li><b>典型周期（估算，需逐辖区核实）：</b>香港约 6–18 个月；欧盟约 3–9 个月；迪拜各监管机构约 2–6 个月；美国州级牌照约 12–24 个月；新加坡约 6–12 个月。</li>
+        <li><b>常见失败点：</b>本地实质不足、合规负责人不适格、系统审计不过、资金来源与股东穿透不清、商业计划不可行、跨境展业触发他国禁令。</li>
+        <li><b>并购路径：</b>收购持牌主体须走控制权变更审批，交易所同业或传统机构均有案例（见 §5.4）。</li>
+      </ul>
+    </div>
+  </div>
 
-  <h3>4.6 可视化交付</h3>
+  <h3>4.10 可视化交付</h3>
   <ul>
     <li>业务线 × 辖区牌照矩阵（HTML 交互表 + xlsx）。</li>
-    <li>合规中台能力地图（SVG，9 域分层）。</li>
+    <li>永续与衍生品定性对照表。</li>
+    <li>合规中台能力地图（SVG，9 域分层）+ FATF 条款映射表。</li>
     <li>Travel Rule 端到端时序图（SVG）+ 阈值库表。</li>
-    <li>申请路径甘特图（SVG，含辖区差异）+ 工具栈表 + 失败点清单。</li>
+    <li>合规组织架构图（角色 × 辖区要求）+ 实体架构模式图。</li>
+    <li>申请路径甘特图（SVG）+ 工具栈表 + 失败点清单。</li>
   </ul>
 </section>
 
 <!-- ============ 5 模块三 ============ -->
 <section class="block" id="s5">
   <h2><span class="no">05</span>模块三 · 主流交易所合规转型与持牌合规所</h2>
-  <p class="lead">回答「谁在转、怎么转、转成了没有、合规能不能赚钱、持牌所活得好不好、有哪些教训」。</p>
+  <p class="lead">回答「谁在转、怎么转、转成了没有；一开始就持牌的所现在活得怎么样；合规能不能赚钱；有哪些教训」。</p>
 
-  <h3>5.1 样本设计（20+ 家，四类对照）</h3>
+  <h3>5.1 样本设计：三层，不再平铺<span class="tag t-fix">v0.2 修正</span></h3>
+  <p>v0.1 把 60 多家交易所都列为 10 维档案对象，实际执行必然摊薄。v0.1 还把 Circle、Paxos、Ripple 列为交易所样本，口径不纯，已移到对照组。</p>
   <div class="tbl-wrap">
     <table class="compact">
-      <thead><tr><th style="width:116px">类型</th><th>样本</th><th style="width:24%">关注点</th></tr></thead>
+      <thead><tr><th style="width:130px">层级</th><th style="width:38%">名单（默认，可在 D1 调整）</th><th>分析深度</th></tr></thead>
       <tbody>
-        <tr><td class="k">原生持牌 / 银行化</td><td>Coinbase、Kraken（含 Kraken Financial、Bitnomial、NinjaTrader）、Gemini、Bullish、Ripple、Circle、Paxos、Robinhood（含 Bitstamp）</td><td>牌照规模、银行 / 信托 / Fed 主账户、稳定币驱动、上市与估值</td></tr>
-        <tr><td class="k">离岸转型 / 多牌拼图</td><td>Binance、OKX、Bybit、KuCoin、Bitget、Gate、HTX、MEXC、BingX、BitMart</td><td>补牌路径、选择辖区偏好（欧盟 / 迪拜 / 新加坡 / 香港）、未持牌市场的处理</td></tr>
-        <tr><td class="k">亚洲本土持牌</td><td>Upbit、Bithumb、Coinone（韩国）；bitFlyer、Coincheck、SBI VC Trade、GMO Coin（日本）；OSL、HashKey、HKVAX、PantherTrade、YAX、VDX（香港）；Independent Reserve、BTC Markets（澳洲）；Coins.ph、PDAX（菲律宾）；Tokocrypto、Pintu（印尼）；Bitpanda（奥地利）、Bitvavo（荷兰）；Rain、CoinMENA、MidChains（中东）；Mercado Bitcoin、Bitso、Ripio（拉美）；Luno（南非 / 尼日利亚）</td><td>本地闭环能力、盈利模式、监管依赖度、出海可能</td></tr>
-        <tr><td class="k">反面 / 教训案例</td><td>FTX、AAX、JPEX、WazirX、历史执法大案（按公开文书）</td><td>治理失效、客户资产挪用、无牌经营风险、跨境追偿困难</td></tr>
+        <tr><td class="k">A · 深度档案（15 家）</td><td>原生持牌：Coinbase、Kraken、Gemini、Robinhood、Bullish<br>离岸转型：Binance、OKX、Bybit、Bitget<br>亚洲本土持牌：Upbit、bitFlyer、OSL、HashKey<br>多牌在途：Crypto.com</td><td>每家 10 维（§5.2），配牌照拼图与 2024–2026 事件时间线</td></tr>
+        <tr><td class="k">B · 轻量档案（30+ 家）</td><td>KuCoin、Gate、HTX、MEXC、BingX、BitMart；Bithumb、Coinone；Coincheck、SBI VC Trade、GMO Coin；HKVAX、PantherTrade、YAX、VDX 等；Independent Reserve、BTC Markets；Coins.ph、PDAX；Tokocrypto、Pintu；Bitpanda、Bitvavo；Rain、CoinMENA；Mercado Bitcoin、Bitso、Ripio；Luno</td><td>每家 5 个字段：注册地、牌照与辖区、类型、当前状态、1–2 个关键事件</td></tr>
+        <tr><td class="k">C · 对照组</td><td>稳定币与基础设施公司：Circle、Paxos、Ripple、主要托管与链上分析服务商<br>失败案例：FTX、JPEX、AAX 等（按公开文书）</td><td>只在专题中引用，不做档案</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>5.2 单家分析维度（档案卡）</h3>
+  <h3>5.2 单家分析维度（深度档案卡）</h3>
   <div class="tbl-wrap">
     <table class="compact">
       <thead><tr><th style="width:34px">#</th><th style="width:150px">维度</th><th>指标 / 内容</th></tr></thead>
@@ -638,10 +803,10 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
         <tr><td>1</td><td class="k">牌照清单</td><td>辖区、牌照 / 注册类型、持牌主体、获牌时间、来源（官方登记册优先）</td></tr>
         <tr><td>2</td><td class="k">实体与集团架构</td><td>注册地、集团控股结构、哪家实体持哪张牌、股东背景（含中资 / 银行系）</td></tr>
         <tr><td>3</td><td class="k">可做业务与限制</td><td>现货 / 衍生品 / 杠杆 / 质押 / 托管 / 稳定币 / RWA；零售限制、产品准入</td></tr>
-        <tr><td>4</td><td class="k">规模与收入结构</td><td>交易量 / 市占率（注明数据源与日期）、持币量、收入、合规业务占比（上市 / 发债主体优先）</td></tr>
+        <tr><td>4</td><td class="k">规模与收入结构</td><td>交易量 / 市占率（注明数据源与日期）、持币量、收入、合规业务占比（上市主体优先用财报）</td></tr>
         <tr><td>5</td><td class="k">合规投入与组织</td><td>合规人员规模（可得时）、合规 / 法务高管、审计与储备证明安排</td></tr>
         <tr><td>6</td><td class="k">执法与处罚史</td><td>2024–2026 罚款、和解、诉讼、业务限制；是否影响牌照</td></tr>
-        <tr><td>7</td><td class="k">资本与并购</td><td>上市 / 估值 / 融资、收购持牌主体或传统金融机构、被并购</td></tr>
+        <tr><td>7</td><td class="k">资本与并购</td><td>上市 / 估值 / 融资、收购持牌主体或传统金融机构、被并购或被入股</td></tr>
         <tr><td>8</td><td class="k">2024–2026 关键事件</td><td>拿牌 / 退牌 / 退出市场 / 产品上线 / 安全事故</td></tr>
         <tr><td>9</td><td class="k">转型路径分类</td><td>原生持牌 / 离岸转多牌 / 收购牌照 / 银行化 / 稳定币与 RWA 驱动 / 本地闭环</td></tr>
         <tr><td>10</td><td class="k">结论与启示</td><td>对「交易所做合规业务」的可复制经验与风险</td></tr>
@@ -649,147 +814,223 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
     </table>
   </div>
 
-  <h3>5.3 关键问题清单（调研要正面回答的）</h3>
+  <h3>5.3 原生持牌所生存现状<span class="tag t-new">v0.2 新增</span></h3>
+  <p>原问题 3 的后半句是「一些开始就是持牌的合规所，现在发展的情况如何」，v0.1 没有对应章节。本节以「起步即持牌」的交易所为对象，正面回答以下 6 个问题，并与离岸所做规模对照。</p>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:34px">#</th><th style="width:210px">问题</th><th>取什么指标</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="k">规模与份额</td><td>交易量、用户数、资产规模；与头部离岸所的量级差距</td></tr>
+        <tr><td>2</td><td class="k">盈利与成本</td><td>收入结构、合规成本占比（财报或招股书可得时）、是否盈利</td></tr>
+        <tr><td>3</td><td class="k">资本与估值</td><td>上市 / 估值变化、融资历史</td></tr>
+        <tr><td>4</td><td class="k">独立性</td><td>是否仍独立经营，还是被收购、被入股或退出市场</td></tr>
+        <tr><td>5</td><td class="k">第二增长曲线</td><td>稳定币、托管、RWA 分销、质押等新业务的收入贡献</td></tr>
+        <tr><td>6</td><td class="k">业务扩张方式</td><td>靠自行申请、收购持牌主体，还是银行化</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>5.4 转型路径、并购与牌照交易<span class="tag t-new">v0.2 新增</span></h3>
+  <p>近两年的一个明显现象是「买牌照、买通道」的并购增多，传统金融机构也开始入股交易所。这些是「如何加入」的另一条路径，也直接影响持牌所的估值逻辑。</p>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:190px">候选案例</th><th style="width:150px">类型</th><th>正式调研要核实的内容</th><th style="width:96px">核验</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Coinbase 收购 Deribit</td><td>收购衍生品持牌平台</td><td>交易金额、交割状态、获得的牌照类型</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">Kraken 收购 NinjaTrader、Bitnomial</td><td>收购期货牌照与受监管衍生品场所</td><td>是否已交割；CFTC 监管下的业务范围</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">Kraken 母公司收购立陶宛持牌银行</td><td>银行化</td><td>监管审批结果与时间</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">Kraken 获美联储主账户</td><td>银行化</td><td>账户类型与权限（以美联储公告为准）</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">Ripple 收购 Hidden Road</td><td>机构经纪与结算通道</td><td>交割状态与业务整合</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">Mastercard 收购稳定币支付公司</td><td>传统机构入场</td><td>交易是否完成</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">洲际交易所集团入股 OKX</td><td>传统机构入股交易所</td><td>持股比例、董事会席位、与代币化股票的安排</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">Kraken 收购代币化证券发行商</td><td>补齐 RWA 发行能力</td><td>交易结构与监管审批</td><td><span class="tag t-draft">未核验</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">以上案例均来自媒体或交易所自述，未经官方文件核对，仅作调研线索；每一条都要找到监管公告、公司新闻稿或法院 / 监管审批文件后才能进入报告。</p>
+
+  <h3>5.5 关键问题清单（调研要正面回答的）</h3>
   <div class="two">
     <div class="box">
       <h4>合规转型的经济性</h4>
       <ul>
-        <li>头部所一年牌照与合规总成本量级？谁披露过（或可估算）？</li>
+        <li>头部交易所一年的牌照与合规总成本是什么量级？谁披露过？</li>
         <li>合规溢价是否成立：机构客户占比、托管规模、银行通道、上市估值。</li>
-        <li>原生持牌所（如 OSL、HashKey、Coinbase、Kraken、Gemini、Upbit）的盈利与估值情况？</li>
-        <li>离岸所补牌后是否真的获得欧盟 / 本地市场收入，还是只买「合规标签」？</li>
+        <li>原生持牌所相对离岸所，规模差距有多大？差距是否在缩小？</li>
+        <li>离岸所补牌后是否真的获得本地市场收入，还是只买到「合规标签」？</li>
       </ul>
     </div>
     <div class="box">
       <h4>路径选择与风险</h4>
       <ul>
-        <li>欧盟过渡期结束（2026-07-01）后未持牌所如何处理欧盟用户？</li>
-        <li>美国政策转向（2025–2026）后，各所如何配置美国实体与离岸实体？</li>
-        <li>稳定币（USDC、自有稳定币）与 RWA 分销是否成为持牌后第二增长曲线？</li>
-        <li>收购牌照 vs 自行申请、银行化（SPDI / 信托 / EMI）的性价比。</li>
+        <li>欧盟过渡期结束后，未持牌交易所如何处理欧盟用户？</li>
+        <li>美国政策变化后，各交易所如何配置美国实体与离岸实体？</li>
+        <li>稳定币与 RWA 分销是否成为持牌后的第二增长曲线？</li>
+        <li>收购牌照、自行申请、银行化三种路径的性价比与审批周期。</li>
       </ul>
     </div>
   </div>
 
-  <h3>5.4 可选：合规转型评分卡</h3>
-  <p>对样本所按 6 个维度做 0–5 分定性评分并绘象限图：<b>牌照广度 · 业务完整性 · 合规成熟度 · 财务可持续性 · 监管风险（反向计分）· 增长性</b>。评分规则、证据依据与不确定性会在附录写明；不作为投资建议。</p>
+  <h3>5.6 合规转型评分卡（简版）</h3>
+  <p>对 15 家深度档案按 6 个维度做 3 档定性评分（强 / 中 / 弱）并绘象限图：<b>牌照广度 · 业务完整性 · 合规成熟度 · 财务可持续性 · 监管风险 · 增长性</b>。评分依据在附录写明，不作为投资建议。</p>
 
-  <h3>5.5 可视化交付</h3>
+  <h3>5.7 可视化交付</h3>
   <ul>
-    <li>交易所档案总表（20+ 家 × 10 维，HTML + xlsx）。</li>
+    <li>交易所档案总表（深度 15 家 × 10 维 + 轻量 30+ 家，HTML + xlsx）。</li>
     <li>牌照拼图热力图（交易所 × 辖区，颜色 = 持牌 / 申请中 / 未持牌）。</li>
-    <li>转型路径时间线（2024–2026 关键事件）。</li>
-    <li>合规所经济性对比表 + 象限图 + 4–6 篇深度案例。</li>
+    <li>原生持牌所 vs 离岸所规模对照图。</li>
+    <li>转型路径时间线（2024–2026 关键事件）+ 并购交易一览。</li>
+    <li>合规所经济性对比表 + 评分象限图 + 4–6 篇案例。</li>
   </ul>
 </section>
 
 <!-- ============ 6 模块四 ============ -->
 <section class="block" id="s6">
   <h2><span class="no">06</span>模块四 · 稳定币与 RWA 专题（含中国内地与香港）</h2>
-  <p class="lead">这是当前增量最快、监管分歧最大、也最贴近中国视角的部分。拆成 4A 稳定币与 4B RWA 两册，均单列内地—香港专章。</p>
+  <p class="lead">这是当前增量最快、监管分歧最大、也最贴近中国视角的部分。拆成两个分册：04a 稳定币，04b RWA 与内地—香港专章。</p>
 
   <h3>6.1 稳定币：监管对比与市场格局</h3>
   <div class="tbl-wrap">
     <table class="compact">
-      <thead><tr><th style="width:88px">辖区</th><th style="width:27%">制度与状态（截至 2026 年底预研）</th><th>核心要求（资本 / 储备 / 赎回 / 利息）</th><th style="width:20%">许可与发行情况</th></tr></thead>
+      <thead><tr><th style="width:78px">辖区</th><th style="width:23%">制度与状态</th><th>核心要求（资本 / 储备 / 赎回 / 利息）</th><th style="width:22%">许可与发行情况</th><th style="width:70px">核验</th></tr></thead>
       <tbody>
-        <tr><td class="k">欧盟</td><td>MiCA EMT / ART 制度，2024-06-30 起适用，过渡期 2026-07-01 结束</td><td>EMT 仅 EMI 或信贷机构发行；储备至少 30% 存放信贷机构、其余高流动性低风险资产；ART 自有资金下限为 €350,000、平均储备 2% 与固定费用 25% 三者最高；平价赎回；禁付息</td><td>25 家 EMT 发行人白皮书 / 0 家 ART（2026-11-02 行业追踪，待核）；2027-01-08 前清退不合规稳定币</td></tr>
-        <tr><td class="k">美国</td><td>GENIUS Act 2025-07-18 签署；<span class="tag t-warn">2027-01-18 生效</span>；OCC 首部实施细则据报道 2026-10 定稿</td><td>许可支付稳定币发行人（PPSI）；储备、赎回、风控、托管；据报道最低资本 USD 5,000,000；禁付息；AML 规则由财政部另行制定</td><td>尚无联邦许可发行人；2028-07-18 起限制非合规发行人向美国居民提供支付稳定币</td></tr>
-        <tr><td class="k">香港</td><td><b>《稳定币条例》（Cap. 656）</b>2025-08-01 生效；HKMA 发牌</td><td>实缴资本不低于 HK$25,000,000；全额储备、资产隔离与托管；港元 / 指定货币；赎回安排；非付息；本地实体与管理层要求</td><td>首批 2 张：汇丰、碇点金融科技（渣打香港 + 香港电讯 + Animoca 合资）；2026-04-10 发牌；首批窗口 36 份申请；金管局称后续牌照「非常有限」</td></tr>
-        <tr><td class="k">新加坡</td><td>MAS 单一货币稳定币（SCS）框架 2023-08 定稿；实施立法推进中（据报道 2026-09 草案）</td><td>全额高流动性资产储备、5 个工作日内平价赎回、资本要求、禁付息；拟引入「MAS 监管稳定币」标识</td><td>尚无 SCS 持牌发行人；MPI 持牌机构按 DPT 规则运行</td></tr>
-        <tr><td class="k">日本</td><td>资金决済法制度；2025 修正案 2026-06 生效</td><td>三类发行主体：银行、信托、资金移动业者；信托型储备可含最高 50% 短期日本国债与定期存款；新增中介类别</td><td>JPYC 2025-10 推出首个合规日元稳定币（待核）；外资稳定币经登记中介处理</td></tr>
-        <tr><td class="k">韩国</td><td>第一阶段《虚拟资产使用者保护法》已生效；稳定币专门立法在第二阶段推进</td><td>发行主体资格、储备与赎回、银行 vs 非银（FSC 与韩国银行存在权限分歧）</td><td>尚未开放持牌发行；主要银行与交易所联盟筹备中</td></tr>
-        <tr><td class="k">阿联酋</td><td>CBUAE 支付代币服务条例（2024-06）；过渡期 2026 结束</td><td>初始资本 AED 15,000,000，按发行量递增；储备资产要求；境内零售支付限于获批迪拉姆代币；外币代币受限制</td><td>AE Coin 首个获批；Zand Bank、RAKBANK 等后续获批（待核）</td></tr>
-        <tr><td class="k">英国</td><td>FCA 稳定币规则据报道 2026-06-30 定稿（PS26/10）；制度 <span class="tag t-warn">2027-10-25 启动</span></td><td>合格稳定币发行、储备资产、非系统性发行人赎回；系统性支付制度由 BoE 负责</td><td>尚无发行人；申请窗口据报道至 2027-02-28</td></tr>
+        <tr><td class="k">欧盟</td><td>MiCA EMT / ART 制度；过渡期 2026-07-01 结束</td><td>EMT 仅电子货币机构或信贷机构可发行；储备要求、自有资金下限、平价赎回、禁止付息（具体比例待核原文）</td><td>登记册镜像站显示 EMT 发行人 26 家 / 22 家两种口径，ART 0 家</td><td><span class="tag t-warn">B 转述</span></td></tr>
+        <tr><td class="k">美国</td><td>GENIUS Act 2025-07-18 签署；<span class="tag t-warn">2027-01-18 生效</span></td><td>许可支付稳定币发行人制度；储备、赎回、禁止付息；配套细则与最低资本要求待核</td><td>联邦许可发行人情况待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">香港</td><td><b>《稳定币条例》（Cap. 656）</b>；HKMA 发牌</td><td>实缴资本、全额储备与隔离托管、赎回安排、非付息（具体数值以条例与指引为准）</td><td>持牌发行人 2 家：碇点金融科技有限公司（FRS01）、香港上海汇丰银行有限公司（FRS02），均 2026-04-10 生效；首批申请 36 份；两家初期拟发行港元稳定币；金管局表示后续牌照数量「非常有限」</td><td><span class="tag t-ok">A 已核</span></td></tr>
+        <tr><td class="k">新加坡</td><td>MAS 单一货币稳定币框架；实施立法推进中</td><td>全额高流动性资产储备、平价赎回、资本要求、禁止付息</td><td>持牌发行人情况待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">日本</td><td>资金结算法制度；三类发行主体（银行、信托、资金移动业者）</td><td>储备构成、赎回与中介制度待核</td><td>日元稳定币发行情况待核</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">韩国</td><td>第一阶段《虚拟资产使用者保护法》已生效；稳定币专门立法在途</td><td>发行主体资格、储备与赎回；主管权限划分待核</td><td>尚未开放持牌发行（待核）</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">阿联酋</td><td>CBUAE 支付代币服务条例</td><td>资本、储备资产、本币与外币代币的支付限制待核</td><td>迪拉姆支付代币已有个案获批（名单待核）</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">英国</td><td>据报道规则已定稿，制度 <span class="tag t-warn">2027-10-25 启动</span></td><td>合格稳定币发行、储备资产、赎回；系统性支付由央行负责</td><td>尚无发行人（待核）</td><td><span class="tag t-draft">未核验</span></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="three">
     <div class="box">
-      <h4>市场格局（预研口径）</h4>
+      <h4>市场格局</h4>
       <ul>
-        <li>稳定币总市值约 <b>2,735.8 亿美元</b>（rwa.xyz，2026-11-26）；其他口径 ~3,000 亿美元以上；美元锚定占 98%+。</li>
-        <li>USDT 约 63%、USDC 约 26%（NIFD 2026Q1 口径，待刷新）。</li>
-        <li>合规发行人：27 家（欧盟 25 + 香港 2，2026-11-02 追踪口径）。</li>
+        <li>稳定币总市值约 <b>2,735.8 亿美元</b>（rwa.xyz，2026-11-26；另有 3,000 亿美元以上的其他口径）。</li>
+        <li>美元稳定币占绝大多数；USDT 与 USDC 的份额待用一个主口径刷新。</li>
+        <li>非美元稳定币在港元、日元、迪拉姆等币种上刚起步。</li>
       </ul>
     </div>
     <div class="box">
       <h4>监管趋同与分歧</h4>
       <ul>
-        <li><b>趋同：</b>持牌发行、全额储备、合格资产、平价赎回、禁付息、披露与审计。</li>
-        <li><b>分歧：</b>境外发行人能否进入、互认缺位、利息 / 奖励边界、储备资产构成、银行 vs 非银准入、如何处置不合规的大市值稳定币（如 USDT）。</li>
+        <li><b>趋同：</b>持牌发行、全额储备、合格资产、平价赎回、禁止付息、披露与审计。</li>
+        <li><b>分歧：</b>境外发行人能否进入、互认缺位、利息 / 奖励边界、储备资产构成、银行与非银准入、如何处置不合规的大市值稳定币。</li>
       </ul>
     </div>
     <div class="box">
-      <h4>对交易所的意义</h4>
+      <h4>持牌发行人统计<span class="tag t-fix">v0.2 修正</span></h4>
       <ul>
-        <li>稳定币上币与合规筛选（持牌 vs 非持牌）。</li>
-        <li>储备与托管业务、法币出入金、支付场景。</li>
-        <li>自研 / 合作稳定币的收入分成与监管依赖。</li>
-        <li>稳定币作为 RWA 结算与抵押品的角色。</li>
+        <li>v0.1 的「全球合规发行人 27 家」只统计了欧盟与香港，与同表所列阿联酋、日本的个案矛盾。</li>
+        <li>改为按「发行人登记册」逐辖区统计：香港 2 家（已核）；欧盟 22–26 家（口径待统一）；其余辖区逐个核对。</li>
       </ul>
     </div>
   </div>
 
-  <h3>6.2 RWA 代币化：口径、生态与监管定性</h3>
+  <h3>6.2 非美元稳定币与跨境支付<span class="tag t-new">v0.2 新增</span></h3>
+  <ul>
+    <li><b>本币稳定币：</b>港元（香港首批两家均拟发行）、日元、迪拉姆、新加坡元等；各自的使用场景与限制。</li>
+    <li><b>跨境支付：</b>稳定币在企业间结算、汇款中的应用；香港持牌发行人把跨境支付列为首要场景，同时须遵守相关辖区的法规。</li>
+    <li><b>与银行体系的关系：</b>代币化存款、央行数字货币试点、银行系发行人的优势；对存款与货币主权的影响。</li>
+    <li><b>香港与内地的衔接：</b>跨境场景涉及内地法规时的处理原则，仅做制度陈述。</li>
+  </ul>
+
+  <h3>6.3 交易所参与稳定币的四种模式<span class="tag t-new">v0.2 新增</span></h3>
   <div class="tbl-wrap">
     <table class="compact">
-      <thead><tr><th style="width:180px">数据源 / 口径</th><th style="width:110px">日期</th><th>规模</th><th>范围说明</th></tr></thead>
+      <thead><tr><th style="width:130px">模式</th><th>要具备什么</th><th style="width:33%">监管与商业风险</th></tr></thead>
+      <tbody>
+        <tr><td class="k">自行或合资发行</td><td>取得发行人牌照或与持牌机构合资；储备托管与审计</td><td>牌照门槛高；香港已明确牌照数量有限</td></tr>
+        <tr><td class="k">上架与分销</td><td>只上架持牌 / 合规稳定币；零售分销的适当性与披露</td><td>不合规稳定币的清退时间表；流动性迁移</td></tr>
+        <tr><td class="k">储备托管</td><td>托管资质；与发行人的隔离与审计安排</td><td>对托管牌照与审计能力的要求</td></tr>
+        <tr><td class="k">出入金与结算</td><td>支付或电子货币资质；银行通道</td><td>银行去风险化；跨境资金合规</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.4 RWA 代币化：口径与规模</h3>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:200px">数据源 / 口径</th><th style="width:100px">日期</th><th>规模</th><th>范围说明</th></tr></thead>
       <tbody>
         <tr><td>rwa.xyz（Distributed Asset Value）</td><td>2026-11-26</td><td>约 <b>411.9 亿美元</b></td><td>不含稳定币；分链、分类别（美债、大宗商品、股票、信贷等）</td></tr>
-        <tr><td>rwa.xyz（Represented Asset Value）</td><td>2026-11-26</td><td>约 <b>4,516.5 亿美元</b></td><td>含代表型资产（口径更宽），与 Distributed 不可混用</td></tr>
-        <tr><td>NIFD 季报（RWA.xyz 数据）</td><td>2026-04-20</td><td>约 <b>300.7 亿美元</b></td><td>较 2026Q1 末 215.04 亿美元 +39.83%；美债 50.01%、大宗商品 17.52%、信贷 11.08%</td></tr>
-        <tr><td>CoinGecko 2026 RWA 报告</td><td>2026-03-31</td><td>约 <b>193.2 亿美元</b></td><td>另一口径（代币化 RWA 市值），约为稳定币市值的 6.4%；美债 67.2%、大宗商品 28.7%</td></tr>
+        <tr><td>rwa.xyz（Represented Asset Value）</td><td>2026-11-26</td><td>约 <b>4,516.5 亿美元</b></td><td>含代表型资产（口径更宽），与上一行不可混用</td></tr>
+        <tr><td>NIFD 季报（引用 rwa.xyz）</td><td>2026-04-20</td><td>约 <b>300.7 亿美元</b></td><td>美债、大宗商品、信贷的占比结构</td></tr>
+        <tr><td>CoinGecko 2026 RWA 报告</td><td>2026-03-31</td><td>约 <b>193.2 亿美元</b></td><td>另一口径；约为稳定币市值的 6.4%</td></tr>
       </tbody>
     </table>
   </div>
   <p class="small muted">口径差异本身就是一个结论：RWA 缺乏统一统计标准，报告中必须同时给出「口径 + 日期 + 来源」，跨源比较只做趋势、不做精确加总。</p>
 
+  <h3>6.5 RWA 辖区监管对比<span class="tag t-new">v0.2 新增</span></h3>
+  <p>稳定币有辖区对比表，RWA 在 v0.1 却没有。补齐如下，正式执行时逐格取证。</p>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:100px">辖区</th><th style="width:21%">法律定性</th><th style="width:23%">发行与分销需要什么牌照</th><th>要查清的问题</th></tr></thead>
+      <tbody>
+        <tr><td class="k">美国</td><td>代币化证券适用证券法（待核）</td><td>券商、另类交易系统、转让代理等注册类型待核</td><td>代币化股票的创新豁免及其条件；是否存在只面向非美国人的发行安排</td></tr>
+        <tr><td class="k">欧盟</td><td>金融工具适用 MiFID II；DLT Pilot Regime 提供临时许可制度</td><td>投资公司、交易场所、中央证券托管机构授权</td><td>DLT Pilot 的使用情况（登记册镜像站显示 6 家获准，待核）；MiCA 与 MiFID 的边界</td></tr>
+        <tr><td class="k">英国</td><td>待核</td><td>待核</td><td>代币化股票与基金的处理；监管沙盒与代币化咨询的结论</td></tr>
+        <tr><td class="k">瑞士</td><td>DLT Act 下的分类与登记制度（待核）</td><td>银行 / 证券交易商；DLT 交易设施</td><td>DLT 债券与基金的实操；数字资产托管与转让代理规则</td></tr>
+        <tr><td class="k">香港</td><td>代币化证券沿用证券法框架</td><td>SFC 1、4、6、7、9 号牌；持牌平台可分销代币化证券</td><td>哪些代币化产品可向零售销售；交易与托管服务提供者发牌制度的进展</td></tr>
+        <tr><td class="k">新加坡</td><td>待核</td><td>CMS 牌照；认可市场运营商</td><td>代币化基金的零售准入；数字代币发行指引</td></tr>
+        <tr><td class="k">阿联酋</td><td>待核</td><td>待核</td><td>VARA 与 ADGM 各自对代币化证券的规则</td></tr>
+        <tr><td class="k">日本</td><td>待核</td><td>待核</td><td>信托型代币化与「类证券」处理；企业债代币化案例</td></tr>
+        <tr><td class="k">中国内地</td><td><span class="tag t-ban">境内禁止 · 境外严管</span></td><td>无发行牌照；境外发行须按主管部门规定监管</td><td>官方文本的适用范围与例外情形；只做制度陈述</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6.6 RWA 专题</h3>
   <div class="two">
     <div class="box">
       <h4>生态地图（将绘为 SVG）</h4>
       <ul>
-        <li><b>底层资产：</b>美国国债 / 货币基金、大宗商品（黄金等）、股票与 ETF、私募信贷、ABS、房地产、碳资产。</li>
-        <li><b>发行 / 平台：</b>BlackRock BUIDL、Franklin BENJI、Ondo、Securitize、Superstate、Backed、Maple、Centrifuge、Figure 等。</li>
-        <li><b>分销 / 交易：</b>Coinbase、Kraken（xStocks）、Robinhood、持牌 VATP、传统券商 / 私行。</li>
-        <li><b>公链与许可链：</b>Ethereum（约 54%）、BNB Chain、Solana、Stellar、XRP Ledger、Liquid；Provenance、Canton 等许可网络。</li>
+        <li><b>底层资产：</b>国债 / 货币基金、大宗商品、股票与 ETF、私募信贷、资产支持证券、房地产、碳资产。</li>
+        <li><b>发行 / 平台：</b>BlackRock、Franklin Templeton、Ondo、Securitize、Superstate、Backed、Maple、Centrifuge、Figure 等。</li>
+        <li><b>分销 / 交易：</b>Coinbase、Kraken、Robinhood、持牌平台、传统券商与私人银行。</li>
+        <li><b>公链与许可链：</b>以太坊、BNB Chain、Solana、Stellar、XRP Ledger 等公链，以及各类许可网络。</li>
         <li><b>基础设施：</b>托管行、过户代理、审计、预言机、合规身份（KYC / 白名单）。</li>
       </ul>
     </div>
     <div class="box">
-      <h4>监管定性与法律结构（四专题）</h4>
+      <h4>四个专题 + 对交易所的意义</h4>
       <ol>
-        <li><b>证券属性：</b>代币化证券原则上适用证券法（美 / 欧 / 英 / 港 / 新），发行豁免、平台分销牌照、投资者适当性是三条主线。</li>
-        <li><b>国债 / 货币基金 RWA 与稳定币储备合流：</b>合规稳定币储备需求推动代币化美债基金（如 BUIDL / USDtb 结构）。</li>
-        <li><b>股票代币化：</b>Kraken xStocks、Robinhood、Coinbase 等；美国 SEC 代币化股票创新豁免（据报道 2026-09-17）与欧洲 / 香港路径对照。</li>
-        <li><b>香港 RWA：</b>政策宣言 2.0、Ensemble 项目（2025-11 进入 Ensemble TX 试运行阶段）、代币化债券、代币化存款、持牌平台分销代币化证券与持牌稳定币、稳定币作结算资产；发牌制度与内地资产跨境安排。</li>
+        <li><b>证券属性：</b>代币化证券原则上适用证券法，发行豁免、平台分销牌照、投资者适当性是三条主线。</li>
+        <li><b>国债 / 货币基金 RWA 与稳定币储备合流：</b>合规稳定币的储备需求推动代币化基金的发展。</li>
+        <li><b>股票代币化：</b>各平台的推出情况，美国与其他辖区的监管路径对照（案例待核）。</li>
+        <li><b>香港 RWA：</b>政策宣言、Ensemble 项目、代币化债券、代币化存款，以及持牌平台的分销角色。</li>
       </ol>
+      <p class="small muted" style="margin-top:6px">对交易所的意义：代币上市标准、分销所需的牌照、托管能力、二级流动性，以及与稳定币结算的结合。</p>
     </div>
   </div>
 
-  <h3>6.3 中国内地—香港双轨专章</h3>
+  <h3>6.7 中国内地—香港双轨专章</h3>
   <div class="callout red">
-    <p><b>中国内地口径（以官方文本为准）：</b>2026-02-06，中国人民银行、国家发展改革委、工业和信息化部、公安部、市场监管总局、金融监管总局、中国证监会、国家外汇局八部门联合发布《关于进一步防范和处置虚拟货币等相关风险的通知》（银发〔2026〕42 号），对 2021 年 237 号文进行修订，首次明确 RWA 代币化定义，确立「境内严禁、境外严管」。</p>
+    <p><b>中国内地口径（以官方文本为准）：</b>v0.1 记录为 2026-02-06 八部门联合发布《关于进一步防范和处置虚拟货币等相关风险的通知》（银发〔2026〕42 号），确立「境内严禁、境外严管」，并首次明确 RWA 代币化的监管态度。该条目 v0.1 标为来自证监会官网，本轮 review 未重新复核，正式执行时须逐句对照原文。</p>
   </div>
   <div class="tbl-wrap">
     <table class="compact">
-      <thead><tr><th style="width:160px">事项</th><th>内地</th><th>香港</th></tr></thead>
+      <thead><tr><th style="width:120px">事项</th><th>内地</th><th>香港</th><th style="width:70px">核验</th></tr></thead>
       <tbody>
-        <tr><td class="k">虚拟货币交易</td><td><span class="tag t-ban">禁止</span> 虚拟货币不具法偿性；境内相关业务活动属非法金融活动，一律禁止；境外单位 / 个人不得向境内主体提供相关服务</td><td><span class="tag t-ok">持牌经营</span> SFC VATP 发牌制度；13 家持牌（2026-05-29）；2025-11 通函调整产品与托管边界</td></tr>
-        <tr><td class="k">稳定币</td><td><span class="tag t-ban">禁止</span> 挂钩法定货币的稳定币变相履行货币功能；未经同意，境内外任何单位和个人不得在境外发行挂钩人民币的稳定币；境内虚拟货币业务属非法金融活动</td><td><span class="tag t-ok">已发牌</span> 《稳定币条例》2025-08-01 生效；HK$25,000,000 实缴资本；首批 2 张（汇丰、碇点，2026-04-10）；非付息；应用场景含跨境支付、本地支付、代币化资产结算</td></tr>
-        <tr><td class="k">RWA 代币化</td><td><span class="tag t-ban">境内禁止 · 境外严管</span> 境内开展 RWA 代币化及中介、信息技术等服务属非法金融活动（经主管部门同意、依托特定金融基础设施的除外）；境内主体赴境外开展外债形式或类资产证券化、股权性质 RWA，须由国家发改委、中国证监会、国家外汇局等按职责严格监管；证监会同步发布《关于境内资产境外发行资产支持证券代币的监管指引》（公告〔2026〕1 号）</td><td><span class="tag t-ok">推进中</span> 政策宣言 2.0、Ensemble 项目、代币化债券、代币化存款；持牌平台可向 PI / 零售分销经许可的稳定币与代币化证券；正制定 4 类服务提供者发牌制度</td></tr>
-        <tr><td class="k">配套管控</td><td>金融机构（含非银支付机构）不得提供账户、结算、产品、抵质押、保险等服务；中介与 IT 机构不得为未经同意的 RWA 业务提供服务；互联网平台不得提供展业、宣传、导流；企业名称与经营范围禁用「虚拟货币」「稳定币」「RWA」等字样；持续整治「挖矿」</td><td>CARF / CRS 条例草案 2026-06-03 提交立法会，目标 2028 年起交换；SFC 自动化汇报与数据监测；金管局 Ensemble TX 试运行</td></tr>
+        <tr><td class="k">虚拟货币交易</td><td><span class="tag t-ban">禁止</span> 虚拟货币不具法偿性；境内相关业务活动属非法金融活动；境外机构与个人不得向境内主体提供服务</td><td><span class="tag t-ok">持牌经营</span> SFC 发牌制度，名单 13 家；可向专业投资者销售无 12 个月往绩的资产；允许与海外关联方共享订单簿</td><td><span class="tag t-ok">香港 A 已核</span></td></tr>
+        <tr><td class="k">稳定币</td><td><span class="tag t-ban">禁止</span> 境内相关业务属非法金融活动；境外发行人民币稳定币须经同意</td><td><span class="tag t-ok">已发牌</span> 《稳定币条例》下的持牌发行人 2 家（碇点、汇丰），2026-04-10 生效；初期拟发行港元稳定币</td><td><span class="tag t-ok">香港 A 已核</span></td></tr>
+        <tr><td class="k">RWA 代币化</td><td><span class="tag t-ban">境内禁止 · 境外严管</span> 境内开展相关业务属非法金融活动；境内主体赴境外开展须按主管部门规定监管（具体条文待核）</td><td><span class="tag t-ok">推进中</span> 持牌平台可分销代币化证券；代币化债券与存款项目；交易与托管服务提供者发牌条例草案拟于 2026 年提交立法会</td><td><span class="tag t-warn">内地未复核</span></td></tr>
+        <tr><td class="k">配套与延伸</td><td>金融机构与支付机构不得提供服务；互联网平台不得导流；企业名称与经营范围的限制（待核原文）</td><td>11 只虚拟资产现货 ETF；2 家持牌平台可提供质押（截至 2026-03）；跨境税务信息交换的立法进展待核</td><td><span class="tag t-warn">部分已核</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted">专章只陈述官方文本与公开制度，不做合规规避建议；涉港部分严格区分「中国香港」表述，涉台严格使用「中国台湾」表述。</p>
+  <p class="small muted">专章只陈述官方文本与公开制度，不做合规规避建议。涉港表述统一为「中国香港」，涉台表述统一为「中国台湾」。</p>
 
-  <h3>6.4 可视化交付</h3>
+  <h3>6.8 可视化交付</h3>
   <ul>
-    <li>稳定币监管对比表 + 持牌发行人登记册快照 + 市场规模图（注明口径与日期）。</li>
-    <li>RWA 生态地图（SVG）+ 口径对比表 + 4 个专题（国债基金 / 股票代币化 / 香港 RWA / 内地 42 号文）。</li>
-    <li>内地—香港双轨对照表 + 2023–2028 关键节点时间线。</li>
+    <li>稳定币监管对比表 + 发行人登记册快照 + 市场规模图（注明口径与日期）。</li>
+    <li>RWA 生态地图（SVG）+ 口径对比表 + 辖区监管对比表。</li>
+    <li>内地—香港双轨对照表 + 关键节点时间线。</li>
     <li>风险与展望清单（脱锚、流动性、审计、托管、跨境、内地红线）。</li>
   </ul>
 </section>
@@ -802,11 +1043,11 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
   <h3>7.1 采集与核验流程</h3>
   <div class="tl">
     <div class="tl-item"><span class="tl-date">STEP 1</span><b>拆题与清单：</b>把每个模块拆成可核验的事实问题，建立问题清单与来源清单（sources.csv）。</div>
-    <div class="tl-item"><span class="tl-date">STEP 2</span><b>一手优先：</b>先查官方文本 / 登记册 / 公告 / 执法文书，再查专业解读与数据；媒体只作线索。</div>
+    <div class="tl-item"><span class="tl-date">STEP 2</span><b>一手优先：</b>先查官方文本、登记册、公告、执法文书，再查专业解读与数据；媒体只作线索。</div>
     <div class="tl-item"><span class="tl-date">STEP 3</span><b>双源交叉：</b>关键事实至少 1 个 A 级来源或 2 个独立来源；记录核验日期与检索路径。</div>
-    <div class="tl-item"><span class="tl-date">STEP 4</span><b>冲突裁决：</b>官方登记册 / 官方新闻稿 &gt; 律所解读 &gt; 行业追踪站 &gt; 媒体；冲突写入「纠偏日志」并在报告中注明。</div>
-    <div class="tl-item"><span class="tl-date">STEP 5</span><b>标签化：</b>每个事实标注状态标签与置信度（高 / 中 / 低）；判断与预测单独标注，不与事实混写。</div>
-    <div class="tl-item"><span class="tl-date">STEP 6</span><b>渲染抽检：</b>HTML 页面用无头浏览器截图检查布局、表格截断、数据与来源；xlsx 额外做公式 / 行数校验。</div>
+    <div class="tl-item"><span class="tl-date">STEP 4</span><b>冲突裁决：</b>官方登记册与官方新闻稿优先于律所解读，律所解读优先于登记册镜像站，镜像站优先于媒体；冲突写入纠偏日志并在报告中注明。</div>
+    <div class="tl-item"><span class="tl-date">STEP 5</span><b>双重标注：</b>每条事实同时标注<b>状态标签</b>（已生效 / 待生效 / 草案 / 禁止）与<b>核验状态</b>（A 已核 / B 转述 / 未核验）；判断与预测单独标注，不与事实混写。</div>
+    <div class="tl-item"><span class="tl-date">STEP 6</span><b>渲染抽检：</b>HTML 页面用无头浏览器截图检查布局、表格截断、数据与来源；xlsx 额外做行数与链接校验。</div>
   </div>
 
   <h3>7.2 质量门禁（交付前逐项打勾）</h3>
@@ -815,7 +1056,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
       <ul>
         <li>每条数字带来源与日期；千分位格式统一。</li>
         <li>法规状态四标签齐全，不把草案写成生效。</li>
-        <li>稳定币市值与 RWA 规模不混用；RWA 标明口径。</li>
+        <li>每个数量写明统计对象、去重口径、来源、日期。</li>
         <li>每条结论可回溯到至少 1 个 A 级来源或 2 个独立来源。</li>
       </ul>
     </div>
@@ -823,7 +1064,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
       <ul>
         <li>涉及中国内地与香港的内容以官方文本为准，表述规范。</li>
         <li>估算值（成本 / 周期）明确标注「估算」与依据。</li>
-        <li>来源清单可复核：URL、等级、访问日期、状态。</li>
+        <li>稳定币市值与 RWA 规模不混用；RWA 标明口径。</li>
         <li>每个模块至少 1 个可视化与 1 个可筛选表格。</li>
       </ul>
     </div>
@@ -831,12 +1072,32 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 
   <h3>7.3 研究局限（提前说明）</h3>
   <ul>
-    <li><b>时效性：</b>政策变化快，基准日后的变动需按季度或事件刷新；报告页眉固定显示基准日。</li>
+    <li><b>时效性：</b>政策变化快，检索日之后的变动需按季度或事件刷新；报告页眉固定显示数据截至日。</li>
     <li><b>覆盖不均：</b>部分辖区不公开牌照清单或费用，只能依赖官方公告与市场估算。</li>
     <li><b>成本与周期：</b>多为区间估算，受申请质量、监管问询与股东结构影响大。</li>
-    <li><b>二级来源滞后：</b>预研已发现多处聚合站信息落后于官方（见 §10），必须以官方登记册复核。</li>
+    <li><b>登记册本身的局限：</b>官方登记册也有数据错误与重复行，且可能只由部分监管机构供稿。</li>
     <li><b>非投资建议：</b>模块三的评分与对比仅用于研究，不构成投资建议。</li>
   </ul>
+
+  <h3>7.4 登记册快照规则<span class="tag t-new">v0.2 新增</span></h3>
+  <ul>
+    <li>凡是「多少家持牌 / 多少家发行人」的结论，必须直接读取官方登记册原始文件，记录读取日期，并保存一份快照。</li>
+    <li>登记册镜像站只用于交叉验证，且要注明其去重方法；镜像站之间数字不一致时，回到原始文件按统一方法重数。</li>
+    <li>预研已发现的两类坑：同一家机构在登记册中可能因业务范围扩展而出现多行；官方的不合规名单可能只有部分监管机构供稿，「不在名单上」不等于「已持牌」。</li>
+  </ul>
+
+  <h3>7.5 检索受限的处理<span class="tag t-new">v0.2 新增</span></h3>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:210px">情形</th><th>处理方式</th></tr></thead>
+      <tbody>
+        <tr><td class="k">官方站点无法访问或需登录</td><td>改用可公开访问的镜像或官方 PDF；报告中标注「经二手转述，未直接访问官方原始文件」，置信度降一级</td></tr>
+        <tr><td class="k">只有媒体报道、找不到官方文件</td><td>保留为「未核验」线索，不进入结论；在待核清单中登记，等找到一手来源再升级</td></tr>
+        <tr><td class="k">非英语 / 非中文辖区</td><td>优先使用官方英文版或监管机构英文公告；没有英文版时以当地语言原文为准并注明</td></tr>
+        <tr><td class="k">多个来源数字冲突且无法裁决</td><td>并列呈现并说明口径差异，不强行取其一</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <!-- ============ 8 交付物 ============ -->
@@ -848,17 +1109,19 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 ├── <span class="g">index.html</span>                        <span class="c"># 总览导航 + 核心结论 + 四模块入口</span>
 ├── <span class="g">01-global-regulatory-map.html</span>      <span class="c"># 模块一：全球监管地图与趋势</span>
 ├── <span class="g">02-licensing-compliance-ops.html</span>  <span class="c"># 模块二：牌照体系、合规中台、Travel Rule、工具栈</span>
-├── <span class="g">03-exchange-benchmark.html</span>        <span class="c"># 模块三：交易所转型对标、持牌所经济性、案例</span>
-├── <span class="g">04-stablecoin-rwa.html</span>            <span class="c"># 模块四：稳定币与 RWA + 内地/香港双轨专章</span>
+├── <span class="g">03-exchange-benchmark.html</span>        <span class="c"># 模块三：交易所转型对标、持牌所现状、案例</span>
+├── <span class="g">04a-stablecoin.html</span>               <span class="c"># 模块四 A：稳定币监管、发行人登记册、跨境支付</span>
+├── <span class="g">04b-rwa-mainland-hk.html</span>          <span class="c"># 模块四 B：RWA 辖区对比、专题、内地—香港专章</span>
 ├── docs/
-│   └── <span class="g">00-research-plan.html</span>          <span class="c"># 本调研方案（待确认版）</span>
+│   └── <span class="g">00-research-plan.html</span>          <span class="c"># 本调研方案（执行版 v0.2）</span>
 ├── appendix/
-│   ├── <span class="g">licenses-matrix.xlsx</span>             <span class="c"># Sheet1 业务×辖区牌照矩阵 / Sheet2 牌照库 / Sheet3 交易所档案 / Sheet4 Travel Rule 阈值 / Sheet5 来源清单</span>
-│   └── <span class="g">sources.csv</span>                      <span class="c"># 来源等级、URL、访问日期、状态、引用位置</span>
+│   ├── <span class="g">licenses-matrix.xlsx</span>             <span class="c"># 业务×辖区牌照矩阵 / 牌照库 / 交易所档案 / Travel Rule 阈值 / 发行人与持牌登记册快照 / RWA 辖区对比 / 来源清单</span>
+│   └── <span class="g">sources.csv</span>                      <span class="c"># 来源等级、URL、访问日期、状态、核验状态、引用位置</span>
 ├── assets/
 │   ├── <span class="g">theme.css</span>                       <span class="c"># 深蓝咨询风统一样式（设计变量、打印样式）</span>
 │   └── <span class="g">svg/</span>                           <span class="c"># 框架图、时间线、热力图、流程图等独立 SVG</span>
 └── <span class="d">README.md</span>                          <span class="c"># 使用说明 + 版本 + 更新方式</span></pre>
+  <p class="small muted">v0.2 变更：模块四由 1 个文件拆为 2 个分册，与正文「两册」的表述一致；xlsx 新增登记册快照与 RWA 辖区对比两张表。</p>
 
   <h3>视觉与版式</h3>
   <div class="two">
@@ -873,16 +1136,16 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
     <div class="box">
       <h4>单页结构</h4>
       <ul>
-        <li>页眉：标题 + 基准日 + 版本 + 置信度图例。</li>
+        <li>页眉：标题 + 数据截至日 + 版本 + 标签图例（状态标签与核验状态）。</li>
         <li>正文四段式：结论摘要 → 可视化 → 明细表 / 档案 → 来源与口径。</li>
         <li>打印友好、移动端可读；表格可横向滚动不截断。</li>
       </ul>
     </div>
   </div>
 
-  <h3>可选增项（需确认）</h3>
+  <h3>可选增项（见 D3）</h3>
   <ul>
-    <li><b>汇报 PPT：</b>每模块 8–12 页，基于 HTML 结论提炼（如用于内部汇报或客户沟通）。</li>
+    <li><b>汇报 PPT：</b>每模块 8–12 页，基于 HTML 结论提炼。</li>
     <li><b>合并 PDF / Markdown（内嵌 mermaid）：</b>便于归档与二次编辑。</li>
     <li><b>一页纸速览：</b>核心结论与关键数字的单页 SVG。</li>
   </ul>
@@ -891,105 +1154,106 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 <!-- ============ 9 执行批次 ============ -->
 <section class="block" id="s9">
   <h2><span class="no">09</span>执行批次与计划</h2>
-  <p class="lead">确认后按批次连续推进，每批一次交付、一次自检、一次 git commit 与 memory 记录；不中途停顿确认。</p>
+  <p class="lead">按批次连续推进，每批一次交付、一次自检、一次 git commit 与 memory 记录；不中途停顿确认。</p>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th style="width:74px">批次</th><th style="width:190px">范围</th><th>主要产出</th><th style="width:200px">自检与提交</th></tr></thead>
+      <thead><tr><th style="width:64px">批次</th><th style="width:180px">范围</th><th>主要产出</th><th style="width:210px">自检重点</th></tr></thead>
       <tbody>
-        <tr><td class="k">B0</td><td>基础工程</td><td>建目录与主题样式；来源清单模板；术语表；模块一页面骨架</td><td>渲染检查 + commit</td></tr>
-        <tr><td class="k">B1</td><td>模块一 · 全球监管地图</td><td>12 张一级辖区卡片、20+ 二级紧凑卡、辖区 × 11 维总矩阵、2023–2028 时间线、趋势雷达</td><td>逐辖区核验来源 + 截图抽检 + commit</td></tr>
-        <tr><td class="k">B2</td><td>模块二 · 牌照与合规运营</td><td>业务 × 牌照矩阵、9 大能力域能力地图、Travel Rule 时序图与阈值库、工具栈表、申请路径</td><td>矩阵与阈值逐格核验 + commit</td></tr>
-        <tr><td class="k">B3</td><td>模块三 · 交易所对标</td><td>20+ 家档案表、牌照热力图、经济性对比、评分象限图、4–6 篇案例</td><td>上市 / 财报数据复核 + commit</td></tr>
-        <tr><td class="k">B4</td><td>模块四 A · 稳定币</td><td>8 辖区对比表、持牌发行人登记册快照、市场规模图、内地—香港稳定币对照</td><td>官方登记册核对 + commit</td></tr>
-        <tr><td class="k">B5</td><td>模块四 B · RWA</td><td>口径对比、生态图、4 专题、内地 42 号文与香港 RWA 专章、风险展望</td><td>证券法定性交叉复核 + commit</td></tr>
-        <tr><td class="k">B6</td><td>汇总与 QA</td><td>index 总览页、xlsx 附录 5 个 Sheet、sources.csv 收敛、纠偏日志、全站链接与渲染检查</td><td>全量 QA + 终版 commit</td></tr>
+        <tr><td class="k">B0</td><td>基础工程</td><td>建目录与主题样式；来源清单与待核清单模板；术语表；登记册快照目录；模块一页面骨架</td><td>渲染检查后提交</td></tr>
+        <tr><td class="k">B1</td><td>模块一 · 全球监管地图</td><td>监管机构类型学与侧重画像；12 张一级辖区卡；5 张重点二级半页卡 + 20+ 张紧凑卡；总矩阵；时间线；8 条趋势及反证</td><td>逐辖区核验来源 + 截图抽检</td></tr>
+        <tr><td class="k">B2</td><td>模块二 · 牌照与合规运营</td><td>业务 × 牌照矩阵；永续与衍生品定性表；能力地图与 FATF 映射；Travel Rule 时序图与阈值库；组织与人员对照表；实体架构模式；工具栈；申请路径</td><td>矩阵与阈值逐格核验</td></tr>
+        <tr><td class="k">B3</td><td>模块三 · 交易所对标</td><td>深度档案 15 家、轻量档案 30+ 家；牌照热力图；原生持牌所现状；并购一览；评分卡；4–6 篇案例</td><td>上市与财报数据复核；并购案例逐条找到一手来源</td></tr>
+        <tr><td class="k">B4</td><td>模块四 A · 稳定币</td><td>8 辖区对比表；发行人登记册快照；非美元稳定币与跨境支付；交易所参与模式</td><td>官方登记册核对</td></tr>
+        <tr><td class="k">B5</td><td>模块四 B · RWA 与内地—香港</td><td>口径对比；辖区对比；生态图；四个专题；内地—香港双轨专章；风险展望</td><td>内地官方文本逐句对照；证券法定性交叉复核</td></tr>
+        <tr><td class="k">B6</td><td>汇总与 QA</td><td>index 总览页；xlsx 附录；sources.csv 收敛；纠偏日志；全站链接与渲染检查</td><td>全量 QA 后出终版</td></tr>
       </tbody>
     </table>
   </div>
+  <div class="callout">
+    <p><b>当前进度：</b>方案 review 完成（本文件）。12-19 的预研检索已覆盖英国、新加坡、日本、韩国、阿联酋、澳大利亚、加拿大、香港、内地与交易所转型等方向，结果并入各批次的待核清单；B0 尚未开始。</p>
+  </div>
   <div class="callout gold">
-    <p><b>版本节奏：</b>每个分册先出 v0.1（结构完整、来源标注齐全），确认后再迭代到 v1.0；所有页面页眉固定显示基准日与版本号。若需按周刷新，可另建定时任务，但本轮先按一次性研究交付设计。</p>
+    <p><b>每批自检清单：</b>① 未核验条目是否已升级或仍带标记；② 数量是否写齐四项口径；③ 页眉是否显示数据截至日与版本；④ 截图检查表格是否截断；⑤ 提交并写入 memory。每个分册先出 v0.1（结构完整、来源标注齐全），全套完成后再统一迭代到 v1.0。</p>
   </div>
 </section>
 
 <!-- ============ 10 预研锚点与纠偏 ============ -->
 <section class="block" id="s10">
-  <h2><span class="no">10</span>预研锚点与纠偏示例</h2>
-  <p class="lead">以下为编写本方案时的少量预研核验记录，用于证明方案可行、也用于说明为什么必须坚持「一级来源优先」。</p>
+  <h2><span class="no">10</span>预研锚点与纠偏记录</h2>
+  <p class="lead">以下是编写与 review 本方案时形成的核验记录。带「A 已核」的条目已对照官方登记册或官方文件，其余条目在正式调研前不得作为结论引用。</p>
 
-  <h3>10.1 预研锚点（待正式调研逐条复核）</h3>
+  <h3>10.1 预研锚点</h3>
   <div class="tbl-wrap">
     <table class="compact">
-      <thead><tr><th style="width:150px">事实锚点</th><th>内容</th><th style="width:120px">来源级别</th><th style="width:110px">日期</th></tr></thead>
+      <thead><tr><th style="width:140px">事实锚点</th><th>内容</th><th style="width:150px">来源</th><th style="width:86px">核验状态</th></tr></thead>
       <tbody>
-        <tr><td class="k">MiCA 过渡期结束</td><td>2026-07-01 欧盟过渡期截止；ESMA 登记册 2026-12-01 检索约 412 条有效记录；行业追踪称头部 100 家交易所中 17 家持 CASP 牌照</td><td>A / B</td><td>2026-07 / 12</td></tr>
-        <tr><td class="k">美国市场结构立法</td><td>CLARITY Act 参议院 2026-09-15 终止辩论动议 49:50 未通过；SEC 2026-08-18 提出 Regulation Crypto Assets；SEC/CFTC 2026-03-17 联合定性 BTC/ETH/SOL/XRP 为数字商品</td><td>B（待用官方原文替换）</td><td>2026-09</td></tr>
-        <tr><td class="k">香港稳定币牌照</td><td>HKMA 2026-04-10 向汇丰银行、碇点金融科技发出首批稳定币发行人牌照；首批申请 36 份</td><td>A（HKMA 新闻稿）</td><td>2026-04-10</td></tr>
-        <tr><td class="k">香港 VATP</td><td>SFC 持牌虚拟资产交易平台名单 13 家（含 OSL、HashKey、HKVAX、PantherTrade、YAX、Bullish、VDX、NewBX 等）</td><td>A（SFC 名单）</td><td>2026-05-29</td></tr>
-        <tr><td class="k">香港产品边界</td><td>SFC 2025-11 通函：持牌平台可向专业投资者销售无 12 个月往绩纪录的虚拟资产；可向零售销售持牌稳定币、代币化证券及数字资产相关投资产品</td><td>A（立法会文件，待核通函原文）</td><td>2026-06-01</td></tr>
-        <tr><td class="k">中国内地 42 号文</td><td>2026-02-06 八部门《关于进一步防范和处置虚拟货币等相关风险的通知》（银发〔2026〕42 号）；首次明确 RWA 代币化定义；境内严禁、境外严管；证监会公告〔2026〕1 号《关于境内资产境外发行资产支持证券代币的监管指引》</td><td>A（CSRC 官网）</td><td>2026-02-06</td></tr>
-        <tr><td class="k">FATF 第 7 次更新</td><td>2026-07-16 发布：83% 受调查辖区已通过 Travel Rule 立法（2025 年为 73%）；77 个辖区具重要 VASP 活动，覆盖约 97% 市场；仅 2 个辖区实际许可 DeFi 安排；稳定币成非法活动主要载体</td><td>A（FATF 报告）</td><td>2026-07-16</td></tr>
-        <tr><td class="k">稳定币与 RWA 规模</td><td>稳定币约 2,735.8 亿美元（rwa.xyz，2026-11-26）；代币化 RWA Distributed 约 411.9 亿美元（同源）；NIFD 2026-04-20 为 300.7 亿美元</td><td>B</td><td>2026-04 / 11</td></tr>
-        <tr><td class="k">合规发行人数量</td><td>截至 2026-11-02 全球已发牌的稳定币发行人 27 家（欧盟 25 家 EMT、香港 2 家）；美国、英国、新加坡尚无发行人</td><td>B（行业追踪）</td><td>2026-11-02</td></tr>
-        <tr><td class="k">交易所牌照规模</td><td>Coinbase 自述 80+ 牌照；Kraken 自述 145+ 监管许可、100+ 有效牌照、覆盖 30+ 国家</td><td>B（公司自述）</td><td>2026 年</td></tr>
+        <tr><td class="k">香港稳定币发行人</td><td>HKMA《稳定币条例》持牌人纪录册：碇点金融科技有限公司（FRS01）、香港上海汇丰银行有限公司（FRS02），均 2026-04-10 生效；纪录册修订日 2026-04-23。金管局同日发文：首批申请 36 份，两家初期拟发行港元稳定币，后续牌照数量「非常有限」</td><td>HKMA 纪录册与新闻稿</td><td><span class="tag t-ok">A 已核</span></td></tr>
+        <tr><td class="k">香港持牌交易平台</td><td>SFC 名单 13 家，最近两家为 VDX（2026-02-13）、NewBX（2026-05-18）；SFC 2025-26 年报：截至 2026-03-31 为 12 家，另有 7 份申请在审</td><td>SFC 名单与年报</td><td><span class="tag t-ok">A 已核</span></td></tr>
+        <tr><td class="k">香港产品边界</td><td>SFC 年报：持牌平台可向专业投资者销售无 12 个月往绩的虚拟资产，可分销代币化证券与持牌稳定币；截至 2026-03 有 2 家平台可提供质押；2025-11 发出与海外关联方共享订单簿的指引；交易与托管服务提供者发牌条例草案拟于 2026 年提交立法会</td><td>SFC 2025-26 年报</td><td><span class="tag t-ok">A 已核</span></td></tr>
+        <tr><td class="k">FATF 第 16 项建议</td><td>2025-06 修订，各国须在 2030 年底前落实；门槛仍为 USD / EUR 1,000；2026-06 就配套指引征求意见，2026-08-21 截止</td><td>FATF 官网</td><td><span class="tag t-ok">A 已核</span></td></tr>
+        <tr><td class="k">Travel Rule 立法比例</td><td>2026-07 第 7 次更新：69 个受调查辖区中 55 个报告已有 Travel Rule 立法，约 80%</td><td>二手转录 FATF 更新</td><td><span class="tag t-warn">B 转述</span></td></tr>
+        <tr><td class="k">欧盟 MiCA</td><td>过渡期 2026-07-01 结束；持牌机构 426 家（按法人口径，2026-12-17）与 324 家（2026-12-18）；EMT 发行人 26 家 / 22 家；ART 0 家；不合规名单 221 家，但仅 7 家监管机构供稿；DLT Pilot 获准机构 6 家</td><td>登记册镜像站</td><td><span class="tag t-warn">B 转述</span></td></tr>
+        <tr><td class="k">中国内地文件</td><td>银发〔2026〕42 号通知及证监会关于境内资产境外发行资产支持证券代币的监管指引（公告〔2026〕1 号）</td><td>v0.1 记为证监会官网</td><td><span class="tag t-draft">本轮未复核</span></td></tr>
+        <tr><td class="k">美国立法与规则</td><td>CLARITY Act 进展；SEC 与 CFTC 的规则和联合定性；GENIUS Act 生效日 2027-01-18</td><td>媒体与二手来源</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">英国制度时间表</td><td>据报道定稿文件 PS26/10（2026-06-30），制度 2027-10-25 启动</td><td>媒体与二手来源</td><td><span class="tag t-draft">未核验</span></td></tr>
+        <tr><td class="k">稳定币与 RWA 规模</td><td>稳定币约 2,735.8 亿美元；RWA Distributed 约 411.9 亿美元（均为 rwa.xyz，2026-11-26）</td><td>行业数据站</td><td><span class="tag t-draft">本轮未复核</span></td></tr>
+        <tr><td class="k">交易所并购案例</td><td>见 §5.4 的 8 笔候选交易</td><td>媒体与交易所自述</td><td><span class="tag t-draft">未核验</span></td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>10.2 纠偏示例：为什么二级来源必须复核</h3>
+  <h3>10.2 纠偏记录</h3>
   <div class="tbl-wrap">
     <table class="compact">
-      <thead><tr><th style="width:160px">冲突点</th><th>二手来源说法</th><th>一级来源 / 实际情况</th><th style="width:150px">处理</th></tr></thead>
+      <thead><tr><th style="width:150px">冲突点</th><th style="width:28%">冲突的说法</th><th>核实结果与处理</th><th style="width:84px">状态</th></tr></thead>
       <tbody>
-        <tr><td class="k">香港稳定币牌照</td><td>某稳定币国别页面（2026-10）称香港「尚无发行人」</td><td>HKMA 2026-04-10 新闻稿：已向汇丰、碇点发出首批 2 张牌照</td><td>以 HKMA 为准，标注二手源滞后</td></tr>
-        <tr><td class="k">Binance 欧盟牌照</td><td>部分行业数据表将其列为持有 MiCA / EU 牌照</td><td>ESMA 登记册检索（2026-12-01）无 Binance 记录；行业跟踪称其 2026-06-24 撤回希腊申请</td><td>标注「未持牌（待进一步核验各成员国）」，不直接下结论</td></tr>
-        <tr><td class="k">RWA 市场规模</td><td>不同来源 193 亿、300.7 亿、411.9 亿美元</td><td>口径不同（不含稳定币 vs 含 / 不含代表型资产；统计日期不同）</td><td>不做精确比较，只做趋势；表格并列口径</td></tr>
-        <tr><td class="k">稳定币总市值</td><td>2,735.8 亿美元 vs 3,170 亿美元</td><td>统计日期（2026-04 vs 2026-11）与数据源不同，且 2026 年市值波动大</td><td>统一用一个主口径 + 日期，辅以区间</td></tr>
+        <tr><td class="k">香港稳定币牌照</td><td>某稳定币国别页面（2026-10）称香港「尚无发行人」</td><td>HKMA 纪录册显示 2026-04-10 已有 2 家；以 HKMA 为准，并记录二手来源滞后</td><td><span class="tag t-ok">已结</span></td></tr>
+        <tr><td class="k">香港持牌平台数量</td><td>年报写 12 家，名单有 13 家</td><td>统计时点不同：年报截至 2026-03-31，名单其后新增 1 家。报告须写明时点</td><td><span class="tag t-ok">已结</span></td></tr>
+        <tr><td class="k">欧盟持牌机构数量</td><td>v0.1 写约 412 条；镜像站分别为 426 家与 324 家</td><td>源于登记册行数、法人口径与服务范围口径不同，且各站取数日不同。按 §1.4 规则回到原始文件重数后再定</td><td><span class="tag t-warn">待裁决</span></td></tr>
+        <tr><td class="k">Travel Rule 立法比例</td><td>v0.1 写 83%；二手转录为 55 / 69（约 80%）</td><td>待以 FATF 2026-07 更新原表核对</td><td><span class="tag t-warn">待裁决</span></td></tr>
+        <tr><td class="k">合规稳定币发行人数量</td><td>v0.1 写「27 家（欧盟 25 + 香港 2）」，同表却列出阿联酋、日本已获批的发行人</td><td>统计范围不全。改为按发行人登记册逐辖区统计</td><td><span class="tag t-ok">已结</span></td></tr>
+        <tr><td class="k">Binance 欧盟牌照</td><td>部分行业数据表将其列为持有欧盟牌照</td><td>镜像站无其记录；据报道 2026-06-24 撤回希腊申请。标注「未持牌（待核各成员国）」，不下定论</td><td><span class="tag t-warn">待裁决</span></td></tr>
+        <tr><td class="k">RWA 市场规模</td><td>不同来源为 193.2 亿、300.7 亿、411.9 亿美元</td><td>口径与日期不同。不做精确比较，只做趋势，表格并列口径</td><td><span class="tag t-ok">已结</span></td></tr>
+        <tr><td class="k">稳定币总市值</td><td>2,735.8 亿美元与 3,000 亿美元以上</td><td>日期与数据源不同。统一用一个主口径加日期，辅以区间</td><td><span class="tag t-ok">已结</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted">说明：本节所引次级来源仅用于演示冲突处理流程，正式调研不将其作为结论依据；所有条目须在正式执行时以官方登记册 / 原文复核后再写入报告。</p>
 </section>
 
-<!-- ============ 11 确认清单 ============ -->
+<!-- ============ 11 口径确认与遗留项 ============ -->
 <section class="block" id="s11">
-  <h2><span class="no">11</span>待确认清单<small>请回复编号与选项，或直接说「按默认执行」</small></h2>
-  <p class="lead">以下 6 项为影响范围、深度与交付形态的关键口径；未回复项将按「默认方案」执行。</p>
-  <div class="check">
-    <div class="h">编号</div><div class="h">待确认项</div><div class="h">默认方案</div><div class="h">可选 / 备注</div>
+  <h2><span class="no">11</span>口径确认与遗留项</h2>
+  <p class="lead">v0.1 的 6 项待确认口径已随「开始执行」的指令按默认确认；v0.2 新增 3 项遗留事项，均有默认值，不影响执行启动。</p>
 
-    <div class="id">C1</div>
-    <div><b>覆盖范围</b><br><span class="small muted">是否四模块全做</span></div>
-    <div>四模块全量 + 附录 xlsx</div>
-    <div>精简（只做模块一 + 二 + 四）；或只做模块一</div>
-
-    <div class="id">C2</div>
-    <div><b>一级辖区增删</b><br><span class="small muted">深挖清单</span></div>
-    <div>欧盟、美、英、瑞士、香港、新加坡、日本、韩国、阿联酋、澳洲、加拿大、离岸枢纽（12）</div>
-    <div>可把中国台湾、印度、巴西、土耳其提为一级；或减少离岸为二级</div>
-
-    <div class="id">C3</div>
-    <div><b>是否做「准入优先级打分」</b><br><span class="small muted">定性 vs 精算</span></div>
-    <div>做定性打分（低 / 中 / 高）+ 牌照周期与成本区间估算；不做美元精算</div>
-    <div>不做打分只做描述；或增加「某交易所 3 年落地路线图」</div>
-
-    <div class="id">C4</div>
-    <div><b>交付形态</b><br><span class="small muted">HTML / PPT / PDF</span></div>
-    <div>独立 HTML 套件（深蓝咨询风）+ xlsx 附录 + sources.csv</div>
-    <div>追加汇报 PPT（每模块 8–12 页）、合并 PDF 或 Markdown（mermaid）</div>
-
-    <div class="id">C5</div>
-    <div><b>用途与口吻</b><br><span class="small muted">决定结论建议部分</span></div>
-    <div>中立研究 + 面向「拟出海 / 拟补牌交易所」的战略启示</div>
-    <div>内部战略决策备忘；对客咨询方案；培训讲义（浅色模板）</div>
-
-    <div class="id">C6</div>
-    <div><b>内地与香港专章口径</b><br><span class="small muted">表述与深度</span></div>
-    <div>严格以官方文本为准：内地「境内严禁、境外严管」（42 号文 + 证监会 1 号指引）；香港按 SFC / HKMA 公开制度；只做制度陈述，不做规避建议</div>
-    <div>只保留简要对照；或加深「内地资产赴港 RWA 的合规路径框架」</div>
+  <h3>11.1 已确认口径（按默认执行）</h3>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:60px">编号</th><th style="width:190px">项目</th><th>确认内容</th><th style="width:110px">v0.2 变化</th></tr></thead>
+      <tbody>
+        <tr><td class="k">C1</td><td>覆盖范围</td><td>四模块全量 + 附录 xlsx</td><td>不变；模块四拆为两个分册</td></tr>
+        <tr><td class="k">C2</td><td>一级辖区</td><td>欧盟、美国、英国、瑞士、香港、新加坡、日本、韩国、阿联酋、澳大利亚、加拿大、离岸枢纽，共 12 个</td><td>新增「重点二级」5 个半页卡</td></tr>
+        <tr><td class="k">C3</td><td>准入优先级打分</td><td>做定性打分（低 / 中 / 高）+ 牌照周期与成本区间估算；不做精算</td><td>增加监管侧重画像（四方向 1–5 分）</td></tr>
+        <tr><td class="k">C4</td><td>交付形态</td><td>独立 HTML 套件 + xlsx 附录 + sources.csv</td><td>PPT / PDF 另列为 D3</td></tr>
+        <tr><td class="k">C5</td><td>用途与口吻</td><td>中立研究 + 面向「拟出海 / 拟补牌交易所」的战略启示</td><td>不变</td></tr>
+        <tr><td class="k">C6</td><td>内地与香港专章口径</td><td>严格以官方文本为准；只做制度陈述，不做规避建议</td><td>内地文件本轮未复核，正式执行时逐句对照</td></tr>
+      </tbody>
+    </table>
   </div>
 
-  <div class="callout" style="margin-top:18px">
-    <p><b>确认方式：</b>直接回复「按默认执行」即可启动 B0–B6；若有调整，回复如「C1 精简、C2 加中国台湾和印度为一级、C4 加 PPT」。确认后我会先出 B0 骨架，再按批次连续推进，每批 commit 一次并在 memory 留痕。</p>
+  <h3>11.2 遗留项（有默认值，不阻塞执行）</h3>
+  <div class="tbl-wrap">
+    <table class="compact">
+      <thead><tr><th style="width:60px">编号</th><th style="width:200px">事项</th><th>默认方案</th><th style="width:27%">可调整方向</th></tr></thead>
+      <tbody>
+        <tr><td class="k">D1</td><td>深度档案 15 家名单</td><td>见 §5.1：原生持牌 5 家、离岸转型 4 家、亚洲本土持牌 4 家、多牌在途 1 家</td><td>可指定替换；例如增加 MEXC 或某家香港持牌平台</td></tr>
+        <tr><td class="k">D2</td><td>评分卡形式</td><td>简版：6 维 × 3 档定性评分，不做加权总分</td><td>改为 0–5 分并给加权总分；或完全不做</td></tr>
+        <tr><td class="k">D3</td><td>是否追加 PPT / PDF</td><td>本轮不加，HTML 套件出 v1.0 后再议</td><td>每模块 8–12 页汇报 PPT；合并 PDF 或 Markdown</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><b>纠正方式：</b>对 C1–C6 的默认确认如有偏差，或要调整 D1–D3，直接回复编号与要求，例如「D1 把 Gemini 换成 Gate」。无回复则按默认执行，下一步从 B0 开始。</p>
   </div>
 </section>
 
@@ -998,12 +1262,12 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 <footer>
   <div class="wrap">
     <div>
-      <b style="color:var(--navy)">全球 Web3 交易所监管合规政策调研 · 方案设计（待确认版 v0.1）</b><br>
-      编制：Alpha · 基准日 2026-12-31 · 本文件为方案，不构成法律或投资意见
+      <b style="color:var(--navy)">全球 Web3 交易所监管合规政策调研 · 方案设计（执行版 v0.2）</b><br>
+      编制：Alpha · 数据截至 2026-12-19 · 本文件为方案，不构成法律或投资意见
     </div>
     <div style="text-align:right">
       文件：docs/00-research-plan.html<br>
-      状态：待确认 → 确认后进入正式执行批次
+      状态：口径已确认 · B0 待启动
     </div>
   </div>
 </footer>
