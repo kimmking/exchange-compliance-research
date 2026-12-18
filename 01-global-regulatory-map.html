@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 · 全球监管地图与趋势 | 全球 Web3 交易所监管合规政策调研</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.srcnum{font-family:var(--mono);font-size:10px;color:#8FA3BC;background:#F0F4FA;border-radius:4px;padding:0 4px;margin-left:2px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Module 01 · 全球监管地图与趋势 · v0.1</div>
+    <h1>谁在管、依据什么管、管什么、管到多严</h1>
+    <p class="sub">12 个一级辖区的监管地图：机构类型学、监管侧重画像、辖区标准卡、制度时间线与 8 条趋势（逐条配反证）。为模块二的牌照判断与模块三的交易所对标提供规则底图。</p>
+    <div class="chips">
+      <span class="chip">数据截至 <b>2026-12-19</b></span>
+      <span class="chip">一级辖区 <b>12</b> · 重点二级 <b>5</b> · 二级覆盖 <b>20+</b></span>
+      <span class="chip">状态标签 <b>4</b> · 核验状态 <b>A/B/未核验</b></span>
+      <span class="chip chip--gold">本册来源 <b>[S1–S72]</b> 详见 appendix/sources.csv</span>
+    </div>
+    <div class="pagemeta">
+      <span class="chip">图例：</span>
+      <span class="tag t-ok">已生效</span><span class="tag t-warn">已通过·待生效</span><span class="tag t-draft">草案/咨询中</span><span class="tag t-ban">禁止/限制</span>
+      <span class="chip">核验：<span class="tag t-ok">A 已核</span><span class="tag t-warn">B 转述</span><span class="tag t-draft">未核验</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <div class="wrap">
+    <a class="toc-home" href="index.html">⌂ 总览</a>
+    <a href="#s1">01 结论摘要</a>
+    <a href="#s2">02 监管机构类型学</a>
+    <a href="#s3">03 监管侧重画像</a>
+    <a href="#s4">04 一级辖区标准卡</a>
+    <a href="#s5">05 重点二级辖区</a>
+    <a href="#s6">06 二级辖区紧凑卡</a>
+    <a href="#s7">07 辖区×维度总矩阵</a>
+    <a href="#s8">08 制度时间线</a>
+    <a href="#s9">09 趋势与反证</a>
+    <a href="#s10">10 来源与口径</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 1 结论摘要 ============ -->
+<section class="block" id="s1">
+  <h2><span class="no">01</span>结论摘要<small>先给判断，再给证据</small></h2>
+  <div class="cards three">
+    <div class="card"><span class="tag t-ok">已生效</span><h4>欧盟：全牌照时代开局</h4><p class="big">426 家 CASP<span class="small muted">（ESMA 2026-12-10 文件，430 行去重）</span></p><p>过渡期 2026-07-01 结束，无牌者须有序清退；Binance 等未持牌大所被要求退出欧盟客户。<span class="srcnum">[S1][S2][S5][S6][S71][S72]</span></p></div>
+    <div class="card"><span class="tag t-warn">已通过·待生效</span><h4>美国：稳定币规则先落地</h4><p class="big">GENIUS 生效 2027-01-18</p><p>OCC/FDIC 最终规则已定，Fed/Treasury 仍在提案；市场结构立法（CLARITY）待核。<span class="srcnum">[S10–S14]</span></p></div>
+    <div class="card"><span class="tag t-warn">已通过·待生效</span><h4>英国：全制度 2027-10-25</h4><p class="big">申请窗口 2026-09-30 → 2027-02-28</p><p>PS26/9–13 五册规则 2026-06-30 定稿；MLR 注册不自动转为 FSMA 授权。<span class="srcnum">[S15–S17]</span></p></div>
+    <div class="card"><span class="tag t-ok">已生效</span><h4>香港：13 家平台 + 2 家稳定币</h4><p class="big">VATP 13 家 · 发行人 2 家</p><p>SFC 名单 2026-10-16 版；HKMA 首批 Anchorpoint（渣打×HKT×Animoca）与汇丰，36 份申请后续「非常有限」。<span class="srcnum">[S18][S19][S20][S21]</span></p></div>
+    <div class="card"><span class="tag t-ok">已生效</span><h4>阿联酋迪拜：活动制发牌提速</h4><p class="big">63–64 张有效 VASP 牌照</p><p>经纪 47 / 交易所 17；Binance、Crypto.com、Bybit、Bitget、HashKey MENA 在册；年度牌照。<span class="srcnum">[S30–S32]</span></p></div>
+    <div class="card"><span class="tag t-draft">草案/咨询中</span><h4>日韩：重构中、两速并行</h4><p class="big">日本 2027-07 前 · 韩国 2028 前后</p><p>日本把加密规制并入金商法（1 年内施行）；韩国《数字资产基本法》卡在大股东 20% 上限与银行持股结构。<span class="srcnum">[S23–S29]</span></p></div>
+  </div>
+  <div class="callout gold">
+    <p><b>三条总判断（待证据持续验证）：</b>① 监管重心从「AML 注册」转向「全牌照审慎 + 行为监管」，欧盟 7 月清退和美国 2027 年门槛是最直接的两个压力测试；② 稳定币成为主要辖区立法竞赛的共同赛道，且全部采纳「持牌发行 + 全额储备 + 平价赎回 + 禁付息」共识结构；③ 交易所的增长逻辑正在从「离岸套利」转向「牌照资产化」——并购持牌主体与传统机构入股成为主导路径（详见模块三）。</p>
+  </div>
+</section>
+
+<!-- ============ 2 监管机构类型学 ============ -->
+<section class="block" id="s2">
+  <h2><span class="no">02</span>监管机构类型学<small>「监管机构一般是什么」的横向归纳 · v0.2 新增结构</small></h2>
+  <p class="lead">交易所面对的不是「一个监管机构」，而是 4–8 个不同职能机构的组合。先把机构按职能归类，再回看每个辖区怎么组合。</p>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:150px">机构类型</th><th style="width:26%">管什么</th><th>典型机构</th><th style="width:26%">交易所要对接的事项</th></tr></thead>
+    <tbody>
+      <tr><td class="k">证券 / 投资者保护型</td><td>产品定性（是否证券）、交易平台与经纪资管牌照、披露、市场行为</td><td>SEC（美）、SFC（港）、MAS（新）、FCA（英）、CSA（加）</td><td>平台发牌、代币上市审查、适当性、营销限制、代币化证券分销</td></tr>
+      <tr><td class="k">衍生品监管型</td><td>期货/期权/永续、交易场所与清算、保证金与仓位</td><td>CFTC（美）、欧盟各国 MiFID 主管机构、日本 FSA（金商法）、英国 FCA</td><td>永续与杠杆产品可否做、零售准入、场所与清算安排</td></tr>
+      <tr><td class="k">央行 / 支付与货币稳定型</td><td>稳定币发行、支付服务、储备资产、系统性风险</td><td>Fed/OCC（美）、HKMA（港）、CBUAE（阿）、BoC（加）、BoE（英，系统性稳定币）</td><td>稳定币牌照、法币出入金、储备托管与赎回</td></tr>
+      <tr><td class="k">金融情报 / AML 型</td><td>VASP 注册、可疑交易报告、Travel Rule、现场检查</td><td>FinCEN（美）、AUSTRAC（澳）、KoFIU（韩）、FINTRAC（加）、JFIU（港）</td><td>注册、AML 方案、可疑交易报告、记录保存</td></tr>
+      <tr><td class="k">制裁与执法型</td><td>制裁名单、资产冻结、刑事与民事执法</td><td>OFAC 与 DOJ（美）、OFSI（英）、欧盟成员国执行机构</td><td>名单筛查、冻结上报、地域封禁</td></tr>
+      <tr><td class="k">综合 / 一体化监管型</td><td>一家机构覆盖银行、证券、支付、AML</td><td>FINMA（瑞士）、MAS（新加坡）</td><td>单一对口、统一申请材料、跨职能现场检查</td></tr>
+      <tr><td class="k">专属新设型</td><td>专为虚拟资产设立、配独立规则手册</td><td>VARA（迪拜）；ADGM FSRA / DIFC DFSA（自由区）<span class="srcnum">[S30][S31]</span></td><td>按规则手册分品类发牌、年度牌照续期</td></tr>
+      <tr><td class="k">税务型</td><td>税务报告、跨境信息交换（CARF / DAC8 / 1099-DA）</td><td>IRS、HMRC 及各辖区税务机关</td><td>客户税务身份采集、年度报送</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">组合规律：证券型机构几乎在所有辖区主导「交易平台」牌照；央行/支付型在稳定币出现后权力上升；专属新设型目前只有迪拜跑通规模化；一体化型（FINMA、MAS）申请摩擦最小但门槛内化最重。</p>
+</section>
+
+<!-- ============ 3 监管侧重画像 ============ -->
+<section class="block" id="s3">
+  <h2><span class="no">03</span>监管侧重画像<small>四方向 1–5 分热力图 · 评分依据见表注</small></h2>
+  <p class="lead">回答「每个辖区管得最重的是什么」。1=几乎没有要求，5=极重且执法活跃。<b>定性评分，依据已核事实，非精算。</b></p>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th>辖区</th><th class="c">投资者保护<br>与行为监管</th><th class="c">金融稳定<br>与货币主权</th><th class="c">反洗钱<br>与制裁</th><th class="c">创新与<br>牌照竞争</th><th>评分依据（已核事实）</th></tr></thead>
+    <tbody>
+      <tr><td class="k">欧盟</td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h5">5</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td>EMT/ART 储备与禁付息最严；426 家快速发牌+清退机制（ESMA 两份声明）<span class="srcnum">[S1][S5][S6]</span></td></tr>
+      <tr><td class="k">美国</td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h3">3</span></td><td>SEC/CFTC/FinCEN/OFAC/OCC 多头；GENIUS 规则密集出台；联邦-州双轨摩擦仍在<span class="srcnum">[S10–S13]</span></td></tr>
+      <tr><td class="k">英国</td><td class="c"><span class="heat h5">5</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h3">3</span></td><td class="c"><span class="heat h3">3</span></td><td>行为与审慎规则五册定稿；零售限制延续（营销、杠杆）；2027-10 才生效，窗口期宽松<span class="srcnum">[S15–S17]</span></td></tr>
+      <tr><td class="k">瑞士</td><td class="c"><span class="heat h3">3</span></td><td class="c"><span class="heat h3">3</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td>技术中性+活动触发制；DLT 设施可零售可托管合一；FinIA 修正瞄准稳定币/加密机构<span class="srcnum">[S40][S41]</span></td></tr>
+      <tr><td class="k">香港</td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h5">5</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td>稳定币牌照极审慎（36 选 2）；平台业务边界渐进放宽（PI 资产、质押、共享订单簿）<span class="srcnum">[S18][S20][S21]</span></td></tr>
+      <tr><td class="k">新加坡</td><td class="c"><span class="heat h5">5</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h3">3</span></td><td>零售保护最激进（禁激励、禁杠杆、禁信用卡）；稳定币立法在途<span class="srcnum">[S22]</span></td></tr>
+      <tr><td class="k">日本</td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h3">3</span></td><td class="c"><span class="heat h4">4</span></td><td>登记制成熟+国内保有命令；罚则升至 10 年；稳定币三类主体明确<span class="srcnum">[S23][S24][S25][S26]</span></td></tr>
+      <tr><td class="k">韩国</td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h5">5</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h2">2</span></td><td>货币主权焦虑主导立法辩论；大股东 20% 上限；市场收缩（成交 -61.7%）<span class="srcnum">[S27][S28][S29][S70]</span></td></tr>
+      <tr><td class="k">阿联酋</td><td class="c"><span class="heat h3">3</span></td><td class="c"><span class="heat h3">3</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h5">5</span></td><td>迪拜 2026 年发 23 张牌照；规则手册完备；联邦迪拉姆代币保守、自由区开放<span class="srcnum">[S30][S31][S32]</span></td></tr>
+      <tr><td class="k">澳大利亚</td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h3">3</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h3">3</span></td><td>DAF Act 牌照制 2027-04 生效；AUSTRAC 扩围先行；标准制定中<span class="srcnum">[S33][S34][S35]</span></td></tr>
+      <tr><td class="k">加拿大</td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h3">3</span></td><td class="c"><span class="heat h2">2</span></td><td>承诺条款+CIRO 靠拢传统交易商；稳定币联邦法未生效；市场规模收缩后牌照竞争弱<span class="srcnum">[S36][S37][S38]</span></td></tr>
+      <tr><td class="k">离岸枢纽</td><td class="c"><span class="heat h2">2</span></td><td class="c"><span class="heat h2">2</span></td><td class="c"><span class="heat h4">4</span></td><td class="c"><span class="heat h4">4</span></td><td>AML/Travel Rule 申报密集化（开曼季度申报）；巴哈马 35 家注册；BVI 17 家<span class="srcnum">[S42][S43][S44][S45]</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">评分依据均为本册 §4 已核事实的定性转译；「创新与牌照竞争」5 分=发牌速度快且主动招揽，2 分=几乎没有主动制度供给。</p>
+</section>
+
+<!-- ============ 4 一级辖区标准卡 ============ -->
+<section class="block" id="s4">
+  <h2><span class="no">04</span>一级辖区标准卡<small>12 张 · 每张 11 维，状态标签 + 核验状态 + 来源编号</small></h2>
+
+  <div class="jcards">
+
+    <div class="jcard"><h4>欧盟（EU/EEA）<span class="tag t-ok">已生效</span><span class="tag t-warn">B 转述</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>ESMA/EBA/EIOPA 协调 + 成员国主管机构（BaFin、ACPR、FMA、CBI、CSSF、LSC、AFM 等）；AMLA（反洗钱局）逐步上线</td></tr>
+      <tr><td>法律与牌照</td><td>MiCA (EU) 2023/1114：CASP 授权（Art.63）或已受监管机构通报（Art.60）；资金转移条例 (EU) 2023/1113；DORA。单一牌照全欧护照</td></tr>
+      <tr><td>登记册现状</td><td><b>426 家独立授权 CASP</b>（CASPS.csv 2026-12-10，430 行去重）；德国 138 家居首；Art.63 全授权 190 家、Art.60 通报 182 家；托管 227 家；EMT 记录 67 条、ART 0；不合规警示 221 条<span class="srcnum">[S1][S2][S3][S4]</span></td></tr>
+      <tr><td>过渡期收尾</td><td>2026-07-01 全欧到期；ESMA 要求无牌 CASP 立即停止获客与营销、仅保留有序退出服务；托管仅限清退必需期；意大利 8+1 家、西班牙/卢森堡同步声明<span class="srcnum">[S5][S6][S7][S8][S9]</span></td></tr>
+      <tr><td>持续义务</td><td>客户资产隔离、储备与赎回（EMT/ART）、AML/CFT+AMLR、Travel Rule（无门槛）、DAC8 税务报送、DORA 运营韧性</td></tr>
+      <tr><td>零售边界</td><td>加密衍生品不在 MiCA 范围（走 MiFID II，零售限制待核原文）；ART/EMT 禁付息；稳定币大额持有人须资格</td></tr>
+      <tr><td>执法</td><td>无牌即违法；执法工具含停业令、公开点名、资产冻结；Binance 被清退为标志性案例<span class="srcnum">[S71][S72]</span></td></tr>
+      <tr><td>周期成本</td><td>2026 年获批 273 家（6 月高峰 76 家/月）；估算 3–9 个月（市场观察，标估算）</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>美国（联邦+州）<span class="tag t-warn">已通过·待生效</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>SEC（证券）、CFTC（衍生品）、FinCEN（MSB/AML）、OFAC、OCC（全国牌照/GENIUS）、Fed、FDIC、NCUA；州级 NYDFS 等 + 州汇牌</td></tr>
+      <tr><td>法律与牌照</td><td>证券法/商品交易法/银行保密法；<b>GENIUS Act（2025-07-18 签署，2027-01-18 生效）</b>：联邦合格支付稳定币发行人（OCC 12 CFR 15 / FDIC 子公司通道）或州级发行人</td></tr>
+      <tr><td>规则进度</td><td>OCC 最终规则（91 FR 67000，生效 2027-01-18）、FDIC 最终规则（2026-12-10 批准、同日生效）；Fed 两项提案、Treasury §3 NPRM、NCUA 提案仍在流程中；SCRC 州认证临时程序 2026-09-30 生效<span class="srcnum">[S10][S11][S12][S13][S14]</span></td></tr>
+      <tr><td>境外稳定币</td><td>§3(b)(2)：生效日起，外国发行人须有技术能力遵守合法命令+对等安排方可由 DASP 提供；§3(b)(1)：2028-07-18 起全面禁止向美国人提供非持牌发行人稳定币</td></tr>
+      <tr><td>市场结构</td><td>CLARITY Act 国会进展待核（未核验）；CFTC 2026-05 指引首次允许美国 FCM 直连全球衍生品流动性（Coinbase Global Exchange 依此设立）<span class="srcnum">[S61]</span></td></tr>
+      <tr><td>零售边界</td><td>各州不齐；零售永续仍受限（BNB 类事件合约边界待核）；稳定币零售分销将被 2027-01 门槛重塑</td></tr>
+      <tr><td>周期成本</td><td>州级汇牌约 12–24 个月（估算）；OCC 呼吁尽快递交申请以便 2027-01-18 前裁决</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>英国<span class="tag t-warn">已通过·待生效</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>HMT（立法）、FCA（授权+行为）、PRA 与 BoE（审慎与系统性稳定币联合监管）</td></tr>
+      <tr><td>法律与牌照</td><td>FSMA 2000 (Cryptoassets) Regulations 2026（2026-02-04 议会通过）把加密活动纳入 FCA 授权；PS26/9–13 五册规则（2026-06-30 定稿）：A&D+MARC / 稳定币发行 / 受监管活动 / 审慎 / 手册适用<span class="srcnum">[S15][S16][S17]</span></td></tr>
+      <tr><td>时间表</td><td>申请窗口 <b>2026-09-30 → 2027-02-28</b>；新制度 <b>2027-10-25</b> 生效；此后无授权不得展业</td></tr>
+      <tr><td>稳定币</td><td>PS26/10：CRYPTO 2 + CASS 16（法定信托、5% 超额上限、赎回时限）；与 BoE 联合监管 HMT 认定的系统性稳定币；禁付息（与美欧同构）</td></tr>
+      <tr><td>持续义务</td><td>托管人 CASS 17；市场滥用 MARC；Travel Rule：全部转账基础数据、扩展集 £800 起（SI 2026/621，2026-06-30 起英镑化）<span class="srcnum">[S57][S58]</span></td></tr>
+      <tr><td>过渡安排</td><td>MLR 注册<b>不自动转换</b>为 FSMA 授权；未获授权者在 2027-10-25 后必须退出</td></tr>
+      <tr><td>零售边界</td><td>营销限制延续；零售衍生品维持高门槛</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>瑞士 / 列支敦士登对照<span class="tag t-ok">已生效</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>FINMA（综合监管）；列支敦士登 FMA</td></tr>
+      <tr><td>法律与牌照</td><td>无单一加密牌照：活动触发制——AML 法金融中介（SRO 会员为底线）→ FinTech 牌照（存款 ≤CHF 1 亿、不投资不计息、最低资本 3% 且 ≥CHF 30 万）→ 银行/证券商 → FMIA §73a DLT 交易设施（可多边交易 DLT 证券、可接纳零售、可交易+结算+托管合一）<span class="srcnum">[S40][S41]</span></td></tr>
+      <tr><td>在途</td><td>联邦委员会 FinIA 修正咨询（2025-10 至 2026-02）：新设 Payment Institutions（取代 FinTech 牌照）与 Crypto Institutions 两类；直接瞄准稳定币与加密托管交易<span class="tag t-draft">草案/咨询中</span></td></tr>
+      <tr><td>Travel Rule</td><td>无门槛；机构间转账随附发起人/受益人信息（FINMA Guidance 02/2019）；2026 年新增托管指引 Guidance 01/2026<span class="srcnum">[S57]</span></td></tr>
+      <tr><td>欧盟 CASP 对照</td><td>列支敦士登 FMA 已为 12 家 CASP 发牌（Bitcoin Suisse、Sygnum、Smart Valor 等借护照入欧）<span class="srcnum">[S2]</span></td></tr>
+      <tr><td>定位</td><td>「Same risks, same rules」技术中性；成本最高（银行化）但确定性最高</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>中国香港<span class="tag t-ok">已生效</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>SFC（VATP 发牌+证券型产品）、HKMA（稳定币+银行）、JFIU（金融情报）、税务局</td></tr>
+      <tr><td>平台名单</td><td><b>持牌 VATP 13 家</b>（OSL 2020-12-15 → NewBX/Bixin 2026-05-18）；申请人 5 家（bitV、Crypto.com 视为获牌未正式、WhaleFin 视为获牌已停运、Nebulas、Bybit 2025-06-06 申请）<span class="srcnum">[S18][S19]</span></td></tr>
+      <tr><td>牌照结构</td><td>1 号（证券交易）+7 号（自动化交易）；须本地实体、持牌负责人员、100% 客户资产隔离、冷钱包 ≥98%（SFC 指引）</td></tr>
+      <tr><td>稳定币</td><td>《稳定币条例》（Cap. 656，2025-08 生效）；首批 2 家：<b>Anchorpoint</b>（渣打香港×HKT×Animoca）与<b>汇丰</b>，2026-04-10 生效；首批申请 36 份；后续数量「非常有限」；初期发港元稳定币<span class="srcnum">[S20][S21]</span></td></tr>
+      <tr><td>产品边界</td><td>可向专业投资者销售无 12 个月往绩资产；可分销代币化证券与持牌稳定币；2 家可提供质押；允许与海外关联方共享订单簿（2025-11 指引）；交易与托管服务提供者发牌条例草案拟 2026 年提交立法会</td></tr>
+      <tr><td>Travel Rule</td><td>HKD 8,000 门槛（SFC，2023-06-01）<span class="srcnum">[S57]</span></td></tr>
+      <tr><td>周期</td><td>估算 6–18 个月；质押/代币化/共享订单簿为 2025–26 开放方向</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>新加坡<span class="tag t-ok">已生效</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>MAS（综合：支付+资本市场+审慎）</td></tr>
+      <tr><td>法律与牌照</td><td>Payment Services Act：DPT 服务（MPI/SPI 牌照）；CMS 牌照（资本市场服务）；FSM Act 2022（科技风险）</td></tr>
+      <tr><td>稳定币</td><td>MAS-SCS 框架为非强制标签制；<b>2026-09-01 咨询 P015-2026</b>（至 10-16 截止）拟修 PS Act：新增 stablecoin issuance 牌照类别、禁付息、Part 2A 指定系统性稳定币（境内外发行一体适用）、非监管稳定币零售保护（披露储备+风险警示+限制营销用语）<span class="tag t-draft">草案/咨询中</span><span class="srcnum">[S22]</span></td></tr>
+      <tr><td>零售保护</td><td>全辖区最激进：不得提供交易激励、不得杠杆融资、不得接受本地信用卡、风险意识评估前置（2024-01 起）</td></tr>
+      <tr><td>Travel Rule</td><td>S$1,500：以下传名字+账号，以上须完整核实数据（PSN02 §13）<span class="srcnum">[S57]</span></td></tr>
+      <tr><td>周期</td><td>估算 6–12 个月；MAS 口头审慎但实际发牌持续</td></tr>
+    </table></div>
+    <div class="jcard"><h4>日本<span class="tag t-ok">已生效</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>FSA（综合）+ 地方财务局；FSA 新设「暗号资产·ステーブルコイン課」；认定资金决済事业者协会（自律）</td></tr>
+      <tr><td>法律与牌照</td><td>资金决算法：暗号资产交换业登记制（内阁总理大臣登记）；金商法（衍生品/高杠杆产品）；犯罪收益转移防止法（AML）</td></tr>
+      <tr><td>2025 改正（2026-06-01 施行）</td><td>国内保有命令制度（用户资产须可国内处置）；电子决済手段·暗号资产服务<b>仲介业</b>（所属制、不预存用户财产、轻量登记）<span class="srcnum">[S23][S26]</span></td></tr>
+      <tr><td>2026 改正（2026-07-23 公布，1 年内施行）</td><td>暗号资产规制<b>移管金商法</b>：交换业更名「暗号资产取引业」并入金融商品取引业；适用第一种相当规制（责任准备金、外务员）；无登记罚则升至 <b>10 年拘禁刑/¥1,000 万</b>；内幕交易规制；借贷与投运/助言纳入；重要系统提供者事前届出<span class="tag t-warn">已通过·待生效</span><span class="srcnum">[S24][S25]</span></td></tr>
+      <tr><td>稳定币</td><td>三类发行主体（银行/资金移动业者/信托业）；具体发行个案待核（未核验）</td></tr>
+      <tr><td>Travel Rule</td><td>无门槛（限日本及 FSA 列名 63 辖区）；2023-06-01 起<span class="srcnum">[S57][S58]</span></td></tr>
+      <tr><td>过渡措施</td><td>施行后 2 周内届出、6 个月业务继续、申请登录可延至 2 年；交易所须换发金融商品取引业登记</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>韩国<span class="tag t-ok">第一阶段已生效</span><span class="tag t-warn">B 转述</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>FSC/FSS（第二阶段立法+交易许可证照）、KoFIU（AML 金融情报）、韩国银行（央行，RP 流动性讨论）</td></tr>
+      <tr><td>第一阶段</td><td>《虚拟资产使用者保护法》2024-07 生效：登记制（ISMS 认证+实名银行+定期审计）、不公平交易禁止、适当性</td></tr>
+      <tr><td>第二阶段（数字资产基本法）</td><td>政府案 2026-11-25 公开、11-26 递交国会、12-03 听证；内容：允许韩元稳定币（银行 Consortium 持股 50%+1 股模型）、允许 ICO、<b>交易所大股东 20% 上限</b>（金委会批准至 34%、豁免 3–6 年）、施行豁免 1 年。因政局审议停滞，执政党目标在美 GENIUS 生效（2027-01-18）前通过<span class="tag t-draft">草案/咨询中</span><span class="srcnum">[S27][S28][S29]</span></td></tr>
+      <tr><td>STO</td><td>代币证券制度 2027-02-04 施行（媒体口径）<span class="srcnum">[S27]</span></td></tr>
+      <tr><td>市场现状</td><td>2026 年五大韩元所成交 ~$623B（同比 -61.7%）；Upbit 份额 ~64%；FIU：日均 ₩3.1T（H1 -44%）、营业利润 -78%<span class="srcnum">[S70]</span></td></tr>
+      <tr><td>Travel Rule</td><td>KRW 1,000,000；<b>2027-02-19 起取消阈值</b><span class="srcnum">[S57]</span></td></tr>
+      <tr><td>风险</td><td>立法不确定性 + 市场规模收缩双重压力；份额博弈（Coinone/DigitalX 借资本扩张）</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>阿联酋（联邦+迪拜 VARA+ADGM+DIFC）<span class="tag t-ok">已生效</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>CBUAE（联邦支付代币）；VARA（迪拜，除 DIFC）；ADGM FSRA、DIFC DFSA（自由区）</td></tr>
+      <tr><td>VARA 制度</td><td>迪拜 Law No.4/2022 设 VARA；Regulations 2023；4 部强制手册（公司/合规与风险/技术与信息/市场行为）+8 部活动手册；<b>牌照按活动离散申请、年度制</b>；自营交易需 NOC（30 日滚动量超 AED 10 亿须注册）；FRVA 发行规则<span class="srcnum">[S30][S31]</span></td></tr>
+      <tr><td>登记册现状</td><td><b>63–64 张有效 VASP 牌照</b>：经纪自营商 47、交易所 17、管理与投资 14、托管 6、借贷 5、顾问 3；2026 年新发 23 张；39 家可服务零售；Binance、Crypto.com、Bybit（2026-10）、Bitget（2026-12）、HashKey MENA（含衍生品服务）、渣打（经纪）、Laser Digital、Komainu 在册<span class="srcnum">[S30][S31][S32]</span></td></tr>
+      <tr><td>联邦层面</td><td>支付代币服务条例：迪拉姆代币已有个案获批（名单待核）；AED 3,500/日 Travel Rule 门槛（2025-12-14）<span class="srcnum">[S57]</span></td></tr>
+      <tr><td>自由区</td><td>ADGM/DFSA 持牌清单待核（未核验）；OKX、Deribit、Bitpanda 经媒体报道在册（待核）</td></tr>
+      <tr><td>周期</td><td>估算 2–6 个月；2023–26 累计发牌节奏：11→12→17→23</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>澳大利亚<span class="tag t-warn">已通过·待生效</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>ASIC（授权+市场）、AUSTRAC（AML）、Treasury（立法）</td></tr>
+      <tr><td>现行</td><td>AML/CTF Act：VA 兑换 2018 年起注册；2026 年指定服务扩围（VA↔VA、保管、转账、发售相关金融服务），新服务义务分阶段（2026-07-01）<span class="srcnum">[S35]</span></td></tr>
+      <tr><td>DAF Act</td><td><b>Corporations Amendment (Digital Assets Framework) Act 2026</b>（No.38，Royal Assent 2026-04-08）：新金融产品 DAP（数字资产平台）与 TCP（代币化托管平台），须 AFS 牌照授权；<b>2027-04-08 生效</b>（法案 commencement 表）；存量平台须 2027-10-07 前申请，期间可继续运营<span class="tag t-warn">已通过·待生效</span><span class="srcnum">[S33][S34]</span></td></tr>
+      <tr><td>标准制定</td><td>ASIC CP392（2026-10-15）：资产持有标准、交易与结算标准、牌照指引；ASIC 路线图新闻写 2027-04-09（以法案文本 04-08 为准）</td></tr>
+      <tr><td>Travel Rule</td><td>无门槛；items 29–31（AUSTRAC）<span class="srcnum">[S35][S57]</span></td></tr>
+      <tr><td>零售边界</td><td>现货宽松；杠杆/衍生品受 ASIC 干预基准（杠杆上限等）约束</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>加拿大<span class="tag t-ok">已生效（注册制）</span><span class="tag t-ok">A 已核</span></h4><table class="compact">
+      <tr><td>机构分工</td><td>CSA（各省委员会）、CIRO（自律+SRO 会员）、FinTRAC（AML）、BoC（稳定币）、OSFI（审慎）</td></tr>
+      <tr><td>平台制度</td><td>crypto contract 定性为证券/衍生品 → CTP 须注册（Restricted Dealer 或 Investment Dealer+CIRO 会员，可叠加 Marketplace）；PRU 临时机制 2024-08-06 起停用，新平台直申 CIRO。安大略注册 14 家（Coinbase、Kraken、Crypto.com、Wealthsimple、Ndax、Shakepay、Questrade 等）<span class="srcnum">[S36]</span></td></tr>
+      <tr><td>稳定币</td><td>VRCAs 一般构成证券/衍生品；平台仅可提供 Specified Stablecoin（发行人向 CSA 提交承诺：<b>USDC 与 QCAD</b>）；OSC zerohash 豁免（2026-07-30）开即期交割通道；联邦《Stablecoin Act》2026-03-26 御准<b>未生效</b>：BoC 注册、≥1:1 高流动性储备、平价赎回、国安审查；配套条例草案 2026-10-24 公报，目标 2027 年秋生效<span class="tag t-warn">已通过·待生效</span><span class="srcnum">[S37][S38][S39]</span></td></tr>
+      <tr><td>Travel Rule</td><td>CAD 1,000（FinTRAC，2021-06-01）<span class="srcnum">[S57]</span></td></tr>
+      <tr><td>风险</td><td>联邦-省级双轨待磨合；市场收缩后新申请意愿低</td></tr>
+    </table></div>
+
+    <div class="jcard"><h4>离岸枢纽（开曼/BVI/巴哈马/百慕大）<span class="tag t-ok">已生效</span><span class="tag t-ok">A 登记册</span></h4><table class="compact">
+      <tr><td>开曼</td><td>CIMA：VASP Act Phase 2 首批 2 张交易/托管平台牌照已发；登记+牌照混合 <b>19 条记录</b>（Blockchain.com、Foris DAX/Crypto.com、Ripple Labs Cayman、B2C2 等）；年度 AML 报表+<b>季度 Travel Rule 申报</b>；市场行为 RSOG（平台须市场滥用监控、托管人 72 小时事故报告）<span class="srcnum">[S42][S43]</span></td></tr>
+      <tr><td>巴哈马</td><td>SCB（DARE Act）：登记册 <b>35 家</b>+FTX Digital Markets（注册暂停·清算中）；9 家含交易所（OKX Bahamas 全业务含衍生品与质押、Bitfinex Biz、Gate Global、Uphold）；四类 DAE+DAB/DAB/RF/FCSP；无一家登记稳定币发行<span class="srcnum">[S44]</span></td></tr>
+      <tr><td>BVI</td><td>VASP Act 2022（2023-02-01 生效）：<b>17 家</b>注册 VASP（Bitstamp Global/Bitstamp by Robinhood、Coinhako、AvaTrade、DWF Labs 等）；发行不属受监管活动<span class="srcnum">[S45]</span></td></tr>
+      <tr><td>定位</td><td>头部交易所集团注册地集中地；FATF 评估趋严后申报密集化；离岸主体的合规标签价值在下降（见模块三）</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ 5 重点二级 ============ -->
+<section class="block" id="s5">
+  <h2><span class="no">05</span>重点二级辖区（半页卡）<small>5 个 · v0.2 新增层级 · 本轮未逐一核验，全部带未核验标记</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:100px">辖区</th><th style="width:30%">为什么单列</th><th>半页卡要点（待核）</th><th style="width:70px">核验</th></tr></thead>
+    <tbody>
+      <tr><td class="k">中国台湾</td><td>中文市场、细则更新活跃</td><td>VASP 登记制与洗钱防制细则；Travel Rule 本地门槛（据报道 2026-10-20 修正）；稳定币与衍生品立场；对境外平台的管辖主张</td><td><span class="tag t-draft">未核验</span></td></tr>
+      <tr><td class="k">印度</td><td>用户规模大、税负突出</td><td>VASP 制度化立法进程；30%/1% TDS 的影响；离岸平台封锁（FIU 通知与 App 下架）执行情况</td><td><span class="tag t-draft">未核验</span></td></tr>
+      <tr><td class="k">巴西</td><td>拉美最大市场</td><td>VASP 框架（Law 14.478/2022）生效后的牌照发放；央行对稳定币支付的立场；Mercado Bitcoin 等本土平台现状</td><td><span class="tag t-draft">未核验</span></td></tr>
+      <tr><td class="k">土耳其</td><td>高通胀下的稳定币需求</td><td>资本市场监管机构（CMB）2024 年起发牌的多起本地平台；支付机构参与；零售杠杆限制</td><td><span class="tag t-draft">未核验</span></td></tr>
+      <tr><td class="k">沙特</td><td>中东最大市场</td><td>CMA 虚拟资产框架落地进度；与阿联酋路线差异；境外平台准入口径</td><td><span class="tag t-draft">未核验</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 6 二级紧凑卡 ============ -->
+<section class="block" id="s6">
+  <h2><span class="no">06</span>二级辖区紧凑卡<small>20+ · 一行一辖区 · 只记牌照类型、主管机构、核心门槛与状态</small></h2>
+  <div class="jcompact">
+    <div class="jmini"><b>印度尼西亚 <span class="tag t-ok">已生效</span></b><span>Bappebti→OJK 移交完成（2025-01）；交易所+清算所集中制；现货合规、衍生品收紧</span></div>
+    <div class="jmini"><b>泰国 <span class="tag t-ok">已生效</span></b><span>SEC 发牌（7 类经营者）；本土平台为主；2025 年起 GToken 等上市潮</span></div>
+    <div class="jmini"><b>马来西亚 <span class="tag t-ok">已生效</span></b><span>SC 注册（DAX 承认制）；仅 3–4 家合规平台；封禁无牌者</span></div>
+    <div class="jmini"><b>菲律宾 <span class="tag t-ok">已生效</span></b><span>BSP VASP 牌照（2024 起收紧新牌）；SEC 并行监管证券型</span></div>
+    <div class="jmini"><b>越南 <span class="tag t-draft">草案</span></b><span>2025 年通过数字资产产业决议，试点交易所框架在途；无牌交易面刑事风险</span></div>
+    <div class="jmini"><b>以色列 <span class="tag t-ok">已生效</span></b><span>ISA 证券型监管+银行法稳定币讨论；本土平台迭代</span></div>
+    <div class="jmini"><b>巴林 <span class="tag t-ok">已生效</span></b><span>CBB Rulebook V4+；纯加密资产类牌照（CoinMENA 等）</span></div>
+    <div class="jmini"><b>卡塔尔 <span class="tag t-draft">在途</span></b><span>QFC 数字资产框架渐进；本土交易平台获批个案</span></div>
+    <div class="jmini"><b>墨西哥 <span class="tag t-ok">已生效</span></b><span>Fintech Law 下的 ITFES 登记；Bitso 为本土头部；央行限制金融机构参与</span></div>
+    <div class="jmini"><b>阿根廷 <span class="tag t-ok">已生效</span></b><span>CNV 注册制（2023 决议）；高通胀驱动高渗透；税收申报义务</span></div>
+    <div class="jmini"><b>智利 <span class="tag t-draft">草案</span></b><span>CMF Fintech 法 crypto 服务牌（2023 立法，实施推进中）</span></div>
+    <div class="jmini"><b>南非 <span class="tag t-ok">已生效</span></b><span>FSCA CASP 牌照（2023 起）+Bank Act 豁免；Prudential Authority 监管</span></div>
+    <div class="jmini"><b>尼日利亚 <span class="tag t-ok">已生效</span></b><span>SEC 2024 规则：VA 持牌交易所在受控环境运营；银行接口恢复中</span></div>
+    <div class="jmini"><b>直布罗陀 <span class="tag t-ok">已生效</span></b><span>DLT Framework（2018 起）：10 类活动授权；Ripple/Bitpanda 等欧洲前哨</span></div>
+    <div class="jmini"><b>马耳他 <span class="tag t-ok">已生效</span></b><span>VDAS Framework（VFAA/VFASA/VTASA）；欧盟成员国身份+MiCA 双轨并轨</span></div>
+    <div class="jmini"><b>泽西 <span class="tag t-ok">已生效</span></b><span>JFSC 注册制；机构与家族办公室导向</span></div>
+    <div class="jmini"><b>毛里求斯 <span class="tag t-ok">已生效</span></b><span>FSC VASP 牌照（VAS Act 2021）；托管与交易类低成本选址</span></div>
+    <div class="jmini"><b>哈萨克斯坦 <span class="tag t-ok">已生效</span></b><span>AFSA（AIFC）牌照+本土登记制；矿电与交易所并重</span></div>
+    <div class="jmini"><b>新西兰 <span class="tag t-ok">已生效</span></b><span>FMA DASP 登记（AML 制）；金融服务注册局并行</span></div>
+    <div class="jmini"><b>塞舌尔/瓦努阿图等 <span class="tag t-ok">已生效</span></b><span>FSA/VFSC 离岸注册为主；FATF 关注名单影响通道</span></div>
+  </div>
+  <p class="small muted">紧凑卡全部为二级覆盖层，本轮未逐一核验，来源见各辖区官方站点；仅作覆盖地图，不用于准入决策。</p>
+</section>
+
+<!-- ============ 7 总矩阵 ============ -->
+<section class="block" id="s7">
+  <h2><span class="no">07</span>辖区 × 维度总矩阵<small>横向速查 · xlsx 完整版见 appendix/licenses-matrix.xlsx</small></h2>
+  <div class="tbl-wrap"><table class="matrix compact">
+    <thead><tr><th>辖区</th><th>平台牌照制</th><th>稳定币发行制</th><th>衍生品/永续</th><th>零售准入</th><th>Travel Rule 门槛</th><th>2026 状态快照</th></tr></thead>
+    <tbody>
+      <tr><td>欧盟</td><td>CASP（护照）</td><td>EMT/ART 持牌</td><td>MiFID II（待核）</td><td>宽（限营销）</td><td>无</td><td><span class="tag t-ok">已生效</span> 426 家</td></tr>
+      <tr><td>美国</td><td>州级+联邦并行</td><td>GENIUS 许可制</td><td>CFTC 制度化中</td><td>宽但州际不齐</td><td>$3,000</td><td><span class="tag t-warn">2027-01-18</span></td></tr>
+      <tr><td>英国</td><td>FCA 全制度</td><td>PS26/10 持牌</td><td>纳入新制度</td><td>严（营销）</td><td>£800（扩展集）</td><td><span class="tag t-warn">2027-10-25</span></td></tr>
+      <tr><td>瑞士</td><td>活动触发制</td><td>FinIA 修正在途</td><td>DLT 设施可做</td><td>宽</td><td>无</td><td><span class="tag t-ok">已生效</span></td></tr>
+      <tr><td>香港</td><td>VATP 发牌</td><td>条例发牌（2 家）</td><td>PI 可做、零售受限</td><td>中（PI 放宽）</td><td>HKD 8,000</td><td><span class="tag t-ok">已生效</span> 13 家</td></tr>
+      <tr><td>新加坡</td><td>DPT 服务牌照</td><td>SCS 立法在途</td><td>受限</td><td>严（保护最激进）</td><td>S$1,500</td><td><span class="tag t-ok">已生效</span></td></tr>
+      <tr><td>日本</td><td>登记制→金商法</td><td>三类主体</td><td>金商法下调整</td><td>中</td><td>无（列名辖区）</td><td><span class="tag t-warn">1 年内施行</span></td></tr>
+      <tr><td>韩国</td><td>登记制+基本法在途</td><td>银行联盟制（在途）</td><td>受限</td><td>中</td><td>₩100 万→取消</td><td><span class="tag t-draft">立法中</span></td></tr>
+      <tr><td>阿联酋</td><td>VARA/ADGM/DFSA 活动制</td><td>联邦条例+FRVA</td><td>可做（有牌照）</td><td>中（39 家可零售）</td><td>AED 3,500/日</td><td><span class="tag t-ok">已生效</span> 63 张</td></tr>
+      <tr><td>澳大利亚</td><td>AFS（DAP/TCP）</td><td>在途</td><td>ASIC 制度内</td><td>中</td><td>无</td><td><span class="tag t-warn">2027-04-08</span></td></tr>
+      <tr><td>加拿大</td><td>CTP 注册</td><td>Stablecoin Act 未生效</td><td>受限</td><td>中</td><td>CAD 1,000</td><td><span class="tag t-ok">已生效</span></td></tr>
+      <tr><td>离岸枢纽</td><td>注册/牌照混合</td><td>基本无</td><td>宽</td><td>宽</td><td>多为无/低</td><td><span class="tag t-ok">已生效</span></td></tr>
+      <tr><td>中国内地</td><td><span class="tag t-ban">禁止</span></td><td><span class="tag t-ban">境外发人民币稳定币须同意</span></td><td><span class="tag t-ban">禁止</span></td><td><span class="tag t-ban">禁止</span></td><td>—</td><td><span class="tag t-ban">境内严禁·境外严管</span>（42号文）<span class="srcnum">[S46]</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 8 时间线 ============ -->
+<section class="block" id="s8">
+  <h2><span class="no">08</span>制度时间线<small>2019–2030 · SVG · 可打印</small></h2>
+  <div class="svgbox">
+  <svg viewBox="0 0 1080 300" width="1080" height="300" role="img" aria-label="制度时间线">
+    <rect width="1080" height="300" fill="#FFFFFF"/>
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+      <line x1="40" y1="150" x2="1040" y2="150" stroke="#DDE4EE" stroke-width="3"/>
+      <g font-size="11" fill="#5C6B80" text-anchor="middle">
+        <g><circle cx="70" cy="150" r="7" fill="#1E5AA8"/><text x="70" y="128" font-weight="700" fill="#12325B">2019</text><text x="70" y="172">FATF 将 VASP 纳入</text><text x="70" y="187">标准（R.15）</text><text x="70" y="112" font-size="10">起点</text></g>
+        <g><circle cx="180" cy="150" r="7" fill="#1E5AA8"/><text x="180" y="128" font-weight="700" fill="#12325B">2020–22</text><text x="180" y="172">Travel Rule 各辖区落地；</text><text x="180" y="187">迪拜设 VARA</text></g>
+        <g><circle cx="300" cy="150" r="7" fill="#1E5AA8"/><text x="300" y="128" font-weight="700" fill="#12325B">2023</text><text x="300" y="172">MiCA 通过；香港 VATP</text><text x="300" y="187">强制发牌；HK 稳定币咨询</text></g>
+        <g><circle cx="420" cy="150" r="7" fill="#1E5AA8"/><text x="420" y="128" font-weight="700" fill="#12325B">2024</text><text x="420" y="172">MiCA 分阶段适用；</text><text x="420" y="187">欧盟 TFR 生效；韩第一阶段</text></g>
+        <g><circle cx="540" cy="150" r="9" fill="#C9A227"/><text x="540" y="126" font-weight="700" fill="#7A5C05">2025</text><text x="540" y="172">GENIUS 签署；香港稳定币条例</text><text x="540" y="187">生效；VARA 放量；FATF R.16 修订</text></g>
+        <g><circle cx="655" cy="150" r="9" fill="#C9A227"/><text x="655" y="126" font-weight="700" fill="#7A5C05">2026</text><text x="655" y="172">欧盟过渡期结束（07-01）；英国规则定稿；</text><text x="655" y="187">澳 DAF 通过；日本金商法改正；内地 42 号文</text></g>
+        <g><circle cx="790" cy="150" r="8" fill="#9A5B06"/><text x="790" y="128" font-weight="700" fill="#9A5B06">2027</text><text x="790" y="172">GENIUS 生效（01-18）；香港平台发牌</text><text x="790" y="187">条例二读；澳 DAF 生效（04-08）；英国 10-25 启动</text></g>
+        <g><circle cx="905" cy="150" r="8" fill="#9A5B06"/><text x="905" y="128" font-weight="700" fill="#9A5B06">2028</text><text x="905" y="172">美国禁售非持牌稳定币（07-18）；</text><text x="905" y="187">香港 CARF 交换；韩国基本法或生效</text></g>
+        <g><circle cx="1005" cy="150" r="8" fill="#A6241C"/><text x="1005" y="128" font-weight="700" fill="#A6241C">2030</text><text x="1005" y="172">FATF R.16 修订版</text><text x="1005" y="187">全球落实截止</text></g>
+      </g>
+      <text x="40" y="230" font-size="11" fill="#5C6B80">注：仅收录已核或在途节点；「据报道」类日期均需正式文本复核。数据截至 2026-12-19。</text>
+    </g>
+  </svg>
+  <div class="cap">图 1 · 全球虚拟资产监管制度时间线（2019–2030）</div>
+  </div>
+</section>
+
+<!-- ============ 9 趋势 ============ -->
+<section class="block" id="s9">
+  <h2><span class="no">09</span>趋势判断与反证<small>8 条 · 每条配支持证据、反证/例外、待验证点</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:30px">#</th><th style="width:190px">趋势</th><th>支持证据（本轮已核）</th><th style="width:33%">反证 / 待验证点</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="k">从 AML 注册走向全牌照审慎与行为监管</td><td>欧盟过渡期 2026-07-01 结束并要求无牌者清退（ESMA 声明）；英国五册规则将 A&D、市场滥用、审慎全部纳入（2027-10 生效）；澳大利亚 DAP/TCP 牌照制 2027-04 落地<span class="srcnum">[S5][S6][S15][S33]</span></td><td>各国旧 AML 注册存量与新牌照的转换节奏不一；日本把交易所并入金商法但保留登记制外壳；部分辖区（香港）仍以持牌数量为上限而非「多多益善」</td></tr>
+      <tr><td>2</td><td class="k">稳定币成文法竞赛，共识结构收敛</td><td>美（GENIUS 2027-01）、欧（EMT/ART）、港（2 家持牌）、新（立法在途）、日（三类主体）、加（联邦法已过）、英（PS26/10）全部采纳持牌发行+全额储备+平价赎回+禁付息<span class="srcnum">[S10–S15][S20][S22][S37]</span></td><td>香港首批仅 2 张且「非常有限」；韩国银行 50%+1 股模型未定；境外发行人准入与互认是最大分歧（GENIUS §3(b)(2) vs MiCA 对第三国 EMT 的限制待核）</td></tr>
+      <tr><td>3</td><td class="k">发牌速度两极分化：枢纽放量、本土市场收缩</td><td>迪拜 2026 年发 23 张、欧盟全年新增 273 家；韩国成交 -61.7%、FIU 报告营业利润 -78%<span class="srcnum">[S2][S32][S70]</span></td><td>放量的欧盟以「小机构+托管/兑换」为主（德国 138 家多为中小实体）；大所更倾向买牌而非申牌（模块三）；香港 13 家平台的实际成交量仍未公开汇总</td></tr>
+      <tr><td>4</td><td class="k">Travel Rule 从立法转向执法与无门槛化</td><td>11 大辖区中 8 个无门槛/低门槛；英国 2026-06 英镑化、韩国 2027-02 取消阈值；开曼要求季度申报<span class="srcnum">[S42][S57]</span></td><td>FATF 2026-07 更新的立法比例原表待核（55/69 vs 83%）；协议互操作性（TRP/TRISA）覆盖率无官方统计；自托管钱包措施各国差异大</td></tr>
+      <tr><td>5</td><td class="k">税务透明全球化（CARF/DAC8/1099-DA）</td><td>欧盟 DAC8 与各国 CARF 立法推进（政策文档链）；英国/香港/美国的年度报送规则在途</td><td>首次交换年份与各辖区落地速度不一；对交易所系统改造成本无公开量化</td></tr>
+      <tr><td>6</td><td class="k">牌照护照与碎片化并存</td><td>欧盟护照：426 家中 190 条记录覆盖 20+ 成员国；VARA 活动制牌照可叠加；瑞士借列支敦士登 CASP 入欧<span class="srcnum">[S2][S6][S30]</span></td><td>美国州级双轨未收敛；「持牌实体+离岸实体」结构在欧盟清退后必须拆解（Binance 案例已示范）；互认安排尚未出现</td></tr>
+      <tr><td>7</td><td class="k">产品边界松动：衍生品率先破圈</td><td>CFTC 2026-05 指引打通美国 FCM 直连全球衍生品（Coinbase Global Exchange）；香港 PI 渐进放宽+共享订单簿；HashKey MENA 获含衍生品的交易所牌照<span class="srcnum">[S30][S61]</span></td><td>零售永续在主要持牌辖区仍受限；「离岸做永续、持牌做现货」的结构是否被容忍各辖区不一；SEC/CFTC 对事件合约的定性边界待核</td></tr>
+      <tr><td>8</td><td class="k">传统金融机构入局：牌照资产化</td><td>ICE 入股 OKX（估值 $250 亿）并扩至 Circle/Ripple/QRT/渣打；Kraken 获美联储主账户+申 OCC 信托牌照；Ripple 买下主经纪商；Coinbase 买 Deribit 后打通 CFTC 通道<span class="srcnum">[S63][S65][S66][S67][S68]</span></td><td>多数交易为少数股权或未披露金额；估值是否反映监管溢价待观察；ICE-OKX 类联营能否复制取决于各国审查</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 10 来源 ============ -->
+<section class="block" id="s10">
+  <h2><span class="no">10</span>来源与口径</h2>
+  <div class="sources">
+    <p>本册全部事实性陈述均标注 <span class="mono">[S#]</span>，编号对应 <span class="mono">appendix/sources.csv</span>。A 级=官方原文/登记册；B 级=专业二手或登记册镜像（已注明去重口径）；未核验条目未进入结论。计数口径规则见方案 §1.4；待核与纠偏记录见 <span class="mono">appendix/pending-verification.md</span>。</p>
+    <p class="small">检索日 2026-12-19。欧盟 CASP 计数以 ESMA 登记册 2026-12-10 文件（430 行去重 426 家）为基准；EMT 发行人计数（记录数 67 vs 独立家数 22–26）待官方 CSV 重数裁决。稳定币与 RWA 规模不混用，口径分列见模块四。</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><div><b style="color:var(--navy)">全球 Web3 交易所监管合规政策调研 · 模块一 v0.1</b><br>编制：Alpha · 数据截至 2026-12-19 · 不构成法律或投资意见</div><div style="text-align:right"><a href="02-licensing-compliance-ops.html">下一篇：模块二 →</a><br>来源清单：appendix/sources.csv</div></div></footer>
+</main>
+<script>
+(function(){var links=Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});function onScroll(){var y=window.scrollY+120,idx=0;for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)idx=i}links.forEach(function(a,i){a.classList.toggle('on',i===idx)})}window.addEventListener('scroll',onScroll,{passive:true});onScroll()})();
+</script>
+</body>
+</html>
