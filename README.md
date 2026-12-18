@@ -44,3 +44,16 @@ exchange-compliance-research/
 - 时效性：政策变化快，检索日（2026-12-19）之后的变动未覆盖。
 - 覆盖不均：部分辖区不公开牌照清单或费用，只能依赖官方公告与市场估算（均标注）。
 - 本套件为研究用途，不构成法律或投资意见；模块三评分仅用于横向比较。
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: d33067c3-f60c-48f2-9d85-868b91460f3a:62fd5d92-8159-43d3-a9a6-6a8e8387dbdc
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: d33067c3-f60c-48f2-9d85-868b91460f3a:62fd5d92-8159-43d3-a9a6-6a8e8387dbdc
+  ReservedCode2: ""
+---

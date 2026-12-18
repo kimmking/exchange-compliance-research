@@ -40,3 +40,16 @@
 | RWA 规模 | 193.2/300.7/411.9 亿（不同源不同期） | 并列口径，不做精确比较 | 🟢 已结 |
 | 「合规稳定币发行人 27 家」 | 只含欧盟+香港，与阿联酋、日本个案矛盾 | 改为按登记册逐辖区统计 | 🟢 已结 |
 | Binance 欧盟牌照 | 部分表列为持牌 | 公司公告+登记册核对：不持牌、希腊申请已撤回 | 🟢 已结 |
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: d33067c3-f60c-48f2-9d85-868b91460f3a:3bd4ab22-881a-47c4-9248-1bdcc84384d7
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: d33067c3-f60c-48f2-9d85-868b91460f3a:3bd4ab22-881a-47c4-9248-1bdcc84384d7
+  ReservedCode2: ""
+---

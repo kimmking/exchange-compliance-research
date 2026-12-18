@@ -34,3 +34,16 @@
 - **Represented Asset Value**：rwa.xyz 口径，区块链仅作记账层（含 Canton/Broadridge DLR 回购等），与 Distributed 差一个数量级，不可混用。
 - **储备证明（PoR）**：Merkle 树或链上地址鉴证发行方/交易所储备。
 - **永续合约（perpetuals）**：无到期日杠杆合约，多数交易所最大收入品类。
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: d33067c3-f60c-48f2-9d85-868b91460f3a:5ae4ba18-d937-4533-8668-d60172085522
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: d33067c3-f60c-48f2-9d85-868b91460f3a:5ae4ba18-d937-4533-8668-d60172085522
+  ReservedCode2: ""
+---
