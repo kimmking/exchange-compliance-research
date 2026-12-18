@@ -1,0 +1,74 @@
+来源等级,主题,机构/作者,标题/描述,URL,访问日期,状态标签,核验状态,引用位置,备注
+A,欧盟-登记册,ESMA,"Interim MiCA Register（5 个 CSV：WP/ART/EMT/CASP/不合规；最近更新 2026-12-10）",https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica,2026-12-19,已生效,A 已核,01§4.1;04a§3,登记册结构与更新频率以官方页为准
+B,欧盟-CASP计数,NorthPoint / BlockchainReporter,"CASPS.csv（2026-12-10）430 行/426 家独立 CASP；德国 138 家；Art.63 190 家、Art.60 182 家",https://northpoint.fi/regulations/mica/casp-register-changes,2026-12-19,已生效,B 转述,01§4.1,镜像站对 ESMA 文件的重数；426 vs 324 口径差异在纠偏日志
+B,欧盟-CASP计数,CARCI,"427 张有效牌照（430 记录含 3 条终止日），抓取 2026-12-18",https://carci.org/eu-casp-register,2026-12-19,已生效,B 转述,01§4.1;06,快照式计数
+B,欧盟-EMT/ART计数,RegTower,"430 CASP、1,409 白皮书、67 EMT 记录、0 ART、221 不合规警示（2026-12-17）",https://www.regtower.io/mica,2026-12-19,已生效,B 转述,04a§3,EMT 67=记录数；独立发行人数待重数
+A,欧盟-过渡期,ESMA,"ESMA75-113276571-1679 Statement on the End of Transitional Periods under MiCA（2026-04-17）",https://www.esma.europa.eu/sites/default/files/2026-04/ESMA75-113276571-1679_Statement_on_the_end_of_transitional_periods_under_MiCA.pdf,2026-12-19,已生效,A 已核,01§4.1;02§4,过渡期 2026-07-01 到期
+A,欧盟-过渡期,ESMA,"ESMA75-113276571-1710 Public Statement：无牌 CASP 有序清退要求（2026-06-23）",https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710%5FPublic%5FStatement%5FMiCA%5Ftransitional%5Fperiod%5Fends.pdf,2026-12-19,已生效,A 已核,01§4.1;02§4,清退与客户保护要求
+A,欧盟-成员国,CONSOB,"意大利 8 家 CASP+1 银行分行获授权（与意大利央行联合声明 2026-06-30）",https://www.consob.it/web/consob-and-its-activities/w/press-release-of-30-june-2026,2026-12-19,已生效,A 已核,01§4.1,成员国产出示例
+A,欧盟-成员国,CNMV,"西班牙过渡期结束声明（2026-06-15）",https://www.cnmv.es/webservices/verdocumento/ver?t=%7B0d75d8da-5eeb-40d8-b0cd-5a5133dcc1d8%7D,2026-12-19,已生效,A 已核,01§4.1,成员国产出示例
+A,欧盟-成员国,CSSF,"卢森堡：MiCA 过渡期 2026-07-01 结束声明（2026-07-02）",https://www.cssf.lu/en/2026/07/mica-transition-period-for-virtual-asset-service-providers-ended-on-1-july-2026/,2026-12-19,已生效,A 已核,01§4.1,成员国产出示例
+A,美国-稳定币,US Treasury,"GENIUS Act §3 NPRM 新闻稿（2026-08-17，91 FR 53368）",https://home.treasury.gov/news/press-releases/sb0605,2026-12-19,已通过·待生效,A 已核,01§4.2;04a§3,生效日 2027-01-18
+A,美国-稳定币,OCC,"OCC Bulletin 2026-50：GENIUS Act 最终规则（2026-10-21，12 CFR 15）",https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html,2026-12-19,已通过·待生效,A 已核,01§4.2;04a§3,规则生效 2027-01-18
+A,美国-稳定币,Federal Register,"OCC 最终规则 91 FR 67000（2026-10-23 刊登，Docket OCC-2025-0372）",https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the,2026-12-19,已通过·待生效,A 已核,01§4.2,§20 生效机制
+A,美国-稳定币,FDIC,"FDIC 最终规则（董事会 2026-12-10 批准，生效 2027-01-18；FR 2026-25361）",https://www.federalregister.gov/documents/full_text/html/2026/12/14/2026-25361.html,2026-12-19,已通过·待生效,A 已核,01§4.2;04a§3,子公司发行申请程序
+B,美国-规则进度,Cogent Law,"GENIUS Act 各机构规则状态表（2026-12-10）",https://cogentlaw.com/latest-news/genius-act-effective-date-january-18-2027,2026-12-19,草案/咨询中,B 转述,01§4.2,Fed/Treasury/NCUA 仍为提案
+A,英国,FCA,"Overview of cryptoassets regime policy statements（PS26/9–13，2026-06-30）",https://www.fca.org.uk/publications/policy-statements/cryptoasset-regime,2026-12-19,已通过·待生效,A 已核,01§4.3;04a§3,FSMA (Cryptoassets) Regulations 2026
+A,英国,FCA,"A new regime for cryptoasset regulation（生效 2027-10-25）",https://www.fca.org.uk/firms/new-regime-cryptoasset-regulation,2026-12-19,已通过·待生效,A 已核,01§4.3,申请窗口 2026-09-30 至 2027-02-28
+A,英国,FCA,"Cryptoassets key milestones",https://www.fca.org.uk/firms/cryptoassets-information,2026-12-19,已通过·待生效,A 已核,01§4.3,MLR 注册不自动转换
+A,香港-平台,SFC,"持牌虚拟资产交易平台名单（13 家，页面更新 2026-10-16）",https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms,2026-12-19,已生效,A 已核,01§4.5;03;04a,全名单与发牌日
+B,香港-平台,VASP Tracker,"SFC 四名单镜像（2026-12-18 读取；申请人 5 家含 Bybit/Crypto.com）",https://vasptracker.com/en/hk/sfc-lists/,2026-12-19,已生效,B 转述,01§4.5;03,交叉验证
+A,香港-稳定币,HKMA,"Insight：首批稳定币牌照 Anchorpoint+HSBC（2026-04-10）",https://www.hkma.gov.hk/eng/news-and-media/insight/2026/04/20260410/,2026-12-19,已生效,A 已核,01§4.5;04a,36 份申请；后续数量非常有限
+A,香港-稳定币,HK LegCo,"LCQ6 稳定币发展与规管答复（2026-06-10）",https://www.info.gov.hk/gia/general/202606/10/P2026061000429p.htm,2026-12-19,已生效,A 已核,04a§3,条例 2025-08 生效
+A,新加坡,MAS,"咨询 P015-2026：PS Act 修正案落实稳定币框架（2026-09-01 至 10-16）",https://www.mas.gov.sg/publications/consultations/2026/consultation-on-proposed-amendments-to-the-payment-services-act-for-stablecoin-regulation,2026-12-19,草案/咨询中,A 已核,01§4.6;04a,新稳定币发行牌照类别+系统性稳定币制度
+A,日本,FSA,"令和7年資金決済法改正政令公布（2026-05-22；施行 2026-06-01）",https://www.fsa.go.jp/news/r7/sonota/20260522/20260522.html,2026-12-19,已生效,A 已核,01§4.7,国内保有命令+仲介业
+A,日本,FSA,"金商法·資金決済法改正法案（2026-07-15 成立/07-23 公布）",https://www.fsa.go.jp/common/diet/221/02/03.pdf,2026-12-19,已通过·待生效,A 已核,01§4.7,1 年内施行；暗号资产取引业并入金商法
+B,日本,Business Lawyers,"令和8年改正要点解读（2026-08-28）",https://www.businesslawyers.jp/articles/1568,2026-12-19,已通过·待生效,B 转述,01§4.7,罚则 10 年/1,000 万日元
+A,日本,e-Gov,"資金決済に関する法律现行文本",https://laws.e-gov.go.jp/law/421AC0000000059/,2026-12-19,已生效,A 已核,01§4.7,交换业登记制条文
+B,韩国,etnews,"数字资产基本法立法停滞报道（2026-12-15）",https://www.etnews.com/20261215000262,2026-12-19,草案/咨询中,B 转述,01§4.8;04a,STO 2027-02-04 施行
+B,韩国,Greened,"政府案 2026-11-25 公开、目标 GENIUS 前通过（2026-11-12）",https://www.greened.kr/news/articleView.html?idxno=354472,2026-12-19,草案/咨询中,B 转述,01§4.8,银行 Consortium 50%+1 股
+B,韩国,inews24,"大股东 20% 上限+金委会 34% 特例（2026-12-14）",https://www.inews24.com/view/2037155,2026-12-19,草案/咨询中,B 转述,01§4.8,3-6 年豁免
+A,阿联酋迪拜,VARA,"Public Register（63-64 张有效 VASP 牌照）",https://www.vara.ae/en/licenses-and-register/public-register/,2026-12-19,已生效,A 已核,01§4.9;03,含 Binance/Crypto.com/Bybit/Bitget/HashKey MENA
+A,阿联酋迪拜,VARA,"Licensed Activities FAQ（4 强制+8 活动手册；FRVA 发行规则）",https://www.vara.ae/en/faq/,2026-12-19,已生效,A 已核,01§4.9;02,牌照按活动离散申请
+B,阿联酋计数,VASP Tracker / Meridial,"64 家公司/39 家可服务零售；经纪 47/交易所 17（2026-12-18）",https://vasptracker.com/en/ae/register/,2026-12-19,已生效,B 转述,01§4.9,计数口径注明
+A,澳大利亚,联邦立法,"Corporations Amendment (Digital Assets Framework) Act 2026（No.38；2027-04-08 生效）",https://www.legislation.gov.au/C2026A00038/latest/text,2026-12-19,已通过·待生效,A 已核,01§4.10,存量平台 2027-10-07 前申请
+A,澳大利亚,ASIC,"Digital asset law reform 路线图与 CP392（2026-10-15）",https://www.asic.gov.au/about-asic/news-centre/news-items/asics-roadmap-for-digital-assets-law-reform-implementation,2026-12-19,草案/咨询中,A 已核,01§4.10,DAP/TCP 牌照制
+A,澳大利亚,AUSTRAC,"Virtual asset designated services（指定服务扩围+Travel Rule）",https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/virtual-asset-designated-services,2026-12-19,已生效,A 已核,02§4,items 29-31
+A,加拿大,OSC,"安大略注册 CTP 名单（14 家，决策日期齐全）",https://www.osc.ca/en/industry/registration-and-compliance/crypto-businesses,2026-12-19,已生效,A 已核,01§4.11;03,含 Coinbase/Kraken/Crypto.com
+A,加拿大,Finance Canada,"联邦稳定币框架（央行注册制；非金融机构发行）",https://www.canada.ca/en/department-finance/programs/financial-sector-policy/canadas-stablecoin-framework.html,2026-12-19,已通过·待生效,A 已核,01§4.11;04a,Stablecoin Act S.C. 2026 c.3
+A,加拿大,Justice Laws,"Stablecoin Act 全文（2026-03-26 御准·未生效）",https://laws-lois.justice.gc.ca/eng/acts/S-15.9/FullText.html,2026-12-19,已通过·待生效,A 已核,01§4.11,配套条例 2026-10-24 公报草案
+B,加拿大,Blakes / TRW,"OSC zerohash 稳定币豁免（2026-07-30）+CSA 21-333 USDC/QCAD",https://www.blakes.com/insights/trading-in-stablecoins-in-canada-new-osc-decision-offers-relief-from-registration/,2026-12-19,已生效,B 转述,01§4.11;04a,律所解读
+A,瑞士,FINMA,"DLT trading facility / FinTech licence / FinTech 授权页",https://www.finma.ch/en/authorisation/fintech/dlt-handelssystem/,2026-12-19,已生效,A 已核,01§4.4,FMIA §73a；FinTech 牌照 CHF 1 亿
+B,瑞士,Chambers,"Blockchain & Crypto-Assets 2026 Switzerland（FinIA 修正咨询：Payment/Crypto Institutions）",https://practiceguides-1-0-prod.azurewebsites.net/practice-guides/blockchain-crypto-assets-2026/switzerland,2026-12-19,草案/咨询中,B 转述,01§4.4,咨询 2025-10 至 2026-02
+A,开曼,Ape Law(CIMA 数据),"Cayman VASP Tracker（19 条记录，2026-12-07）",https://ape.law/tracker/cayman,2026-12-19,已生效,A 已核,01§4.12;03,CIMA 登记册镜像
+B,开曼,Legal 500,"Caribbean Regulatory Update Q1 2026（Phase 2 首批 2 张平台牌照）",https://www.legal500.com/intelligence/global/finance-and-banking/caribbean-regulatory-update-%E2%80%93-q1-2026,2026-12-19,已生效,B 转述,01§4.12,RSOG 市场行为
+A,巴哈马,SCB,"DARE 登记册 PDF（2026-02-28 版）",https://scb.gov.bs/wp-content/uploads/2026/03/DARE-Firms-as-at-28-February-2026-1.pdf,2026-12-19,已生效,A 已核,01§4.12,35 家+FTX 暂停
+A,BVI,BVI FSC,"VASP 注册实体登记册",https://www.bvifsc.vg/regulated-entities-vasp,2026-12-19,已生效,A 已核,01§4.12,含 Bitstamp Global
+A,中国内地,中国人民银行等八部门,"银发〔2026〕42号《关于进一步防范和处置虚拟货币等相关风险的通知》（2026-02-06 全文）",https://www.pbc.gov.cn/tiaofasi/144941/3581332/2026020619591971323/index.html,2026-12-19,禁止,A 已核,04b§5,废止银发〔2021〕237号
+A,中国内地,中国人民银行·证监会,"答记者问（2026-02-06）",https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026020619555183972/index.html,2026-12-19,禁止,A 已核,04b§5,境外 RWA 分类监管口径
+A,中国内地,中国证监会,"42号文转载页",https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml,2026-12-19,禁止,A 已核,04b§5,与央行文本一致
+B,中国内地,证监会(经律所确认),"证监会公告〔2026〕1号《关于境内资产境外发行资产支持证券代币的监管指引》",https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml,2026-12-19,已生效,B 转述,04b§5,文本待直接核；经锦天城/金杜解读确认存在
+B,中国内地,锦天城,"42号文+1号公告解读（2026-02-28）",https://www.allbrightlaw.com/SH/CN/10475/ede6681843eac8de.aspx,2026-12-19,已生效,B 转述,04b§5,备案义务人/负面清单
+B,中国内地,金杜,"虚拟货币与RWA代币监管解读（2026-03-19）",https://www.kingandwood.com/cn/zh/insights/latest-thinking/regulations-on-virtual-currency-and-rwa-token-in-china-and-compliance-implications-for-market-players.html,2026-12-19,已生效,B 转述,04b§5,分工：PBC/证监会/发改委
+B,中国内地,财新,"八部门通知报道（2026-02-06）",https://finance.caixin.com/2026-02-06/102412482.html,2026-12-19,禁止,B 转述,04b§5,首次明确 RWA 框架
+B,市场-稳定币,DefiLlama,"稳定币总市值 $278.592B；USDT 61.55%（2026-12-18）",https://defillama.com/stablecoins,2026-12-19,—,B 转述,04a§2;06,链上口径
+B,市场-稳定币,SOI,"发行方官方数据：Tether $171.93B/Circle $69.08B/RLUSD $2.98B（2026-12-16）",https://www.cjsoi.com/articles/stablecoin-issuer-market-share,2026-12-19,—,B 转述,04a§2,读 Tether/Circle/Ripple 透明度文件
+B,市场-RWA,rwa.xyz,"Distributed $41.77B / Represented $451.93B / 稳定币 $273.09B",https://app.rwa.xyz/,2026-12-19,—,B 转述,04b§2,两口径严格分列
+B,市场-RWA,rwa.xyz,"Tokenized US Treasuries $15.37B（2026-12-17）",https://app.rwa.xyz/treasuries,2026-12-19,—,B 转述,04b§2,122 资产/86,418 持有人
+B,市场-RWA,Stobox,"RWA Digest（2026-12-06）：分类结构",https://www.stobox.io/blog/rwa-tokenization-digest-nov-25-dec-6-2026,2026-12-19,—,B 转述,04b§2,Broadridge DLR $419.48B represented
+B,市场-TravelRule,BeVerified,"11 辖区阈值表（2026-12-02 读法律文本）",https://beverified.org/recap/crypto-travel-rule-by-country/,2026-12-19,已生效,B 转述,02§4,含 SI 2026/621 英镑化
+B,市场-TravelRule,Private.law Wiki,"Travel Rule 阈值与生效日期",https://wiki.private.law/en/travel-rule,2026-12-19,已生效,B 转述,02§4,FATF 标准 USD/EUR 1,000
+A,交易所-并购,Coinbase,"Deribit 收购交割公告（2025-08-14）",https://investor.coinbase.com/news/news-details/2025/Deribit-Joins-Coinbase-Unlocking-the-Future-of-Global-Crypto-Derivatives/default.aspx,2026-12-19,已生效,A 已核,03§3,~$2.9B 现金+股票口径
+A,交易所-并购,SEC EDGAR,"Coinbase 10-K 2025：Deribit 总对价 $4.3B（2026-02-12）",https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/R12.htm,2026-12-19,已生效,A 已核,03§3,商誉 $2.82B
+A,交易所-并购,Coinbase,"Coinbase Global Exchange 整合完成（2026-10-07）",https://cryptobriefing.com/coinbase-global-exchange-deribit-us-derivatives/,2026-12-19,已生效,B 转述,03§3,官方公告经媒体转载；CFTC 2026-05 指引
+A,交易所-并购,Payward,"Bitnomial 收购交割（2026-05-01；FCM+DCM+DCO）",https://www.payward.com/press-release/payward-completes-acquisition-of-bitnomial-the-first-fully-cftc-licensed-crypto-native-derivatives-stack-in-the-us,2026-12-19,已生效,A 已核,03§3,≤$550M；Payward 估值 $200 亿
+A,交易所-并购,Kansas City Fed,"批准 Payward Financial 有限目的账户（2026-03-04）",https://www.kansascityfed.org/newsroom/2026-news-releases/federal-reserve-bank-of-kansas-city-approves-limited-account/,2026-12-19,已生效,A 已核,03§3,Tier 3；1 年初始期限
+A,交易所-并购,Kraken,"首个数字资产银行获美联储主账户（2026-03-04）",https://blog.kraken.com/news/federal-reserve-master-account,2026-12-19,已生效,A 已核,03§3,Fedwire 直连
+B,交易所-并购,CoinDesk,"Payward OCC 全国信托牌照申请+Reap $600M（2026-05-08）",https://www.coindesk.com/policy/2026/05/08/kraken-parent-goes-for-the-occ-charter-in-big-to-become-a-federal-crypto-bank,2026-12-19,草案/咨询中,B 转述,03§3,申请中
+A,交易所-并购,Ripple,"Hidden Road 收购交割（2025-10-24，$1.25B）",https://ripple.com/insights/ripple-closes-hidden-road-acquisition/,2026-12-19,已生效,A 已核,03§3,Ripple Prime；年清算 $3T
+A,交易所-并购,ICE,"ICE 战略投资 OKX（2026-03-05，估值 $250 亿）",https://ir.theice.com/press/news-details/2026/ICE-Makes-Investment-in-OKX-Establishing-Strategic-Relationship/,2026-12-19,已生效,A 已核,03§3,董事会席位+期货许可+分销
+B,交易所-并购,CoinDesk,"OKX 扩展轮：Circle/Ripple/QRT/SC Ventures（2026-10-06）",https://www.coindesk.com/business/2026/10/06/okx-draws-investment-from-stanchart-circle-ripple-as-it-pushes-beyond-crypto-exchange-roots,2026-12-19,已生效,B 转述,03§3,OKXICE SEC 申请未获批
+A,交易所-财务,SEC EDGAR,"Coinbase 10-Q Q3 2026（2026-10-29）",https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm,2026-12-19,—,A 已核,03§3,总营收 $1,215.6M；S&S 占 49%
+B,市场-韩国,Digital Asset,"韩国五大所 2026 成交 $623B、Upbit $394.5B（2026-12-18）",https://www.digitalasset.works/news/articleView.html?idxno=45061,2026-12-19,—,B 转述,03§3,同比 -61.7%
+B,交易所-欧盟状态,Binance,"撤回希腊 MiCA 申请官方公告（2026-06-24）",https://www.binance.com/de/blog/regulation/4457979419755346760,2026-12-19,已生效,A 已核,03§3,公司自述
+B,交易所-欧盟状态,CASP Tracker,"Binance 不在 ESMA 登记册（2026-12-17）；四国账户 2026-12-31 关闭",https://casptracker.eu/exchange/binance/,2026-12-19,已生效,B 转述,03§3,镜像站核对
