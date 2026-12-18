@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 · 交易所合规转型对标 | 全球 Web3 交易所监管合规政策调研</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.srcnum{font-family:var(--mono);font-size:10px;color:#8FA3BC;background:#F0F4FA;border-radius:4px;padding:0 4px;margin-left:2px;white-space:nowrap}
+.cell-y{background:#FCF0DA}.cell-g{background:#E4F3EC}.cell-r{background:#FBE7E5}.cell-n{background:#E9EDF3}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Module 03 · 交易所合规转型对标 · v0.1</div>
+    <h1>谁在转、怎么转、转成了没有；一开始就持牌的所活得怎么样</h1>
+    <p class="sub">三层样本（深度 15 家 × 10 维 + 轻量 30+ 家 + 对照组）、牌照热力图、原生持牌所生存现状、并购与牌照交易一览、合规转型评分卡与案例研究。</p>
+    <div class="chips">
+      <span class="chip">数据截至 <b>2026-12-19</b></span>
+      <span class="chip">深度档案 <b>15</b> · 轻量 <b>30+</b> · 已核并购 <b>7</b> 笔</span>
+      <span class="chip chip--gold">财务数据以 <b>SEC 文件</b>为准（Coinbase 10-Q/10-K）</span>
+    </div>
+    <div class="pagemeta">
+      <span class="chip">评分档：<span class="score sc-strong">强</span><span class="score sc-mid">中</span><span class="score sc-weak">弱</span></span>
+      <span class="chip">核验：<span class="tag t-ok">A 已核</span><span class="tag t-warn">B 转述</span><span class="tag t-draft">未核验</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <div class="wrap">
+    <a class="toc-home" href="index.html">⌂ 总览</a>
+    <a href="#s1">01 结论摘要</a>
+    <a href="#s2">02 样本设计</a>
+    <a href="#s3">03 深度档案 15 家</a>
+    <a href="#s4">04 并购与牌照交易</a>
+    <a href="#s5">05 原生持牌所生存现状</a>
+    <a href="#s6">06 牌照热力图</a>
+    <a href="#s7">07 评分卡</a>
+    <a href="#s8">08 案例研究</a>
+    <a href="#s9">09 轻量档案 30+ 家</a>
+    <a href="#s10">10 来源与口径</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 1 结论摘要 ============ -->
+<section class="block" id="s1">
+  <h2><span class="no">01</span>结论摘要</h2>
+  <div class="cards three">
+    <div class="card"><span class="tag t-ok">已核</span><h4>「买牌照」成主导路径</h4><p class="big">7 笔并购 2025–26 交割/推进</p><p>Coinbase–Deribit（$4.3B）、Kraken–NinjaTrader（$1.5B）与 Bitnomial（≤$550M）、Ripple–Hidden Road（$1.25B）、ICE–OKX（$250 亿估值）等；Kraken 更以 Fed 主账户+OCC 申请走「银行化」。<span class="srcnum">[S60][S62][S63][S66][S67]</span></p></div>
+    <div class="card"><span class="tag t-ok">已核</span><h4>传统机构从「观望」变「股东」</h4><p class="big">ICE / 渣打 / Circle / Ripple / QRT</p><p>OKX 2026-03 获 ICE 入股、10 月扩展轮获 Circle、Ripple、QRT、渣打 SC Ventures；瑞银级机构开始把交易所当基础设施投资。<span class="srcnum">[S67][S68]</span></p></div>
+    <div class="card"><span class="tag t-fix">核心结论</span><h4>合规溢价的证据链正在形成</h4><p>Coinbase 订阅与服务收入占净营收 49%（Q3 2026，稳定币收入 $3.07 亿）；持牌平台拿到代币化资产分销资格；而未持牌的 Binance 在欧盟被清退。但「牌照=利润」尚未被证明——韩国持牌所利润同比 -78%。<span class="srcnum">[S69][S70][S72]</span></p></div>
+  </div>
+</section>
+
+<!-- ============ 2 样本设计 ============ -->
+<section class="block" id="s2">
+  <h2><span class="no">02</span>样本设计<small>三层，不再平铺 · v0.2 修正</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:130px">层级</th><th style="width:38%">名单</th><th>分析深度</th></tr></thead>
+    <tbody>
+      <tr><td class="k">A · 深度档案（15 家）</td><td>原生持牌：Coinbase、Kraken、Gemini、Robinhood、Bullish<br>离岸转型：Binance、OKX、Bybit、Bitget<br>亚洲本土持牌：Upbit、bitFlyer、OSL、HashKey<br>多牌在途：Crypto.com</td><td>每家 10 维（牌照/架构/业务/规模/投入/执法/资本/事件/路径/启示），配牌照热力图与 2024–26 时间线</td></tr>
+      <tr><td class="k">B · 轻量档案（30+ 家）</td><td>见 §9</td><td>每家 5 字段：注册地、牌照与辖区、类型、当前状态、1–2 个关键事件</td></tr>
+      <tr><td class="k">C · 对照组</td><td>Circle、Paxos、Ripple（基础设施/发行方）；FTX、JPEX、AAX（失败案例）</td><td>只在专题引用，不做档案</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">D1 默认名单已按上表执行；未上市交易所的规模数据多为 B 级（交易所自述/行业数据），已逐条标注。</p>
+</section>
+
+<!-- ============ 3 深度档案 ============ -->
+<section class="block" id="s3">
+  <h2><span class="no">03</span>深度档案（15 家）<small>财务与并购以 SEC/官方文件为准；其余为 B 级并标注</small></h2>
+
+  <h3>3.1 原生持牌所（5 家）</h3>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:100px">交易所</th><th>牌照清单（已核）</th><th>业务与规模</th><th>2024–26 关键事件</th><th>启示</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Coinbase<br><span class="small muted">NASDAQ: COIN</span></td><td>美国 50+ 州汇牌+MSB；BitLicense；欧盟 CASP（Coinbase Luxembourg，含全套服务）<span class="srcnum">[S2]</span>；加拿大 Restricted Dealer（2024-04-03，2026-04-01 修订）<span class="srcnum">[S36]</span>；新加坡、德国（2025 年获批，待核）</td><td>Q3 2026 总营收 $1,215.6M、净利 $718.7M（含投资收益 $715M）；S&amp;S 占净营收 49%（稳定币 $306.9M、质押 $85.7M、利息 $68.6M）；9M26 营收 $3.85B、净亏 $34.9M<span class="tag t-ok">A：10-Q</span><span class="srcnum">[S69]</span></td><td>2025-08 收购 Deribit（总对价 $4.3B：现金 $721.5M+股票 $3,573.1M，商誉 $2.82B）<span class="srcnum">[S59][S60]</span>；2026-10-07 上线 Coinbase Global Exchange（FCM 直连全球衍生品）<span class="srcnum">[S61]</span></td><td>「并购补品类+持牌直连」最完整的范本；稳定币与订阅收入平滑周期</td></tr>
+      <tr><td class="k">Kraken<br><span class="small muted">Payward 集团（IPO 传闻，未核）</span></td><td>美国州级+Wyoming SPDI 银行（Kraken Financial）；CFTC 全栈（FCM+DCM+DCO，经 Bitnomial）<span class="srcnum">[S62]</span>；加拿大 Restricted Dealer（2025-04-01）<span class="srcnum">[S36]</span>；VARA Broker-Dealer（Payward FZCO，2026-10-06）<span class="srcnum">[S30]</span>；英国期货牌照（2019 收购 Crypto Facilities，待核现状）</td><td>估值 $200 亿（Bitnomial 交易口径）<span class="srcnum">[S62]</span>；未上市，财务未公开（待核）</td><td><b>2026-03-04 获美联储主账户</b>（首个数字资产银行，Tier 3 有限目的账户，Fedwire 直连）<span class="tag t-ok">A：联储新闻稿</span><span class="srcnum">[S63][S64]</span>；2025 完成 NinjaTrader（$1.5B）；2026-05-01 交割 Bitnomial；申 OCC 全国信托牌照（2026-05-08）；$600M 收购香港 Reap（稳定币跨境支付）<span class="tag t-draft">B：媒体</span><span class="srcnum">[S65]</span></td><td>「银行化」路线代表：银行牌照+支付直连+衍生品栈一次配齐</td></tr>
+      <tr><td class="k">Gemini<br><span class="small muted">NASDAQ: GEMI</span></td><td>NYDFS 信托（纽约）；美国多州；欧盟（待核 MiCA 路径）；新加坡（待核）</td><td>已上市（IPO 后）<span class="srcnum">[S67]</span>；规模数据待核</td><td>2025 年上市；CFTC/纽约监管框架内运行（待核细节）</td><td>「信托牌照先行」的美国路线；规模与合规投入数据待补</td></tr>
+      <tr><td class="k">Robinhood</td><td>美国券商/清算；欧盟 CASP（Robinhood Europe UAB，立陶宛，含托管/执行/RTO/转账）<span class="srcnum">[S2]</span>；收购 Bitstamp（含 Bitstamp Global BVI VASP）<span class="srcnum">[S45]</span></td><td>加密收入占比小但增长快（待核财报）；Bitstamp 全球版图并入</td><td>以券商身份进入加密+收购 Bitstamp 打通全球持牌现货</td><td>「传统券商+并购持牌所」双轮</td></tr>
+      <tr><td class="k">Bullish</td><td>NASDAQ: BLSH（上市）<span class="srcnum">[S67]</span>；香港 VATP（Bullish HK Markets，2025-02-18）<span class="srcnum">[S18]</span>；德国/欧盟资质（待核）</td><td>香港持牌+美股上市；规模待核</td><td>2025 IPO；香港持牌平台运营</td><td>亚洲持牌+美股资本市场结合</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3.2 离岸转型所（4 家）</h3>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:100px">交易所</th><th>牌照清单（已核）</th><th>规模与结构</th><th>2024–26 关键事件</th><th>启示</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Binance</td><td>VARA（Binance FZE，2024-04-15，含 VA 衍生品交易）<span class="srcnum">[S30]</span>；巴林、迪拜、意大利注册历史（多数过期/待核）；<b>不在 ESMA MiCA 登记册</b><span class="srcnum">[S72]</span>；法国 AMF 注册 2026-07-02 被移除<span class="tag t-ban">已清退</span></td><td>全球最大现货所（量级为行业共识，B 级）；美国实体 Binance.US 独立</td><td>2023 DOJ 和解（43 亿美元，历史背景）；2026-06-24 撤回希腊 MiCA 申请；2026-07-01 起法/西/意/波停止存款；2026-11-29 起闲置余额收费；2026-12-31 四国账户关闭<span class="tag t-ok">A：公司公告</span><span class="srcnum">[S71][S72]</span></td><td>欧盟全牌照时代第一个被清退的头部案例；「离岸+局部持牌」模式在欧洲终结</td></tr>
+      <tr><td class="k">OKX</td><td>迪拜（媒体报道在册待核）；新加坡 MPI（待核）；欧盟（路径待核）；美国（待核）</td><td>估值 $250 亿（ICE 轮）<span class="tag t-ok">A：ICE 新闻稿</span><span class="srcnum">[S67]</span>；1.2 亿用户（ICE 稿口径）</td><td>2026-03-05 ICE 战略投资+董事会席位；ICE 许可 OKX 价格发行美国监管期货、OKX 分销 ICE 期货与 NYSE 代币化股票；2026-10-06 Circle/Ripple/QRT/渣打入股；OKXICE 合资向 SEC 申请 63 只美股代币化平台（24/7、X Layer 链、稳定币结算，未获批）<span class="srcnum">[S67][S68]</span></td><td>被传统交易所「反向整合」的样本：从卖流量变卖基础设施</td></tr>
+      <tr><td class="k">Bybit</td><td>VARA（Bybit Fintech FZE，2026-10-20 交易所牌照）<span class="srcnum">[S30]</span>；香港 VATP 申请人（Spark Fintech，2025-06-06）<span class="srcnum">[S19]</span>；塞浦路斯等欧盟路径（待核）</td><td>衍生品头部（B 级行业数据）</td><td>2026-10 获迪拜交易所牌照；申请香港持牌</td><td>「衍生品起家→枢纽持牌」的转型样本</td></tr>
+      <tr><td class="k">Bitget</td><td>VARA（BTGT MENA FZE，2026-12-16 交易所牌照）<span class="srcnum">[S30]</span>；欧盟路径（待核）</td><td>衍生品头部（B 级）</td><td>2026-12 获迪拜牌照</td><td>后发交易所加速抢枢纽牌照</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3.3 亚洲本土持牌所 + 多牌在途（6 家）</h3>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:100px">交易所</th><th>牌照清单（已核）</th><th>规模与结构</th><th>2024–26 关键事件</th><th>启示</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Upbit<br><span class="small muted">Dunamu</span></td><td>韩国 ISMS 认证+实名银行（第一阶段制度）；FiU 登记</td><td><b>2026 年成交 $394.5B</b>（韩元五所第一）；份额 64.39%（12 月第 1 周）；2024 年累计会员 1,326 万（韩媒引述）<span class="tag t-warn">B</span><span class="srcnum">[S70]</span></td><td>市场份额回升至 64%+；市场整体成交 -61.7%；股权与集团结构待核</td><td>本土闭环的持牌垄断红利正在收缩；立法（大股东 20%）可能重塑控制权</td></tr>
+      <tr><td class="k">bitFlyer</td><td>日本暗号资产交换业登记（最早的头部之一）；欧盟 CASP（bitFlyer Europe S.A.，卢森堡）<span class="srcnum">[S2]</span></td><td>日本头部（份额待核）</td><td>2026 改正法后须换发金融商品取引业登记（过渡期最长 2 年）<span class="srcnum">[S24][S25]</span></td><td>「登记制→金商法」过渡是所有日本所的共同考题</td></tr>
+      <tr><td class="k">OSL<br><span class="small muted">BC 科技集团</span></td><td>香港 VATP（OSL Digital Securities，2020-12-15 首批）<span class="srcnum">[S18]</span></td><td>机构导向；港币稳定币布局（待核）</td><td>持牌平台产品边界持续放宽的受益者</td><td>香港「老持牌」的先发优势：PI 资产、代币化分销、质押资格</td></tr>
+      <tr><td class="k">HashKey</td><td>香港 VATP（Hash Blockchain，2022-11-09）<span class="srcnum">[S18]</span>；VARA（HashKey MENA，2025-04-14，含交易所衍生品服务）<span class="srcnum">[S30]</span></td><td>香港交易量领先（B 级）；多牌照矩阵扩张</td><td>2025-04 迪拜牌照含衍生品服务；生态基金与稳定币布局（待核）</td><td>香港系第一个拿到海外衍生品牌照的平台</td></tr>
+      <tr><td class="k">Crypto.com</td><td>VARA（Foris DAX Middle East，2024-04-03，含衍生品）<span class="srcnum">[S30]</span>；加拿大 Restricted Dealer（2025-05-08）<span class="srcnum">[S36]</span>；开曼 VASP 牌照（Foris DAX Limited，2026-10-01）<span class="srcnum">[S42]</span>；香港被视为获牌申请人（未正式）<span class="srcnum">[S19]</span></td><td>全球零售规模大（B 级）</td><td>2026-10 开曼牌照；香港申请等待转正</td><td>多辖区多实体的「申请机器」；香港牌照转正是关键观察点</td></tr>
+      <tr><td class="k">Gate / 其他（多牌在途备选）</td><td>待核（D1 备选名单）</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">深度档案的「合规投入」「执法史」两维：Coinbase/Robinhood/Bullish 用财报与公开文书；未上市所以 B 级行业数据与新闻为准，未核验处不进入结论。Gemini 上市后的财务明细待补（待核清单 P12）。</p>
+</section>
+
+<!-- ============ 4 并购 ============ -->
+<section class="block" id="s4">
+  <h2><span class="no">04</span>并购与牌照交易一览<small>2025–26 · 逐笔找到一手来源后才进入本表</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:170px">交易</th><th style="width:120px">类型</th><th>金额与状态（已核）</th><th>监管意义</th><th style="width:70px">核验</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Coinbase 收购 Deribit</td><td>收购衍生品平台</td><td><b>2025-08-14 交割</b>；10-K 口径总对价 $4.3B（现金 $721.5M+股票 $3,573.1M；宣布口径 ~$2.9B）<span class="srcnum">[S59][S60]</span></td><td>全球第一加密期权所并入持牌矩阵；14 个月后整合为 Coinbase Global Exchange</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">Kraken（Payward）收购 NinjaTrader</td><td>收购零售期货平台</td><td>$1.5B，2025 年完成<span class="srcnum">[S65]</span></td><td>打通美国零售期货客群</td><td><span class="tag t-warn">B：媒体</span></td></tr>
+      <tr><td class="k">Kraken 收购 Bitnomial</td><td>收购 CFTC 全栈</td><td><b>2026-05-01 交割</b>；≤$550M 现金+股票；FCM+DCM+DCO 三牌齐备<span class="srcnum">[S62]</span></td><td>美国首个加密原生全套衍生品栈；Payward 估值 $200 亿</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">Kraken Financial 获美联储主账户</td><td>银行化</td><td><b>2026-03-04 批准</b>：堪萨斯城联储有限目的账户（Tier 3、初始 1 年）<span class="tag t-ok">A：联储稿</span><span class="srcnum">[S63][S64]</span></td><td>首个数字资产银行直连 Fedwire；去代理银行化</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">Payward 申 OCC 全国信托牌照</td><td>银行化</td><td>2026-05-08 宣布申请（Payward National Trust Company）<span class="srcnum">[S65]</span></td><td>联邦级合格托管人资格；与怀俄明 SPDI 组成多牌照</td><td><span class="tag t-warn">B：媒体</span></td></tr>
+      <tr><td class="k">Kraken 收购 Reap（香港）</td><td>收购支付通道</td><td>$600M（媒体报道，2026-05）<span class="srcnum">[S65]</span></td><td>稳定币跨境支付能力</td><td><span class="tag t-warn">B：媒体</span></td></tr>
+      <tr><td class="k">Ripple 收购 Hidden Road</td><td>收购主经纪商</td><td><b>2025-10-24 交割</b>（$1.25B）；更名 Ripple Prime；年清算 $3T、300+ 机构<span class="srcnum">[S66]</span></td><td>首个拥有全球多资产主经纪商的加密公司；RLUSD 进抵押品体系</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">ICE 入股 OKX</td><td>传统机构入股</td><td><b>2026-03-05</b>：战略投资，OKX 估值 $250 亿（Bloomberg：约 $2 亿）；ICE 获董事会席位<span class="tag t-ok">A：ICE 稿</span><span class="srcnum">[S67]</span></td><td>NYSE 母公司与加密交易所互供：期货许可+代币化股票分销</td><td><span class="tag t-ok">A 已核</span></td></tr>
+      <tr><td class="k">OKX 扩展轮（Circle/Ripple/QRT/渣打）</td><td>战略融资</td><td>2026-10-06，$250 亿 pre-money，金额未披露<span class="srcnum">[S68]</span></td><td>稳定币发行方+流动性对手+银行风投成股东</td><td><span class="tag t-warn">B：媒体</span></td></tr>
+      <tr><td class="k">OKXICE 向 SEC 申请代币化股票平台</td><td>合资新设</td><td>2026-10 提交：63 只美股、24/7、X Layer、稳定币结算；依 SEC 五年创新豁免；<b>未获批未交易</b><span class="srcnum">[S68]</span></td><td>代币化证券与传统交易所融合的前哨</td><td><span class="tag t-warn">B：媒体</span></td></tr>
+      <tr><td class="k">Mastercard 收购稳定币支付公司</td><td>传统机构入场</td><td>未检索到可核的一手来源</td><td>—</td><td><span class="tag t-draft">未核验</span></td></tr>
+      <tr><td class="k">Kraken 收购代币化证券发行商</td><td>补齐 RWA</td><td>未检索到可核的一手来源</td><td>—</td><td><span class="tag t-draft">未核验</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 5 原生持牌所生存现状 ============ -->
+<section class="block" id="s5">
+  <h2><span class="no">05</span>原生持牌所生存现状<small>正面回答「起步即持牌的所现在怎么样」</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:30px">#</th><th style="width:170px">问题</th><th>当前证据（已核为主）</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="k">规模与份额</td><td>Coinbase 是唯一有公开财报的头部持牌所：Q3 2026 净营收 $1.16B、环比持平、同比 -35%（市场β主导）；Upbit 年成交 $394.5B 仍是单一市场第一，但市场大盘 -61.7%；持牌所与离岸所的全球量级差距仍在一个数量级（离岸所以 B 级数据为主）<span class="srcnum">[S69][S70]</span></td></tr>
+      <tr><td>2</td><td class="k">盈利与成本</td><td>Coinbase：订阅与服务收入占净营收 49%（Q3 2026）创结构新高，稳定币收入 $306.9M/季——合规与持牌带来的「非交易收入」已被验证；韩国五大所（全持牌）H1 营业利润 -78%，说明持牌本身不保利润<span class="srcnum">[S69][S70]</span></td></tr>
+      <tr><td>3</td><td class="k">资本与估值</td><td>上市潮：Bullish（BLSH）、Gemini（GEMI）2025 年上市；OKX 一级市场估值 $250 亿（ICE 轮）；Kraken 一级估值 $200 亿（Bitnomial 口径）；资本市场愿意给「合规标签」定价<span class="srcnum">[S62][S67][S68]</span></td></tr>
+      <tr><td>4</td><td class="k">独立性</td><td>多数仍独立；OKX 接受 ICE 少数股权+董事会席位（保留 Star Xu 控制权）；被收购的反而是持牌卖家（Deribit、Bitnomial、NinjaTrader、Hidden Road 均被买走）——「持牌资产」成为标的</td></tr>
+      <tr><td>5</td><td class="k">第二增长曲线</td><td>稳定币（Coinbase USDC 分成）、托管（Kraken/OCC 信托）、代币化分销（Bullish/OSL 在香港 PI 资产）、质押（香港 2 家获准）；Coinbase 财报是最直接证据<span class="srcnum">[S18][S69]</span></td></tr>
+      <tr><td>6</td><td class="k">业务扩张方式</td><td>自行申请（早期香港/欧盟）→ 收购持牌主体（2025–26 主流）→ 银行化（Kraken 路线，门槛最高）；纯申请路线因周期 12–24 个月（美国）被并购挤压</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout green"><p><b>小结：</b>「起步即持牌」的交易所普遍活下来了，且在 2025–26 获得了资本市场定价（上市、一级估值）；但单纯持牌不产生利润——利润来自持牌+新业务（稳定币分成/托管/代币化）。持牌资产本身已成为并购标的。</p></div>
+</section>
+
+<!-- ============ 6 热力图 ============ -->
+<section class="block" id="s6">
+  <h2><span class="no">06</span>牌照拼图热力图<small>深度档案 15 家 × 主要辖区 · 颜色=持牌/申请中/未持牌（本轮已核为准）</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th>交易所</th><th class="c">美国</th><th class="c">欧盟</th><th class="c">英国</th><th class="c">香港</th><th class="c">新加坡</th><th class="c">迪拜</th><th class="c">开曼/巴哈马</th><th class="c">加拿大</th><th class="c">日韩</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Coinbase</td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Kraken</td><td class="c"><span class="tag t-ok">持牌+银行</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Gemini</td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Robinhood</td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span><span class="small muted">BVI</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Bullish</td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Binance</td><td class="c"><span class="tag t-draft">独立实体</span></td><td class="c"><span class="tag t-ban">无牌·清退</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">OKX</td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-warn">在册待核</span></td><td class="c"><span class="tag t-ok">持牌</span><span class="small muted">巴哈马</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Bybit</td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-warn">申请中</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Bitget</td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Upbit</td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td></tr>
+      <tr><td class="k">bitFlyer</td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td></tr>
+      <tr><td class="k">OSL</td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">HashKey</td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+      <tr><td class="k">Crypto.com</td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-draft">—</span></td><td class="c"><span class="tag t-warn">视为获牌</span></td><td class="c"><span class="tag t-draft">待核</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-ok">持牌</span><span class="small muted">开曼</span></td><td class="c"><span class="tag t-ok">持牌</span></td><td class="c"><span class="tag t-draft">—</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">「待核」= 本轮未直接核对登记册，不代表无牌；「—」= 无公开布局线索。完整核对以各国登记册为准（待核清单 P13）。</p>
+</section>
+
+<!-- ============ 7 评分卡 ============ -->
+<section class="block" id="s7">
+  <h2><span class="no">07</span>合规转型评分卡（简版）<small>6 维 × 3 档定性 · 依据写明 · 不构成投资建议</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:100px">交易所</th><th class="c">牌照广度</th><th class="c">业务完整</th><th class="c">合规成熟</th><th class="c">财务可持续</th><th class="c">监管风险</th><th class="c">增长性</th><th>评分依据</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Coinbase</td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td>美/欧盟/加持牌+S&amp;S 占 49%；9M26 净亏但 Q3 转正</td></tr>
+      <tr><td class="k">Kraken</td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td>银行+CFTC 栈+VARA；Fed 主账户；估值 $200 亿</td></tr>
+      <tr><td class="k">Gemini</td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td>已上市；牌照明细待核（P12）</td></tr>
+      <tr><td class="k">Robinhood</td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td>券商+欧盟 CASP+Bitstamp；加密收入占比仍低</td></tr>
+      <tr><td class="k">Bullish</td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td>香港持牌+上市；规模数据待核</td></tr>
+      <tr><td class="k">Binance</td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-weak">弱</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-weak">高</span></td><td class="c"><span class="score sc-strong">强</span></td><td>欧盟清退+法国注册被移除；美 DOJ 和解后风险未清零</td></tr>
+      <tr><td class="k">OKX</td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td>ICE 渣打入股+SEC 代币化申请；欧盟路径待核</td></tr>
+      <tr><td class="k">Bybit</td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td>VARA 交易所牌+香港申请；衍生品基本盘</td></tr>
+      <tr><td class="k">Bitget</td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td>VARA 新牌（2026-12）；其余待核</td></tr>
+      <tr><td class="k">Upbit</td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-weak">弱</span></td><td class="c"><span class="score sc-weak">高</span></td><td class="c"><span class="score sc-weak">弱</span></td><td>单一市场、利润 -78%、立法冲击在途</td></tr>
+      <tr><td class="k">bitFlyer</td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td>日本+欧盟双持牌；金商法过渡成本</td></tr>
+      <tr><td class="k">OSL</td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td>香港首批持牌；机构导向</td></tr>
+      <tr><td class="k">HashKey</td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td>香港+迪拜（含衍生品）；生态扩张</td></tr>
+      <tr><td class="k">Crypto.com</td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-strong">强</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-strong">强</span></td><td>VARA/加/开曼持牌+香港在途；零售规模大</td></tr>
+      <tr><td class="k">Gate（备选）</td><td class="c"><span class="score sc-weak">弱</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-weak">弱</span></td><td class="c"><span class="score sc-mid">中</span></td><td class="c"><span class="score sc-weak">高</span></td><td class="c"><span class="score sc-mid">中</span></td><td>持牌明细未核（P13）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">财务可持续性仅对有公开财务数据的主体给出「强/中」，无数据者给「中」待核。监管风险「高」= 存在未决执法/清退/单一市场依赖。本表为定性研究，非投资建议。</p>
+</section>
+
+<!-- ============ 8 案例 ============ -->
+<section class="block" id="s8">
+  <h2><span class="no">08</span>案例研究<small>4 篇 · 每篇 5 分钟读完</small></h2>
+  <div class="four">
+    <div class="box"><h4>案例 1 · Coinbase：并购换品类，持牌换通道</h4><p class="small">$4.3B 买下 Deribit（2025-08 交割）后，用 14 个月把离岸期权流动性接进 CFTC 监管通道：2026-05 CFTC 指引 → 10-01 永续迁移 → 10-07 Coinbase Global Exchange 上线（FCM 单一保证金池）。启示：<b>牌照价值=能把离岸流动性「合法搬运」回本土</b>；同时 S&amp;S 收入占 49%，稳定币分成 $3.07 亿/季证明合规业务的现金流。<span class="srcnum">[S59][S60][S61][S69]</span></p></div>
+    <div class="box"><h4>案例 2 · Kraken：把交易所做成银行</h4><p class="small">三步：怀俄明 SPDI（2020）→ <b>美联储主账户（2026-03-04，首个数字资产银行）</b>→ OCC 全国信托申请（2026-05）。同时用 Bitnomial（FCM+DCM+DCO）补齐衍生品、$600M 买 Reap 补支付。启示：<b>银行化是最高门槛但复利最久的路线</b>；Fedwire 直连消除代理银行脆弱性。<span class="srcnum">[S62][S63][S64][S65]</span></p></div>
+    <div class="box"><h4>案例 3 · OKX：从交易所到「被投资的基础设施」</h4><p class="small">ICE 以 $250 亿估值入股并获董事会席位（2026-03），随后 Circle/Ripple/QRT/渣打入股（2026-10）；OKXICE 合资申请 SEC 代币化股票平台。启示：<b>交易所的下一估值锚是「基础设施被传统金融依赖」</b>；但也让监管审查与估值绑定在合规表现上。<span class="srcnum">[S67][S68]</span></p></div>
+    <div class="box"><h4>案例 4 · Binance：欧盟清退的代价结构</h4><p class="small">撤回希腊申请（2026-06-24）→ 法/西/意/波停止存款（07-01 起）→ AMF 移除注册（07-02）→ 闲置余额收费（11-29）→ 四国账户关闭（12-31）。启示：<b>过渡期不是缓冲，是死线</b>；全球最大交易所也无法豁免；欧盟客户与收入至少暂时让渡给 426 家持牌 CASP。<span class="srcnum">[S71][S72]</span></p></div>
+  </div>
+</section>
+
+<!-- ============ 9 轻量档案 ============ -->
+<section class="block" id="s9">
+  <h2><span class="no">09</span>轻量档案（30+ 家）<small>5 字段 · 带已核标记的为本轮直接核对</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:110px">交易所</th><th style="width:130px">注册地/主体</th><th>牌照与辖区（状态）</th><th style="width:90px">类型</th><th>关键事件（2024–26）</th><th style="width:70px">核验</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Bitpanda</td><td>奥地利</td><td>欧盟 CASP（Bitpanda GmbH，FMA）</td><td>零售/多资产</td><td>ESMA 登记册在列；德语区龙头</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">Bitvavo</td><td>荷兰</td><td>欧盟 CASP（Bitvavo B.V.，AFM）</td><td>零售</td><td>荷兰最大；AFM 在列</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">Bitstamp</td><td>卢森堡/英国</td><td>欧盟 CASP（Bitstamp Europe S.A.，CSSF）+BVI VASP（Bitstamp Global，Robinhood 旗下）</td><td>现货老牌</td><td>2025 被 Robinhood 收购</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">Coincheck</td><td>日本</td><td>日本登记（老牌）；NASDAQ 上市（待核）</td><td>零售</td><td>日本金商法过渡</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">SBI VC Trade</td><td>日本</td><td>日本登记（首家持牌稳定币分销）</td><td>银行系</td><td>日元稳定币中介（待核）</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">GMO Coin</td><td>日本</td><td>日本登记</td><td>零售/衍生品</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">Bithumb</td><td>韩国</td><td>韩国登记（第一阶段）</td><td>零售</td><td>份额 24.23%（12 月第 1 周）<span class="srcnum">[S70]</span></td><td><span class="tag t-warn">B</span></td></tr>
+      <tr><td class="k">Coinone</td><td>韩国</td><td>韩国登记</td><td>零售</td><td>韩国投资证券+OKX Ventures 各 20%；免佣抢份额<span class="srcnum">[S70]</span></td><td><span class="tag t-warn">B</span></td></tr>
+      <tr><td class="k">DigitalX（前 Korbit）</td><td>韩国</td><td>韩国登记</td><td>零售</td><td>未来资产支持；份额升至 3%+</td><td><span class="tag t-warn">B</span></td></tr>
+      <tr><td class="k">GOPAX</td><td>韩国</td><td>韩国登记</td><td>零售</td><td>份额 ~0%；Binance 投资现状待核</td><td><span class="tag t-warn">B</span></td></tr>
+      <tr><td class="k">HKVAX</td><td>香港</td><td>香港 VATP（2024-10-03）</td><td>机构/零售</td><td>持牌平台</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">PantherTrade</td><td>香港</td><td>香港 VATP（2025-01-27）</td><td>零售</td><td>持牌平台</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">YAX</td><td>香港</td><td>香港 VATP（2025-01-27）</td><td>零售</td><td>持牌平台</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">VDX</td><td>香港</td><td>香港 VATP（2026-02-13）</td><td>机构</td><td>持牌平台</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">NewBX（Bixin.com）</td><td>香港</td><td>香港 VATP（2026-05-18）</td><td>零售</td><td>名单最新一家</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">Independent Reserve</td><td>澳/新加坡</td><td>AUSTRAC 注册+AFS 待核</td><td>零售/机构</td><td>DAF 过渡名单（待核）</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">BTC Markets</td><td>澳大利亚</td><td>AUSTRAC 注册</td><td>零售</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">Coins.ph</td><td>菲律宾</td><td>BSP VASP</td><td>支付型</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">PDAX</td><td>菲律宾</td><td>BSP VASP</td><td>零售</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">Tokocrypto / Pintu</td><td>印尼</td><td>OJK 移交后名单（待核）</td><td>零售</td><td>交易所集中制</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">Rain</td><td>巴林/阿联酋</td><td>VARA（Rain MENA，2026-10-05，交易所+经纪）+CBB 巴林</td><td>零售/机构</td><td>中东本土标杆</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">CoinMENA</td><td>巴林/迪拜</td><td>CBB+VARA（2023-11-30 经纪）</td><td>零售</td><td>—</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">WhiteBIT</td><td>迪拜/乌克兰</td><td>VARA（2026-12-09 交易所）</td><td>现货</td><td>新获迪拜牌照</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">Backpack</td><td>迪拜</td><td>VARA（2023-10-30 交易所）</td><td>现货/衍生品</td><td>Ftx 欧洲遗产承接者（待核）</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">Flipster</td><td>迪拜</td><td>VARA（2026-07-14 交易所）</td><td>现货/衍生品</td><td>—</td><td><span class="tag t-ok">A</span></td></tr>
+      <tr><td class="k">KuCoin</td><td>塞舌尔/开曼</td><td>离岸注册；美国 DOJ 和解（2025，历史）</td><td>现货/衍生品</td><td>持牌化进展待核</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">Gate</td><td>开曼/离岸</td><td>离岸注册；持牌化待核</td><td>现货/衍生品</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">HTX</td><td>离岸</td><td>离岸注册</td><td>现货/衍生品</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">MEXC</td><td>离岸</td><td>离岸注册</td><td>现货/衍生品</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">BingX / BitMart</td><td>离岸</td><td>离岸注册</td><td>现货/衍生品</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">Mercado Bitcoin</td><td>巴西</td><td>巴西 VASP 框架（待核）</td><td>零售/机构</td><td>拉美最大之一</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">Bitso</td><td>墨西哥</td><td>墨西哥 ITFES+多国</td><td>零售/支付</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+      <tr><td class="k">Ripio / Luno</td><td>阿根廷/南非等</td><td>CNV 注册/FSCA CASP</td><td>零售</td><td>—</td><td><span class="tag t-draft">待核</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 10 来源 ============ -->
+<section class="block" id="s10">
+  <h2><span class="no">10</span>来源与口径</h2>
+  <div class="sources">
+    <p>财务与并购以 SEC 文件、公司新闻稿、美联储新闻稿为准（A 级）；登记册核对以 ESMA/SFC/VARA/CIMA/BVI FSC/SCB/OSC 官方页为准；未标注处为 B 级或待核（见待核清单 P12/P13）。韩国市场数据来自行业媒体（Digital Asset 等）。检索日 2026-12-19。评分仅用于研究比较，不构成投资建议。</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><div><b style="color:var(--navy)">全球 Web3 交易所监管合规政策调研 · 模块三 v0.1</b><br>编制：Alpha · 数据截至 2026-12-19 · 评分仅用于研究，不构成投资建议</div><div style="text-align:right"><a href="04a-stablecoin.html">下一篇：模块四A →</a><br>来源清单：appendix/sources.csv</div></div></footer>
+</main>
+<script>
+(function(){var links=Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});function onScroll(){var y=window.scrollY+120,idx=0;for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)idx=i}links.forEach(function(a,i){a.classList.toggle('on',i===idx)})}window.addEventListener('scroll',onScroll,{passive:true});onScroll()})();
+</script>
+</body>
+</html>
