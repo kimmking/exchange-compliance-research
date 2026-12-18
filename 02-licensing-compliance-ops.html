@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 · 牌照体系与合规运营 | 全球 Web3 交易所监管合规政策调研</title>
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+.srcnum{font-family:var(--mono);font-size:10px;color:#8FA3BC;background:#F0F4FA;border-radius:4px;padding:0 4px;margin-left:2px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Module 02 · 牌照体系与合规运营 · v0.1</div>
+    <h1>做哪条业务要哪张牌，拿牌后合规体系怎么跑</h1>
+    <p class="sub">业务线 × 牌照矩阵、永续与衍生品定性专题、合规中台 9 大能力域与 FATF 条款对齐、Travel Rule 端到端设计与阈值库、组织与实体架构、工具栈、申请路径与三类接入。</p>
+    <div class="chips">
+      <span class="chip">数据截至 <b>2026-12-19</b></span>
+      <span class="chip">业务线 <b>10</b> · 能力域 <b>9</b> · Travel Rule 辖区阈值 <b>11</b></span>
+      <span class="chip chip--gold">矩阵完整版 <b>appendix/licenses-matrix.xlsx</b></span>
+    </div>
+    <div class="pagemeta">
+      <span class="chip">图例：</span>
+      <span class="tag t-ok">已生效</span><span class="tag t-warn">已通过·待生效</span><span class="tag t-draft">草案/咨询中</span><span class="tag t-ban">禁止/限制</span>
+      <span class="chip">核验：<span class="tag t-ok">A 已核</span><span class="tag t-warn">B 转述</span><span class="tag t-draft">未核验</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <div class="wrap">
+    <a class="toc-home" href="index.html">⌂ 总览</a>
+    <a href="#s1">01 结论摘要</a>
+    <a href="#s2">02 业务×牌照矩阵</a>
+    <a href="#s3">03 永续与衍生品定性</a>
+    <a href="#s4">04 合规中台 9 能力域</a>
+    <a href="#s5">05 FATF 条款对齐</a>
+    <a href="#s6">06 Travel Rule 专项</a>
+    <a href="#s7">07 组织与人员</a>
+    <a href="#s8">08 实体架构模式</a>
+    <a href="#s9">09 工具栈</a>
+    <a href="#s10">10 申请路径与接入</a>
+    <a href="#s11">11 来源与口径</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 1 结论摘要 ============ -->
+<section class="block" id="s1">
+  <h2><span class="no">01</span>结论摘要</h2>
+  <div class="cards three">
+    <div class="card"><span class="tag t-fix">核心结论</span><h4>牌照跟着业务线走，不跟着公司走</h4><p>同一集团的不同实体持有不同牌照是常态：现货、衍生品、托管、稳定币、支付在大多数辖区属不同授权，迪拜 VARA 甚至要求逐活动申请、年度续期。<span class="srcnum">[S30][S31]</span></p></div>
+    <div class="card"><span class="tag t-fix">核心结论</span><h4>永续合约的合规落差正在收窄</h4><p>美国 CFTC 2026-05 指引首次允许 FCM 直连全球衍生品流动性；「离岸做永续、持牌做现货」的结构在欧盟清退后已不可持续，持牌辖区开始用许可通道吸收永续需求。<span class="srcnum">[S61]</span></p></div>
+    <div class="card"><span class="tag t-fix">核心结论</span><h4>Travel Rule 已成全球默认控制项</h4><p>11 个主要辖区中 8 个无门槛/低门槛；英国 2026-06 英镑化（£800）、韩国 2027-02 取消阈值。协议网络与 IVMS101 字段是落地难点，不是立法难点。<span class="srcnum">[S57][S58]</span></p></div>
+  </div>
+  <div class="callout">
+    <p><b>给拟出海 / 拟补牌交易所的排序建议（基于已核事实的定性判断）：</b>① 先用欧盟 CASP 或迪拜 VARA 活动制拿到「可运营」底座（发牌最快、颗粒度最细）；② 稳定币与托管按目标市场单列申请（美 GENIUS 2027-01-18 / 港 / 新都在收紧）；③ 永续能力以持牌通道承接（美 FCM 直连、香港 PI、瑞士 DLT 设施），不再依赖离岸实体。</p>
+  </div>
+</section>
+
+<!-- ============ 2 业务线 × 牌照矩阵 ============ -->
+<section class="block" id="s2">
+  <h2><span class="no">02</span>业务线 × 牌照映射<small>10 条业务线 · 单元格=典型牌照与关键边界 · 完整 12 辖区矩阵见 xlsx</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:110px">业务线</th><th>典型牌照 / 授权（示例辖区，均注明状态）</th><th style="width:32%">关键要求与边界</th></tr></thead>
+    <tbody>
+      <tr><td class="k">现货交易平台</td><td>欧盟 CASP（交易平台服务，Art.63/60 双通道）<span class="tag t-ok">已生效</span>；香港 VATP（1+7 号牌，13 家）<span class="tag t-ok">已生效</span>；新加坡 DPT 服务（MPI）<span class="tag t-ok">已生效</span>；日本登记制→金商法<span class="tag t-warn">待施行</span>；迪拜 VARA Exchange Services<span class="tag t-ok">已生效</span>；美国州级汇牌+州虚拟货币牌照<span class="tag t-ok">已生效</span>；澳 AFS（DAP）<span class="tag t-warn">2027-04-08</span><span class="srcnum">[S1][S18][S22][S30][S33][S34]</span></td><td>客户资产隔离、冷热钱包比例、上市/下架治理、市场监控、适当性、营销合规</td></tr>
+      <tr><td class="k">衍生品（永续/期货/期权）</td><td>美国 CFTC 体系（FCM+DCM+DCO，Bitnomial 为首个全栈案例；Coinbase Global Exchange 走 FCM 直连）<span class="tag t-ok">已生效</span><span class="srcnum">[S61][S62]</span>；欧盟 MiFID II（不在 MiCA 内，零售限制待核原文）<span class="tag t-draft">待核</span>；香港 PI 衍生品受限、共享订单簿指引已出<span class="tag t-ok">已生效</span>；瑞士 DLT 设施；迪拜 VARA（HashKey MENA 获含衍生品的交易所牌照）<span class="tag t-ok">已生效</span><span class="srcnum">[S30]</span></td><td>零售准入多受限；中央对手方与客户资产；市场滥用规则；保证金与仓位</td></tr>
+      <tr><td class="k">经纪 / 机构业务</td><td>美国券商注册；欧盟 MiFID II；香港 1 号牌；新加坡 CMS；英国新制度纳入；VARA Broker-Dealer（登记册最常见活动，47 张）<span class="srcnum">[S30]</span></td><td>订单路由、最佳执行、利益冲突、机构尽调</td></tr>
+      <tr><td class="k">资管 / 投资顾问</td><td>美国 SEC 投顾注册；欧盟 MiFID II；香港 9/4 号牌；新加坡 CMS；VARA Management &amp; Investment Services（14 张）<span class="srcnum">[S30]</span></td><td>适当性、托管安排、投资者分类</td></tr>
+      <tr><td class="k">托管</td><td>美国 OCC 信托/NYDFS 信托（Kraken 申 OCC 全国信托牌照，申请中）<span class="tag t-draft">申请中</span><span class="srcnum">[S65]</span>；欧盟 CASP 托管服务（227 家含托管，占 53.3%）<span class="srcnum">[S2]</span>；香港托管服务提供者发牌条例草案拟 2026 年提交立法会<span class="tag t-draft">草案</span><span class="srcnum">[S18]</span>；瑞士 FinTech 牌照即可集体托管<span class="srcnum">[S40]</span></td><td>破产隔离、私钥管理（多签/MPC/HSM）、合格托管人、审计、保险</td></tr>
+      <tr><td class="k">稳定币发行</td><td>欧盟 EMT（电子货币/信贷机构）<span class="tag t-ok">已生效</span>；美国 GENIUS 许可发行人<span class="tag t-warn">2027-01-18</span>；香港持牌发行人（2 家）<span class="tag t-ok">已生效</span>；日本三类主体<span class="tag t-ok">已生效</span>；新加坡 stablecoin issuance 牌照<span class="tag t-draft">咨询中</span>；英国 PS26/10<span class="tag t-warn">2027-10-25</span>；阿联酋联邦支付代币+VARA FRVA<span class="tag t-ok">已生效</span><span class="srcnum">[S10][S15][S20][S22][S30][S31]</span></td><td>全额储备与合格资产、平价赎回、禁付息、资本金、储备托管与审计、境外发行人限制</td></tr>
+      <tr><td class="k">支付 / 电子货币</td><td>美国 FinCEN MSB+州汇牌；欧盟 EMI/PI；香港 MSO/储值支付工具；新加坡支付机构；英国 EMI/API</td><td>法币出入金、代理行与清算、备付金、外汇管理</td></tr>
+      <tr><td class="k">RWA / 代币化证券</td><td>美国证券法注册或豁免（OKXICE 走 SEC 五年创新豁免申请代币化股票平台）<span class="tag t-draft">申请中</span><span class="srcnum">[S68]</span>；香港 SFC 1/4/6/7/9 号牌+持牌平台分销<span class="tag t-ok">已生效</span>；欧盟 DLT Pilot + MiFID II；瑞士 DLT 设施；内地按 42 号文境外分类监管<span class="tag t-ban">境内禁止·境外严管</span><span class="srcnum">[S46]</span></td><td>证券属性认定、SPV 与破产隔离、过户代理、适当性、二级流动性</td></tr>
+      <tr><td class="k">质押 / 生息 / 借贷</td><td>欧盟 CASP 质押服务；香港 2 家平台获批质押<span class="srcnum">[S18]</span>；日本 2026 改正把借贷/投运纳入业规制<span class="tag t-warn">待施行</span><span class="srcnum">[S24]</span>；美国州级（各州不一）；新加坡禁零售激励</td><td>是否构成证券、底层资产风险、再质押限制、披露</td></tr>
+      <tr><td class="k">法币出入金与银行通道</td><td>本地银行合作、EMI 账户、MSB、跨境支付（Kraken Financial 获美联储主账户为标杆案例）<span class="tag t-ok">已生效</span><span class="srcnum">[S63][S64]</span></td><td>银行去风险化、专户与信托、备付对账、制裁与资金来源核查</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">「典型牌照」为该业务线在各辖区的代表性授权，非穷尽；同一业务线在不同辖区可能跨 2–3 张牌。完整「业务 × 12 一级辖区 + 25 二级辖区」矩阵在 <span class="mono">appendix/licenses-matrix.xlsx</span>。</p>
+</section>
+
+<!-- ============ 3 永续与衍生品专题 ============ -->
+<section class="block" id="s3">
+  <h2><span class="no">03</span>专题：永续合约与衍生品的监管定性<small>v0.2 新增 · 合规落差最大的品类</small></h2>
+  <div class="callout gold"><p><b>为什么单列：</b>永续合约是多数交易所的主要收入来源。行业常见结构是「离岸主体做永续、持牌实体只做现货」。2026 年的两个标志事件说明这个结构正在被两头挤压：欧盟过渡期结束迫使离岸主体退出欧盟客户（Binance 案例清退四国账户）；美国 CFTC 指引则首次打通持牌直连全球流动性的通道。<span class="srcnum">[S6][S61][S71][S72]</span></p></div>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:130px">辖区组</th><th style="width:24%">法律定性</th><th style="width:20%">零售能否交易</th><th>要查清的问题（待核清单）</th></tr></thead>
+    <tbody>
+      <tr><td class="k">欧盟</td><td>加密衍生品不属于 MiCA 加密资产范围（待核原文）；走 MiFID II 投资公司与交易场所授权</td><td>MiFID 零售限制框架内（杠杆与适当性），具体上限待核</td><td>哪些持牌机构可提供加密衍生品；永续是否被认定为衍生品的成员国口径</td></tr>
+      <tr><td class="k">美国</td><td>CFTC 管辖衍生品；2026-05 指引允许 FCM（Coinbase Financial Markets）直连全球流动性；Bitnomial 交割补齐 FCM+DCM+DCO<span class="tag t-ok">A 已核</span><span class="srcnum">[S61][S62]</span></td><td>持牌通道内可做（机构先行，零售分阶段）</td><td>事件合约（预测市场）与永续的边界；GENIUS 后州级虚拟货币牌照与联邦 CFTC 牌照的分工</td></tr>
+      <tr><td class="k">英国 / 瑞士</td><td>英国纳入新制度（PS26/11）；瑞士 DLT 设施可多边交易 DLT 证券，普通衍生品走传统牌照</td><td>英国零售衍生品维持严格限制；瑞士可做但须牌照</td><td>英国 MARC 对永续的应用；瑞士 DLT 设施可否扩到非证券类</td></tr>
+      <tr><td class="k">香港</td><td>VATP 制度下衍生品为受限活动；共享订单簿指引（2025-11）允许与海外关联方连接</td><td>零售受限；PI 渐进放宽<span class="tag t-ok">A 已核</span><span class="srcnum">[S18]</span></td><td>PI 可交易品类清单；2025–26 杠杆产品框架进展；共享订单簿是否延伸到衍生品</td></tr>
+      <tr><td class="k">新加坡 / 日本 / 韩国</td><td>新加坡 DPT 不含衍生品（须 CMS+受认可市场）；日本金商法改正后按金融商品规制；韩国受限</td><td>均有零售限制（日本杠杆上限报道待核）</td><td>持牌交易所可做范围；境外平台向本地居民提供永续的执法案例</td></tr>
+      <tr><td class="k">阿联酋 / 澳 / 加</td><td>VARA 衍生品在 Exchange Services 内（HashKey MENA 获含衍生品牌照）；澳纳入 DAF/AFS；加拿大 CTP 对衍生品严格</td><td>阿联酋 39 家可服务零售（含衍生品服务者待细分）</td><td>VARA 衍生品牌照的保证金要求；澳/加零售杠杆基准</td></tr>
+      <tr><td class="k">离岸枢纽</td><td>巴哈马 OKX Bahamas 登记含衍生品与质押；开曼 Phase 2 平台牌照</td><td>通常无零售限制（待核）<span class="tag t-warn">B 转述</span></td><td>对本地居民的营销限制；FATF 评估对离岸平台的结论</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 4 合规中台 9 能力域 ============ -->
+<section class="block" id="s4">
+  <h2><span class="no">04</span>合规中台 9 大能力域<small>做什么 · 依据 · 工具 · 证据</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:30px">#</th><th style="width:110px">能力域</th><th>具体要做什么</th><th style="width:27%">主要工具 / 代表供应商</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="k">准入 KYC/KYB</td><td>CDD/EDD、PEP、制裁与负面舆情筛查、风险评级、自托管钱包地址归属、TR 交易对手尽调、持续监控与定期重审</td><td>Sumsub、Onfido、Veriff、Jumio、Persona；World-Check、Dow Jones、ComplyAdvantage</td></tr>
+      <tr><td>2</td><td class="k">交易监控与市场诚信</td><td>链上+链下监测；操纵识别（对倒、幌骗、分层挂单、拉高出货）；市场滥用与内幕；告警案件管理；上市币种持续监控；做市商协议；脱锚/分叉应急</td><td>Solidus Labs、Eventus、Nasdaq Trade Surveillance、Kaiko</td></tr>
+      <tr><td>3</td><td class="k">AML/CFT 监测报送</td><td>规则+情景（结构化拆分、剥离链、混币器、受制裁地址、杀猪盘、暗网）；风险为本；SAR/STR 报送；监管报表</td><td>Chainalysis、Elliptic、TRM Labs、Crystal Intelligence；案件管理平台</td></tr>
+      <tr><td>4</td><td class="k">Travel Rule（专项）</td><td>发送方/接收方义务、IVMS101 字段、辖区阈值（见 §6）、自托管钱包增强措施、协议互操作、失败处理、记录保存</td><td>Notabene、21 Analytics、VerifyVASP、Sygna、Shyft；TRP、TRISA 协议</td></tr>
+      <tr><td>5</td><td class="k">客户资产与储备</td><td>隔离与信托、合格托管人、破产隔离与客户优先权、1:1 储备、储备证明（Merkle/链上）、定期鉴证、冷热比例、多签/MPC、保险、提现时限</td><td>Chainlink PoR、托管行/信托、MPC 托管（Fireblocks、Copper）、鉴证机构</td></tr>
+      <tr><td>6</td><td class="k">制裁与冻结</td><td>OFAC 名单与 50% 规则、欧盟、英国 OFSI、联合国、香港；实时/日终筛查、误报处置、冻结上报、地域高风险管控、二级制裁</td><td>官方名单+筛查引擎（ComplyAdvantage、Sanction Scanner、World-Check）</td></tr>
+      <tr><td>7</td><td class="k">产品与营销合规</td><td>代币上市/下架治理、零售产品限制、适当性、营销素材事前审批、风险披露、投诉处理、赔偿安排</td><td>GRC 平台、内容审批流程、上市尽调清单</td></tr>
+      <tr><td>8</td><td class="k">治理与组织</td><td>合规负责人与高管适格性、三线防御、董事会、风险偏好、独立审计、培训、外包与 ICT 韧性（DORA 等）、数据保护（GDPR/PIPL/PDPL）</td><td>ServiceNow、Archer、Vanta、Drata；培训与审计工具</td></tr>
+      <tr><td>9</td><td class="k">税务与跨境报送</td><td>CARF、欧盟 DAC8、美国 1099-DA、税务身份采集、跨境数据流、监管变更报送</td><td>税务报告 SaaS、KYC 税务模块、报送接口</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">工具部分只做「能力类别 + 代表厂商 + 选型维度」，不做采购推荐；厂商名单为公开信息整理，正式引用前逐个确认产品线仍在。</p>
+</section>
+
+<!-- ============ 5 FATF 对齐 ============ -->
+<section class="block" id="s5">
+  <h2><span class="no">05</span>AML/CFT 框架对齐 FATF 条款<small>标准要求什么 · 交易所落实什么 · 留什么证据</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:56px">FATF 条款</th><th style="width:26%">主题</th><th>交易所要落实什么</th><th style="width:22%">留什么证据</th></tr></thead>
+    <tbody>
+      <tr><td class="k">建议 15</td><td>新技术、虚拟资产与服务商</td><td>在 FATF 成员辖区是否必须注册/持牌；是否被认定为 VASP；新技术风险治理</td><td>注册/牌照文件、业务定性备忘</td></tr>
+      <tr><td class="k">建议 10</td><td>客户尽职调查</td><td>开户身份核验、受益所有人穿透、持续监控、高风险客户强化尽调</td><td>KYC 记录、风险评级、复核记录</td></tr>
+      <tr><td class="k">建议 11</td><td>记录保存</td><td>交易与身份记录保存年限（各辖区不同，通常至少 5 年，待逐辖区核对）</td><td>数据留存政策、抽样审计</td></tr>
+      <tr><td class="k">建议 12</td><td>政治公众人物</td><td>PEP 识别与高管审批</td><td>名单命中与审批记录</td></tr>
+      <tr><td class="k">建议 16</td><td>支付透明（Travel Rule）</td><td>见 §6 专项；FATF 2025-06 修订版要求各国 2030 年底前落实，门槛仍为 USD/EUR 1,000</td><td>信息传递回执、失败处理记录</td></tr>
+      <tr><td class="k">建议 20</td><td>可疑交易报告</td><td>监测规则、立案调查、向金融情报中心报送、不泄露规则</td><td>报告副本、案件台账</td></tr>
+      <tr><td class="k">建议 21</td><td>泄露与保密</td><td>客户沟通与账户限制流程中避免「通风报信」</td><td>培训记录、话术审批</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">另需纳入：FATF 风险为本方法指引与虚拟资产非法活动红旗指标（混币器、剥离链、高风险辖区集中转账等）。FATF 2026-07 第 7 次更新的立法比例原表待核（见待核清单 P15）。</p>
+</section>
+
+<!-- ============ 6 Travel Rule ============ -->
+<section class="block" id="s6">
+  <h2><span class="no">06</span>Travel Rule 专项<small>端到端流程 + 阈值库（11 辖区已核/对照法律文本）</small></h2>
+  <div class="steps">
+    <div class="step"><span class="s">1</span><b>采集与验证</b><span>发起方在转账前采集并验证转出人/接收人信息（IVMS101）</span></div>
+    <div class="step"><span class="s">2</span><b>传送</b><span>通过 TR 网络发送信息给接收方 VASP；接收方回执或拒收</span></div>
+    <div class="step"><span class="s">3</span><b>核对</b><span>接收方核对受益人信息与自身客户记录一致后入账</span></div>
+    <div class="step"><span class="s">4</span><b>自托管钱包</b><span>地址所有权证明或基于风险的替代措施（限额、后续验证、拒绝）</span></div>
+    <div class="step"><span class="s">5</span><b>失败处理</b><span>无法传送时阻断/退回/冻结并留痕；可疑交易报送</span></div>
+    <div class="step"><span class="s">6</span><b>记录与审计</b><span>记录保存供监管检查与审计</span></div>
+  </div>
+  <div class="svgbox">
+  <svg viewBox="0 0 1080 240" width="1080" height="240" role="img" aria-label="Travel Rule 时序图">
+    <rect width="1080" height="240" fill="#FFFFFF"/>
+    <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12">
+      <rect x="70" y="30" width="180" height="34" rx="8" fill="#1E5AA8"/><text x="160" y="52" fill="#fff" text-anchor="middle">发起方 VASP（转出）</text>
+      <rect x="450" y="30" width="180" height="34" rx="8" fill="#C9A227"/><text x="540" y="52" fill="#fff" text-anchor="middle">TR 网络 / 协议</text>
+      <rect x="830" y="30" width="180" height="34" rx="8" fill="#2E7D6B"/><text x="920" y="52" fill="#fff" text-anchor="middle">接收方 VASP（转入）</text>
+      <line x1="160" y1="64" x2="160" y2="210" stroke="#B9CDE8" stroke-width="2"/>
+      <line x1="540" y1="64" x2="540" y2="210" stroke="#E8D9A0" stroke-width="2"/>
+      <line x1="920" y1="64" x2="920" y2="210" stroke="#B8DCC9" stroke-width="2"/>
+      <g fill="#1B2430">
+        <line x1="160" y1="92" x2="540" y2="92" stroke="#1E5AA8" marker-end="url(#a1)"/><text x="350" y="85" text-anchor="middle" font-size="11">① 发送 IVMS101 数据（发起人+受益人）</text>
+        <line x1="540" y1="118" x2="920" y2="118" stroke="#1E5AA8" marker-end="url(#a1)"/><text x="730" y="111" text-anchor="middle" font-size="11">② 转发并核验对端 VASP 身份</text>
+        <line x1="920" y1="144" x2="540" y2="144" stroke="#2E7D6B" marker-end="url(#a2)"/><text x="730" y="137" text-anchor="middle" font-size="11">③ 回执（确认 / 拒收 / 补正）</text>
+        <line x1="920" y1="170" x2="160" y2="170" stroke="#2E7D6B" marker-end="url(#a2)"/><text x="540" y="163" text-anchor="middle" font-size="11">④ 核对入账（不一致→按风险拒收/冻结并报 STR）</text>
+        <text x="160" y="200" font-size="10" fill="#5C6B80">⑤ 全程留痕：传送回执、失败记录、自托管钱包核查 → 记录保存（≥5 年）</text>
+      </g>
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1E5AA8"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2E7D6B"/></marker></defs>
+    </g>
+  </svg>
+  <div class="cap">图 1 · Travel Rule 端到端时序（含失败处理与留痕）</div>
+  </div>
+  <h3>阈值库：辖区 × 门槛 × 依据（截至 2026-12-19）</h3>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:110px">辖区</th><th style="width:150px">阈值</th><th>规则要点</th><th style="width:170px">法源</th><th style="width:86px">核验</th></tr></thead>
+    <tbody>
+      <tr><td class="k">欧盟</td><td>无（所有转账）</td><td>每笔 VA 转账随附完整发起人/受益人数据；先核验后放行；自托管 &gt;€1,000 须所有权/控制权核查；AMLR Art.40 自 2027-07-10 要求无金额下限的风险措施</td><td>TFR (EU) 2023/1113 Art.14–18</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">英国</td><td>全额基础数据；扩展集 £800</td><td>基础数据任意金额随附；扩展集（证件号/住址/出生日期）≥£800 触发（SI 2026/621，2026-06-30 起英镑化，此前 €1,000）；自托管钱包：被请求方未提供数据不得放行</td><td>MLR 2017 Part 7A reg.64C/64G</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">美国</td><td>$3,000</td><td>CVC 转账记录保存门槛； FinCEN 2019 指引维持</td><td>FIN-2019-G001</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">加拿大</td><td>CAD 1,000</td><td>跨境与 VA 转账申报门槛</td><td>FINTRAC</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">澳大利亚</td><td>无</td><td>新旧指定服务均适用；新服务 2026-07-01 起分阶段</td><td>AUSTRAC items 29–31</td><td><span class="tag t-ok">A：官方指引</span></td></tr>
+      <tr><td class="k">瑞士</td><td>无</td><td>机构间转账随附发起人/受益人信息，无门槛；自托管钱包须澄清控制权</td><td>FINMA Guidance 02/2019</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">新加坡</td><td>S$1,500</td><td>以下仅传名字+账号；以上须核实发起人并补齐地址/证件/生日之一</td><td>MAS Notice PSN02 §13</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">香港</td><td>HKD 8,000</td><td>以下名字+钱包号；以上扩展数据</td><td>SFC 通函体系</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">韩国</td><td>KRW 1,000,000</td><td><b>2027-02-19 起取消阈值</b>（全量适用）</td><td>KoFIU 规定</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">日本</td><td>无</td><td>仅对日本及 FSA 列名 63 辖区的 VASP 适用；自托管钱包记录所有人姓名住址</td><td>犯罪收益转移防止法 Art.10-3/10-5</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">阿联酋</td><td>AED 3,500/日</td><td>联邦规则；VARA 强制手册要求随附发起人/受益人信息</td><td>联邦规则（2025-12-14）+VARA 手册</td><td><span class="tag t-warn">B：法律文本</span></td></tr>
+      <tr><td class="k">FATF 标准</td><td>USD/EUR 1,000</td><td>低于门槛可采用简化措施；2025-06 修订后各国须 2030 年底前落实</td><td>INR.15 §7(b)（修订后 R.16）</td><td><span class="tag t-ok">A：官网已核</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">阈值表来源：BeVerified 与 Private.law Wiki 于 2026-12-02 对照各国法律文本整理（B 级，条文号已注明）；澳大利亚行由 AUSTRAC 官方指引（A 级）确认。逐辖区文本复核列入待核清单。</p>
+</section>
+
+<!-- ============ 7 组织与人员 ============ -->
+<section class="block" id="s7">
+  <h2><span class="no">07</span>合规组织与人员要求<small>角色 × 辖区硬性要求对照</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:150px">角色 / 机制</th><th>职责</th><th style="width:40%">逐辖区硬性要求（已核要点 / 待核点）</th></tr></thead>
+    <tbody>
+      <tr><td class="k">负责人员 / 持牌高管</td><td>对监管负责、获批业务签字担责</td><td>香港 RO 至少 2 名且须逐名批准（SFC 制度）；日本金商法后须登记干部适格性；英国 SMF 制度延伸至加密公司（PS26/13）；迪拜 VARA 要求适格性手册（Company Rulebook）<span class="srcnum">[S15][S18][S31]</span></td></tr>
+      <tr><td class="k">洗钱报告主任</td><td>AML 方案、STR 报送、监管对接</td><td>MLRO/合规官任职是否须事先获批、资历要求、能否兼任——各辖区差异大，逐辖区核对（待核）</td></tr>
+      <tr><td class="k">董事会与独立董事</td><td>治理、风险偏好、合规文化</td><td>欧盟 MiCA 要求治理与适格股东审查（合格持股变更须事先批准）；VARA Company Rulebook 含治理与清退计划</td></tr>
+      <tr><td class="k">三线防御</td><td>一线业务、二线合规风险、三线内审</td><td>英国审慎制度（PS26/12）与欧盟 DORA 把三线与运营韧性写进规则；新加坡技术风险管理（Notice on TRM）</td></tr>
+      <tr><td class="k">外包与关键功能</td><td>云、链上分析、KYC 外包</td><td>欧盟 MiCA 禁止将托管等关键服务外包给非 CASP；ESMA 声明明确此点<span class="srcnum">[S6]</span>；数据出境与驻留（GDPR/PIPL）逐辖区核对</td></tr>
+      <tr><td class="k">股东与实际控制人</td><td>适格性与变更控制</td><td>欧盟合格持股事先审批；香港大股东变更须通知；韩国《基本法》拟限交易所大股东 20%（金委会批准至 34%）<span class="tag t-draft">草案</span><span class="srcnum">[S28][S29]</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 8 实体架构 ============ -->
+<section class="block" id="s8">
+  <h2><span class="no">08</span>集团与实体架构模式<small>5 种模式 · 监管认可度与要核实的案例</small></h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:140px">模式</th><th>做法</th><th style="width:28%">监管认可度与风险</th><th style="width:24%">已核 / 待核实例</th></tr></thead>
+    <tbody>
+      <tr><td class="k">单一主体多牌照</td><td>在一个辖区取得多品类授权，靠护照扩展（典型欧盟）</td><td>认可度高；依赖护照范围，其他市场仍受限</td><td>德国/立陶宛/卢森堡的欧盟 CASP（德国 138 家居首）<span class="srcnum">[S2]</span></td></tr>
+      <tr><td class="k">多辖区多实体</td><td>每个重点市场设本地实体分别持牌</td><td>成本高；集团隔离与关联交易要求复杂</td><td>Coinbase（美/欧盟/加/新加坡…）、Kraken（美 SPDI+CFTC 栈+VARA 经纪+英期货前身）<span class="srcnum">[S62][S63]</span></td></tr>
+      <tr><td class="k">持牌+离岸并行</td><td>持牌实体做本地合规业务，离岸实体服务其他市场</td><td>风险最高：反向招揽与地域封禁执行决定合法性；欧盟清退后已不可持续</td><td>Binance（欧盟四国账户 2026-12-31 关闭）<span class="tag t-ban">被清退</span><span class="srcnum">[S71][S72]</span></td></tr>
+      <tr><td class="k">收购持牌主体</td><td>买下已持牌公司，再走控制权变更审批</td><td>省时间但尽调风险大；须事先获批</td><td>Coinbase–Deribit（交割 $4.3B）<span class="tag t-ok">A 已核</span>；Kraken–Bitnomial（FCM+DCM+DCO）<span class="tag t-ok">A 已核</span><span class="srcnum">[S60][S62]</span></td></tr>
+      <tr><td class="k">银行化</td><td>取得银行/信托牌照，获得储备托管与清算能力</td><td>门槛最高；对稳定币与托管战略价值大</td><td>Kraken Financial（怀俄明 SPDI+美联储主账户）+ OCC 信托申请中<span class="tag t-draft">申请中</span><span class="srcnum">[S63][S64][S65]</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 9 工具栈 ============ -->
+<section class="block" id="s9">
+  <h2><span class="no">09</span>工具栈与选型要点</h2>
+  <div class="tbl-wrap"><table class="compact">
+    <thead><tr><th style="width:130px">类别</th><th>代表工具 / 厂商</th><th style="width:36%">选型要点</th></tr></thead>
+    <tbody>
+      <tr><td class="k">身份与 KYC/KYB</td><td>Sumsub、Onfido、Veriff、Jumio、Persona、Trulioo</td><td>法域证件覆盖、活体与深度伪造检测、股权穿透、审核工作台、API 失败率</td></tr>
+      <tr><td class="k">链上分析</td><td>Chainalysis、Elliptic、TRM Labs、Crystal Intelligence</td><td>地址归属与制裁名单时效、跨链覆盖、评分可解释性、TR 模块联动</td></tr>
+      <tr><td class="k">Travel Rule</td><td>Notabene、21 Analytics、VerifyVASP、Sygna、Shyft、Sumsub</td><td>对端 VASP 网络覆盖（尤其亚洲）、协议兼容（IVMS101/TRP/TRISA）、自托管钱包方案、成本结构</td></tr>
+      <tr><td class="k">交易监控</td><td>Solidus Labs、Eventus、Nasdaq Trade Surveillance</td><td>加密原生场景（永续、资金费率、跨所操纵）、规则可配置、告警闭环、监管报告</td></tr>
+      <tr><td class="k">制裁与名单</td><td>官方名单 + World-Check、Dow Jones、ComplyAdvantage、Sanction Scanner</td><td>更新频率、50% 规则、二级制裁、地理高风险、误报率</td></tr>
+      <tr><td class="k">托管与储备证明</td><td>Fireblocks、Copper、BitGo、Chainlink PoR、Merkle PoR、鉴证机构</td><td>破产隔离、MPC/多签/HSM、保险、冷热比例、鉴证频率与公开披露</td></tr>
+      <tr><td class="k">GRC 与审计</td><td>ServiceNow、Archer、Vanta、Drata、OneTrust</td><td>控制项映射（多牌照条件）、证据留痕、审计可复用、数据驻留</td></tr>
+      <tr><td class="k">税务报告</td><td>CARF / DAC8 / 1099-DA 报送服务</td><td>字段完整、与 KYC 打通、报送日历、跨境数据合规</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 10 申请路径 ============ -->
+<section class="block" id="s10">
+  <h2><span class="no">10</span>申请路径与三类接入<small>拿牌前怎么申请 · 拿牌后接什么网络</small></h2>
+  <div class="steps five">
+    <div class="step"><span class="s">0</span><b>战略与可行性</b><span>业务范围、辖区打分、实体架构、预算</span></div>
+    <div class="step"><span class="s">1</span><b>预沟通</b><span>监管预申请会议、清单确认（英国 2026-07 起提供 pre-application support）</span></div>
+    <div class="step"><span class="s">2</span><b>搭建主体</b><span>本地实体、资本金、本地高管/合规官、系统</span></div>
+    <div class="step"><span class="s">3</span><b>申请包</b><span>合规手册、AML 方案、商业计划、财务预测、适格性、安全审计</span></div>
+    <div class="step"><span class="s">4</span><b>递交与补正</b><span>多轮问询、现场检查、条件批准</span></div>
+    <div class="step"><span class="s">5</span><b>领牌与持续合规</b><span>定期报告、审计、变更报备、检查、续期（VARA 为年度牌照）</span></div>
+  </div>
+  <div class="two">
+    <div class="box">
+      <h4>三类接入</h4>
+      <ol>
+        <li><b>监管接入：</b>发牌/注册、监管报送接口、检查与审计安排、行业咨询小组（如 SFC 虚拟资产咨询小组）。</li>
+        <li><b>行业网络接入：</b>TR 协议与 VASP 网络、行业自律组织（日本认定协会、DAXA）、情报共享。</li>
+        <li><b>商业接入：</b>银行与支付通道（美联储主账户为顶配）、托管行、保险、储备鉴证、公链与合规数据服务商。</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h4>周期、失败点与并购路径</h4>
+      <ul>
+        <li><b>典型周期（估算，逐辖区核实）：</b>香港约 6–18 个月；欧盟约 3–9 个月（2026 年获批 273 家）；迪拜约 2–6 个月（2026 年 23 张）；美国州级 12–24 个月；新加坡 6–12 个月；英国受窗口约束（2026-09-30 → 2027-02-28）。<span class="srcnum">[S2][S15][S30]</span></li>
+        <li><b>常见失败点：</b>本地实质不足、合规负责人不适格、系统审计不过、资金来源与股东穿透不清、商业计划不可行、跨境展业触发他国禁令（Binance 希腊申请撤回案）。</li>
+        <li><b>并购路径：</b>收购持牌主体须控制权变更审批；2025–26 已核交易见模块三 §4。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 来源 ============ -->
+<section class="block" id="s11">
+  <h2><span class="no">11</span>来源与口径</h2>
+  <div class="sources">
+    <p>本册事实性陈述标注 <span class="mono">[S#]</span>，编号对应 <span class="mono">appendix/sources.csv</span>。Travel Rule 阈值表为 B 级法律文本对照（条文号已注明），逐辖区原文复核列入待核清单；牌照周期与成本均为估算并已标注。计数口径规则与纠偏日志见 <span class="mono">appendix/pending-verification.md</span>。检索日 2026-12-19。</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><div><b style="color:var(--navy)">全球 Web3 交易所监管合规政策调研 · 模块二 v0.1</b><br>编制：Alpha · 数据截至 2026-12-19 · 不构成法律或投资意见</div><div style="text-align:right"><a href="03-exchange-benchmark.html">下一篇：模块三 →</a><br>来源清单：appendix/sources.csv</div></div></footer>
+</main>
+<script>
+(function(){var links=Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});function onScroll(){var y=window.scrollY+120,idx=0;for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)idx=i}links.forEach(function(a,i){a.classList.toggle('on',i===idx)})}window.addEventListener('scroll',onScroll,{passive:true});onScroll()})();
+</script>
+</body>
+</html>
